@@ -419,11 +419,12 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 .pf-figure figcaption { font-size: 11px; color: var(--pf-ink-soft); padding: 4px 3px 1px; line-height: 1.35; }
 /* small project pictures with a one-line tagline */
 .pf-thumb { width: min(140px, 30%); margin-bottom: 6px; }
-.pf-thumb img { display: block; width: 100%; height: auto; max-height: 110px; object-fit: contain; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow); }
+.pf-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 7; object-fit: cover; object-position: top left; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow); }
 .pf-thumb figcaption { font-style: italic; text-align: center; color: var(--pf-navy); }
-/* little animated gifs, the way sites used to have them */
-.pf-gif { image-rendering: pixelated; vertical-align: middle; }
-.pf-footer .pf-gif { margin-right: 6px; }
+/* little animated GIFs, the way sites used to have them (original art, see assets/gif/LICENSE.txt) */
+.pf-gif { image-rendering: pixelated; vertical-align: middle; margin-left: 4px; }
+.pf-footer .pf-gif-bar { display: block; margin: 0 auto 6px; }
+@media (prefers-reduced-motion: reduce) { .pf-gif, .pf-gif-bar { display: none; } }
 .pf-facts { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--pf-shadow); margin-top: 6px; }
 .pf-facts th, .pf-facts td { border: 1px solid #c4c0b6; padding: 6px 9px; text-align: left; vertical-align: top; }
 .pf-facts th { width: 9.5rem; background: #e6e3dc; font-weight: bold; color: #2c2c2c; white-space: nowrap; }

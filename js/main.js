@@ -468,7 +468,7 @@ const CONFIG = {
     const login = h('div', { class: 'os-screen login xp-welcome', hidden: true },
       h('div', { class: 'xp-top' }),
       h('div', { class: 'xp-mid' }, loginCard, loginStatus),
-      h('div', { class: 'login-sticky', 'aria-label': 'Sticky note with the password' }, 'password:', h('b', null, CONFIG.password), h('img', { src: 'assets/gif/goldfish.gif', alt: '', width: 48, height: 28 })),
+      h('div', { class: 'login-sticky', 'aria-label': 'Sticky note with the password' }, 'password:', h('b', null, CONFIG.password)),
       h('div', { class: 'xp-foot login-foot' },
         h('button', { type: 'button', class: 'power-link', onclick: () => turnOffDialog() }, pwrSquare('off'), h('span', null, 'Turn off computer')),
         h('p', { class: 'login-brand', html: XP_LOGO }),
@@ -731,8 +731,11 @@ const CONFIG = {
         const a = area();
         const w = Math.min(opts.w || 560, a.w - 20);
         const hgt = Math.min(opts.h || 420, a.h - 20);
-        const left = opts.x !== undefined ? opts.x : Math.max(8, Math.min(a.w - w - 8, 110 + cascade * 28));
-        const top = opts.y !== undefined ? opts.y : Math.max(8, Math.min(a.h - hgt - 8, 24 + cascade * 26));
+        // opts.center puts the window in the middle of the desktop (used by Welcome.txt)
+        const left = opts.center ? Math.max(8, Math.round((a.w - w) / 2))
+          : opts.x !== undefined ? opts.x : Math.max(8, Math.min(a.w - w - 8, 110 + cascade * 28));
+        const top = opts.center ? Math.max(8, Math.round((a.h - hgt) / 2))
+          : opts.y !== undefined ? opts.y : Math.max(8, Math.min(a.h - hgt - 8, 24 + cascade * 26));
         cascade = (cascade + 1) % 7;
 
         const titleIcon = icon(opts.icon || 'notepad'); titleIcon.setAttribute('class', 't-icon');
@@ -881,7 +884,7 @@ const CONFIG = {
     // Welcome.txt: the headline, shown on first login
     function openWelcome() {
       WM.open('welcome', {
-        title: 'Welcome.txt - Notepad', icon: 'notepad', w: 540, h: 560, x: 120, y: 24,
+        title: 'Welcome.txt - Notepad', icon: 'notepad', w: 540, h: 560, center: true,
         build: () => {
           const frag = document.createDocumentFragment();
           frag.append(menubar('File', 'Edit', 'Format', 'View', 'Help'));
@@ -889,9 +892,8 @@ const CONFIG = {
           const focus = $$('#intro .focus-list li').map((li) => '  - ' + li.textContent);
           const pre = h('div', { class: 'notepad' });
           pre.append(
-            `Hi! I'm ${CONFIG.name}.\n\n`,
             (headline ? headline.textContent.trim() : '') + '\n\n',
-            'What I focus on:\n' + focus.join('\n') + '\n\n',
+            'What I’m doing:\n' + focus.join('\n') + '\n\n',
             'Start here:\n',
           );
           const links = [
@@ -907,7 +909,7 @@ const CONFIG = {
             else if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
             pre.append(a, '\n');
           });
-          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n');
+          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n\nPsst: Resume.doc is password protected. The password is hiding somewhere on this computer.\n');
           frag.append(h('div', { class: 'scroll' }, pre));
           return frag;
         },
@@ -1045,16 +1047,82 @@ const CONFIG = {
       });
     }
 
+    // ---------- Resume.doc: locked until you find the password ----------
+    // The password is on "resume_password.txt" in the Recycle Bin.
+    const RESUME_PASSWORD = 'hornet';
+    let resumeUnlocked = false;
     function openResume() {
+      if (resumeUnlocked) { showResume(); return; }
+      const a = { w: desktop.clientWidth, h: desktop.clientHeight };
+      Sound.play('ding');
+      WM.open('resume-lock', {
+        title: 'Password', icon: 'resume', w: 390, h: 240, x: Math.max(8, a.w / 2 - 195), y: Math.max(8, a.h / 2 - 140),
+        build: () => {
+          const input = h('input', { type: 'password', class: 'lock-input', 'aria-label': 'Password for Resume.doc', autocomplete: 'off', spellcheck: 'false' });
+          const msg = h('p', { class: 'lock-msg', role: 'status' }, binEmptied
+            ? 'Hint: the password was in the Recycle Bin... which you emptied. Fine, it’s "hornet".'
+            : 'Hint: Aya wrote it down, then threw the note away.');
+          const ok = h('button', { type: 'button', class: 'xp-btn' }, 'OK');
+          const cancel = h('button', { type: 'button', class: 'xp-btn' }, 'Cancel');
+          const tryIt = () => {
+            if (input.value.trim().toLowerCase() === RESUME_PASSWORD) {
+              resumeUnlocked = true;
+              WM.close('resume-lock');
+              Sound.play('tada');
+              showResume();
+              return;
+            }
+            Sound.play('error');
+            msg.textContent = 'The password is incorrect. WordPad cannot open "Resume.doc".';
+            input.select();
+          };
+          ok.addEventListener('click', tryIt);
+          cancel.addEventListener('click', () => WM.close('resume-lock'));
+          input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tryIt(); } });
+          setTimeout(() => input.focus(), 30);
+          return h('div', { class: 'lock-box' },
+            h('div', { class: 'dialog-body' }, icon('resume'),
+              h('div', null,
+                h('p', { class: 'lock-head' }, '“Resume.doc” is protected.'),
+                h('label', { class: 'lock-label' }, 'Password: ', input),
+                msg)),
+            h('div', { class: 'dialog-actions' }, ok, cancel));
+        },
+      });
+      const rec = WM.get('resume-lock');
+      if (rec) rec.el.classList.remove('maximized');
+    }
+
+    // a pretend, Word-style resume built from the plain portfolio's content
+    function showResume() {
       WM.open('resume', {
-        title: 'Resume.doc - WordPad', icon: 'resume', w: 680, h: 500,
+        title: 'Resume.doc - WordPad', icon: 'resume', w: 680, h: 520,
         build: () => {
           const frag = document.createDocumentFragment();
           frag.append(menubar('File', 'Edit', 'View', 'Insert', 'Format', 'Help'));
           frag.append(h('div', { class: 'toolbar' },
             h('a', { class: 'tb-btn', href: '#experience' }, 'Open in plain portfolio'),
             h('button', { type: 'button', class: 'tb-btn', onclick: openContact }, 'Contact me')));
-          frag.append(docWindowBody(mirror('#intro .headline'), mirror('#experience'), mirror('#skills')));
+          const text = (sel, root) => ($(sel, root) || { textContent: '' }).textContent.trim();
+          const section = (title, ...kids) => h('section', { class: 'rs-section' }, h('h3', null, title), ...kids);
+
+          const jobs = $$('#experience .timeline > li').map((li) => h('div', { class: 'rs-entry' },
+            h('p', { class: 'rs-row' }, h('b', null, text('h3', li)), h('span', null, text('.when', li))),
+            text('.muted', li) ? h('p', { class: 'rs-where' }, text('.muted', li)) : null,
+            $$('ul li', li).length ? h('ul', null, $$('ul li', li).map((x) => h('li', null, x.textContent.trim()))) : null));
+          const projects = [$('#featured .pf-project')].concat($$('#projects .card')).filter(Boolean).map((card) => h('li', null,
+            h('b', null, text('h3', card)), ' — ', text('.meta', card)));
+          const skills = $$('#skills .skills > div').map((row) => h('li', null, h('b', null, text('dt', row) + ': '), text('dd', row)));
+
+          const page = h('div', { class: 'rs-page' },
+            h('h2', { class: 'rs-name' }, CONFIG.name),
+            h('p', { class: 'rs-contact' }, `${CONFIG.email} · github.com/nogget · Sacramento, CA`),
+            section('Objective', h('p', null, 'An internship or new-grad role in computing: software, web and mobile, security, IT, or something new.')),
+            section('Experience and education', ...jobs),
+            section('Projects', h('ul', null, projects)),
+            section('Skills', h('ul', null, skills)),
+            h('p', { class: 'rs-foot' }, 'References available upon request. (This is a pretend résumé on a pretend computer. E-mail me for the real one.)'));
+          frag.append(h('div', { class: 'scroll rs-scroll' }, page));
           return frag;
         },
       });
@@ -1581,6 +1649,7 @@ const CONFIG = {
       { label: 'cs137-p2.zip', icon: 'docs' },
       { label: 'a.out', icon: 'notepad' },
       { label: 'generic_bio_v3.txt', icon: 'notepad', note: '"passionate innovator"' },
+      { label: 'resume_password.txt', icon: 'notepad', note: 'oops', peek: 'Resume.doc password: hornet\n\n(go Hornets! don’t forget it AGAIN)' },
     ];
     let binEmptied = false;
     function openRecycle() {
@@ -1594,7 +1663,9 @@ const CONFIG = {
           OTHER_PLACES(),
         ],
         files: binEmptied ? [] : TRASH.map((t) => Object.assign({}, t, {
-          open: () => dialog(t.label, 'info', 'This file is in the Recycle Bin. To open it, restore it first. (Please don\u2019t.)'),
+          open: () => (t.peek
+            ? dialog(t.label + ' - Notepad', 'info', 'This file is in the Recycle Bin, but you can still peek:\n\n' + t.peek, [{ label: 'Open Resume.doc', run: openResume }, { label: 'OK' }])
+            : dialog(t.label, 'info', 'This file is in the Recycle Bin. To open it, restore it first. (Please don\u2019t.)')),
         })),
       });
     }

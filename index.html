@@ -88,6 +88,28 @@
         <clipPath id="clip-screen"><rect x="612" y="282" width="376" height="282" rx="26"/></clipPath>
         <clipPath id="clip-window"><rect x="1090" y="100" width="360" height="360"/></clipPath>
         <filter id="f-blur"><feGaussianBlur stdDeviation="6"/></filter>
+        <!-- CD: silver with a rainbow shine -->
+        <linearGradient id="g-disc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#eef1f6"/><stop offset="0.5" stop-color="#c9d0dc"/><stop offset="1" stop-color="#f4f6fa"/>
+        </linearGradient>
+        <linearGradient id="g-disc-shine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0.15" stop-color="#ff7ad1" stop-opacity="0"/>
+          <stop offset="0.3" stop-color="#ff7ad1" stop-opacity="0.45"/>
+          <stop offset="0.42" stop-color="#7ad7ff" stop-opacity="0.5"/>
+          <stop offset="0.54" stop-color="#9dff9a" stop-opacity="0.45"/>
+          <stop offset="0.66" stop-color="#fff07a" stop-opacity="0.4"/>
+          <stop offset="0.8" stop-color="#fff07a" stop-opacity="0"/>
+        </linearGradient>
+        <!-- aquarium water -->
+        <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#58c6ff" stop-opacity="0.9"/>
+          <stop offset="1" stop-color="#1c4f9c"/>
+        </linearGradient>
+        <radialGradient id="g-tank-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#6fd3ff" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="#6fd3ff" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="clip-tank"><rect x="226" y="424" width="128" height="72"/></clipPath>
       </defs>
 
       <!-- BACK LAYER: wall, window, posters, shelf -->
@@ -117,13 +139,37 @@
             </g>
             <circle cx="1370" cy="185" r="32" fill="#fff6d8"/>
             <circle cx="1384" cy="176" r="30" fill="#141d48" opacity="0.92"/>
+            <!-- clouds drifting past the moon -->
+            <g fill="#3a4682" opacity="0.7">
+              <g class="cloud c1"><ellipse cx="1130" cy="205" rx="48" ry="11"/><ellipse cx="1150" cy="196" rx="26" ry="11"/></g>
+              <g class="cloud c2"><ellipse cx="1120" cy="150" rx="38" ry="9"/><ellipse cx="1136" cy="143" rx="20" ry="9"/></g>
+              <g class="cloud c3"><ellipse cx="1110" cy="250" rx="56" ry="10"/><ellipse cx="1134" cy="242" rx="28" ry="10"/></g>
+            </g>
+            <!-- a plane, blinking -->
+            <g class="plane">
+              <rect x="1080" y="226" width="14" height="2.4" rx="1.2" fill="#9aa4c8"/>
+              <circle class="plane-light" cx="1095" cy="227" r="2" fill="#ff5c5c"/>
+            </g>
             <!-- city skyline -->
             <path d="M1090 460 V380 h30 v-30 h24 v40 h20 v-70 h34 v60 h18 v-24 h30 v50 h22 v-90 h28 v70 h26 v-36 h30 v44 h26 v-20 h22 V460 z" fill="#0b0f26"/>
             <g fill="#ffd36b" opacity="0.8">
               <rect x="1170" y="330" width="5" height="6"/><rect x="1182" y="346" width="5" height="6"/>
               <rect x="1300" y="310" width="5" height="6"/><rect x="1312" y="330" width="5" height="6"/>
               <rect x="1240" y="372" width="5" height="6"/><rect x="1400" y="372" width="5" height="6"/>
+              <rect class="tv-window" x="1348" y="352" width="7" height="7" fill="#8fd3ff"/>
             </g>
+            <!-- a tree in the yard, swaying a little -->
+            <g class="tree-sway">
+              <rect x="1146" y="390" width="8" height="70" fill="#05081a"/>
+              <circle cx="1150" cy="380" r="30" fill="#070b22"/><circle cx="1128" cy="398" r="20" fill="#070b22"/><circle cx="1172" cy="398" r="22" fill="#070b22"/>
+            </g>
+            <!-- a shooting star now and then -->
+            <line class="shooting-star" x1="1200" y1="110" x2="1240" y2="124" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <!-- cars passing on the street below -->
+            <g class="car car-1"><rect x="1050" y="452" width="22" height="5" rx="2" fill="#0b0f26"/><circle cx="1073" cy="454" r="2.4" fill="#fff6c8"/><ellipse cx="1086" cy="454" rx="12" ry="2.4" fill="#fff6c8" opacity="0.35"/></g>
+            <g class="car car-2"><rect x="1470" y="448" width="22" height="5" rx="2" fill="#0b0f26"/><circle cx="1470" cy="450" r="2" fill="#ff4a4a"/></g>
+            <!-- a porch light across the street that flicks on and off -->
+            <rect class="porch-light" x="1428" y="420" width="6" height="7" fill="#ffd36b"/>
           </g>
           <rect x="1266" y="100" width="8" height="360" fill="#d8cfb6"/>
           <rect x="1090" y="276" width="360" height="8" fill="#d8cfb6"/>
@@ -154,17 +200,15 @@
           <text x="220" y="380" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#cfe0ff" letter-spacing="3">EST. 1999 · SAC TOWN</text>
         </g>
 
-        <!-- poster 2: fishbowl (original art) -->
-        <g id="poster-fish" transform="rotate(4 445 245)">
-          <rect x="365" y="140" width="160" height="210" fill="#ffe3ef"/>
-          <rect x="365" y="140" width="160" height="210" fill="none" stroke="#e8e1cf" stroke-width="6"/>
-          <circle cx="445" cy="235" r="56" fill="#bfe6ff" stroke="#7fb6dc" stroke-width="3"/>
-          <path d="M425 238 c12 -18 38 -18 46 0 c-8 18 -34 18 -46 0 z" fill="#ff8a2a"/>
-          <path d="M425 238 l-16 -12 v24 z" fill="#ff8a2a"/>
-          <circle cx="460" cy="234" r="3" fill="#1d1f24"/>
-          <circle cx="480" cy="214" r="4" fill="none" stroke="#fff" stroke-width="2"/>
-          <circle cx="488" cy="200" r="3" fill="none" stroke="#fff" stroke-width="2"/>
-          <text x="445" y="330" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-weight="700" font-size="18" fill="#c2306a">fish.bmp</text>
+        <!-- Sac State felt pennant, green and gold -->
+        <g id="pennant" transform="rotate(-5 470 230)">
+          <path d="M372 166 l-10 6 M372 190 l-10 4 M372 214 l-10 2 M372 238 l-10 0 M372 262 l-10 -2 M372 286 l-10 -4" stroke="#c4b581" stroke-width="3" stroke-linecap="round"/>
+          <rect x="372" y="160" width="20" height="134" fill="#c4b581"/>
+          <path d="M392 160 L575 227 L392 294 Z" fill="#043927"/>
+          <path d="M398 170 L558 227 L398 284" fill="none" stroke="#c4b581" stroke-width="2" opacity="0.8"/>
+          <text x="404" y="236" font-family="'Arial Black', Impact, sans-serif" font-size="24" font-weight="900" fill="#c4b581" textLength="118" lengthAdjust="spacingAndGlyphs">SAC STATE</text>
+          <text x="406" y="256" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#e9e0b8" letter-spacing="2">hornets</text>
+          <circle cx="382" cy="168" r="5" fill="#d33"/><circle cx="380" cy="166" r="1.8" fill="#fff" opacity="0.7"/>
         </g>
 
         <!-- wall sticky notes -->
@@ -177,8 +221,9 @@
           </g>
           <g transform="rotate(5 640 170)">
             <rect x="590" y="128" width="96" height="84" fill="#9ff0c0"/>
-            <text x="598" y="154" font-size="13" fill="#233">fix NaN pins</text>
-            <text x="598" y="176" font-size="13" fill="#233">&#10003; done</text>
+            <text x="598" y="150" font-size="13" font-weight="700" fill="#233">CSC 139</text>
+            <text x="598" y="170" font-size="12" fill="#233">lock the mutex</text>
+            <text x="598" y="190" font-size="12" fill="#233">no deadlocks!!</text>
           </g>
           <g transform="rotate(-3 820 150)">
             <rect x="770" y="112" width="92" height="80" fill="#ffb8d9"/>
@@ -191,23 +236,112 @@
         <g id="shelf">
           <rect x="70" y="500" width="440" height="14" fill="#6b4a36"/>
           <rect x="80" y="514" width="10" height="26" fill="#4a3226"/><rect x="490" y="514" width="10" height="26" fill="#4a3226"/>
-          <g>
-            <rect x="100" y="440" width="12" height="60" fill="#ff5c8a"/><rect x="113" y="436" width="12" height="64" fill="#5cc8ff"/>
-            <rect x="126" y="444" width="12" height="56" fill="#ffd35c"/><rect x="139" y="438" width="12" height="62" fill="#9b7bff"/>
-            <rect x="152" y="442" width="12" height="58" fill="#7ee2a8"/><rect x="165" y="436" width="12" height="64" fill="#ff8a2a"/>
-            <rect x="178" y="446" width="12" height="54" fill="#e8e1cf"/>
-            <rect x="196" y="452" width="14" height="48" fill="#3b82f6" transform="rotate(12 203 476)"/>
+          <!-- CDs on the shelf: a stack of jewel cases (spines out), and one case
+               standing face-out with its disc leaning against it -->
+          <g id="cd-stack" font-family="ui-monospace, Consolas, monospace" font-size="6.5" font-weight="700">
+            <rect x="96" y="489" width="96" height="11" fill="#e4ecf6" stroke="#7d8ca6" stroke-width="0.8"/><rect x="96" y="489" width="6" height="11" fill="#1d1f26"/><rect x="104" y="491" width="86" height="7" fill="#ff5c8a"/><text x="107" y="497" fill="#fff">AYA'S MIX #3</text>
+            <rect x="98" y="478" width="96" height="11" fill="#e4ecf6" stroke="#7d8ca6" stroke-width="0.8"/><rect x="98" y="478" width="6" height="11" fill="#1d1f26"/><rect x="106" y="480" width="86" height="7" fill="#1d1f26"/><text x="109" y="486" fill="#7ee2a8">Y2K PARTY!!</text>
+            <rect x="95" y="467" width="96" height="11" fill="#e4ecf6" stroke="#7d8ca6" stroke-width="0.8"/><rect x="95" y="467" width="6" height="11" fill="#1d1f26"/><rect x="103" y="469" width="86" height="7" fill="#ffd35c"/><text x="106" y="475" fill="#5a3a24">HORNETS HYPE</text>
+            <rect x="97" y="456" width="96" height="11" fill="#e4ecf6" stroke="#7d8ca6" stroke-width="0.8"/><rect x="97" y="456" width="6" height="11" fill="#1d1f26"/><rect x="105" y="458" width="86" height="7" fill="#5cc8ff"/><text x="108" y="464" fill="#0b2a4a">DIAL-UP SONGS</text>
+            <rect x="96" y="445" width="96" height="11" fill="#e4ecf6" stroke="#7d8ca6" stroke-width="0.8"/><rect x="96" y="445" width="6" height="11" fill="#1d1f26"/><rect x="104" y="447" width="86" height="7" fill="#7ee2a8"/><text x="107" y="453" fill="#0d3a22">STUDY (NO WORDS)</text>
+            <!-- the disc, shiny side out, leaning on a case -->
+            <g class="cd-shine" transform="rotate(-12 130 418)">
+              <circle cx="130" cy="418" r="26" fill="url(#g-disc)" stroke="#8796ad" stroke-width="0.8"/>
+              <circle cx="130" cy="418" r="26" fill="url(#g-disc-shine)"/>
+              <circle cx="130" cy="418" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
+              <circle cx="130" cy="418" r="8.5" fill="#dfe6ef" stroke="#a8b3c6" stroke-width="0.8"/>
+              <circle cx="130" cy="418" r="3.6" fill="#232947"/>
+            </g>
+            <!-- its jewel case standing up on the stack, cover art showing -->
+            <g transform="rotate(3 182 416)">
+              <rect x="156" y="386" width="50" height="58" rx="2" fill="#2a1f5c"/>
+              <circle cx="181" cy="409" r="15" fill="#ff7ad1"/><circle cx="181" cy="409" r="9" fill="#ffd36b"/>
+              <text x="181" y="437" text-anchor="middle" font-size="7" fill="#fff">SUMMER '02</text>
+              <rect x="156" y="386" width="50" height="58" rx="2" fill="url(#g-glass)"/>
+              <rect x="156" y="386" width="50" height="58" rx="2" fill="none" stroke="#eef6ff" stroke-width="1.6" opacity="0.8"/>
+              <rect x="156" y="386" width="5" height="58" fill="#eef6ff" opacity="0.35"/>
+            </g>
+          </g>
+
+          <!-- aquarium with two fish and bubbles -->
+          <g id="aquarium">
+            <ellipse class="tank-glow" cx="290" cy="458" rx="110" ry="80" fill="url(#g-tank-glow)"/>
+            <rect x="222" y="416" width="136" height="84" rx="3" fill="#0e2a4a" stroke="#2c3e5a" stroke-width="3"/>
+            <rect x="226" y="424" width="128" height="72" fill="url(#g-water)"/>
+            <g clip-path="url(#clip-tank)">
+              <path d="M226 488 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V496 H226 z" fill="#d9a35a"/>
+              <g fill="#ff7a5c"><circle cx="240" cy="492" r="2"/><circle cx="300" cy="491" r="2"/></g>
+              <g fill="#7ee2a8"><circle cx="270" cy="493" r="2"/><circle cx="336" cy="492" r="2"/></g>
+              <!-- castle -->
+              <path d="M314 490 v-18 h4 v4 h4 v-4 h4 v4 h4 v-4 h4 v18 z" fill="#9aa4b8"/><rect x="322" y="481" width="6" height="9" rx="3" fill="#2c3e5a"/>
+              <!-- plants -->
+              <path class="weed" d="M240 490 c-6 -12 6 -18 0 -30 c-4 -8 4 -14 2 -20" fill="none" stroke="#2fbf5a" stroke-width="3" stroke-linecap="round"/>
+              <path class="weed w2" d="M250 490 c4 -10 -4 -16 2 -26" fill="none" stroke="#1f9a45" stroke-width="3" stroke-linecap="round"/>
+              <path class="weed w3" d="M346 490 c-4 -10 4 -18 -2 -30" fill="none" stroke="#2fbf5a" stroke-width="3" stroke-linecap="round"/>
+              <!-- fish -->
+              <g class="fish fish-a">
+                <path d="M244 446 c6 -8 20 -8 26 0 c-6 8 -20 8 -26 0 z" fill="#ff8a2a"/>
+                <path d="M244 446 l-8 -6 v12 z" fill="#ff8a2a"/>
+                <circle cx="264" cy="445" r="1.6" fill="#1d1f24"/>
+              </g>
+              <g class="fish fish-b">
+                <path d="M334 468 c-5 -6 -16 -6 -20 0 c4 6 15 6 20 0 z" fill="#ffd35c"/>
+                <path d="M334 468 l7 -5 v10 z" fill="#5cc8ff"/>
+                <circle cx="318" cy="467" r="1.3" fill="#1d1f24"/>
+              </g>
+              <!-- bubbles -->
+              <g fill="none" stroke="#e6f6ff" stroke-width="1.2">
+                <circle class="bubble bb1" cx="330" cy="488" r="2"/>
+                <circle class="bubble bb2" cx="334" cy="488" r="1.5"/>
+                <circle class="bubble bb3" cx="328" cy="488" r="2.4"/>
+                <circle class="bubble bb4" cx="258" cy="490" r="1.6"/>
+              </g>
+              <rect x="226" y="424" width="128" height="72" fill="url(#g-glass)"/>
+            </g>
+            <rect x="218" y="408" width="144" height="10" rx="2" fill="#1d2433"/>
+            <rect x="230" y="417" width="120" height="2" fill="#bfe8ff" opacity="0.8"/>
           </g>
           <g>
             <rect x="380" y="456" width="54" height="44" rx="4" fill="#c46a3c"/>
             <path d="M407 456 c-4 -30 -24 -44 -30 -60 c18 6 26 24 30 40 c2 -22 14 -40 26 -48 c-4 20 -10 40 -18 58 z" fill="#4caf6a"/>
           </g>
-          <g transform="translate(270 446)">
-            <rect width="64" height="54" rx="3" fill="#e8e1cf"/>
-            <rect x="6" y="6" width="52" height="34" fill="#2b3a6b"/>
-            <path d="M6 40 L22 22 L32 32 L42 18 L58 40 z" fill="#d6a43a"/>
-            <rect x="22" y="42" width="20" height="4" fill="#9d9478"/>
+          <!-- desk globe: the ball is an animated GIF (original art, assets/gif/LICENSE.txt) -->
+          <g id="desk-globe">
+            <path d="M448 470 a26 26 0 0 0 46 10" fill="none" stroke="#c9a54a" stroke-width="3"/>
+            <rect x="469" y="482" width="4" height="12" fill="#6b4a36"/>
+            <ellipse cx="471" cy="497" rx="16" ry="4" fill="#3a2a20"/>
+            <image href="assets/gif/globe.gif" x="451" y="446" width="40" height="40" style="image-rendering: pixelated"/>
           </g>
+        </g>
+
+        <!-- wall calendar, still on December 2001 -->
+        <g id="calendar" transform="rotate(2 498 360)" font-family="ui-monospace, Consolas, monospace">
+          <circle cx="498" cy="300" r="3" fill="#888"/>
+          <rect x="450" y="304" width="96" height="44" fill="#2f6fe0"/>
+          <rect x="450" y="304" width="96" height="44" fill="url(#g-glass)"/>
+          <text x="498" y="322" text-anchor="middle" font-size="9" fill="#ffd36b" font-weight="700">HORNETS '01</text>
+          <text x="498" y="340" text-anchor="middle" font-size="9" fill="#fff">&#9733; &#9733; &#9733;</text>
+          <rect x="450" y="348" width="96" height="62" fill="#f6f2e6"/>
+          <text x="498" y="360" text-anchor="middle" font-size="8" font-weight="700" fill="#c2306a">DECEMBER 2001</text>
+          <g fill="#9aa0ad">
+            <rect x="456" y="366" width="8" height="6"/><rect x="468" y="366" width="8" height="6"/><rect x="480" y="366" width="8" height="6"/><rect x="492" y="366" width="8" height="6"/><rect x="504" y="366" width="8" height="6"/><rect x="516" y="366" width="8" height="6"/><rect x="528" y="366" width="8" height="6"/>
+            <rect x="456" y="376" width="8" height="6"/><rect x="468" y="376" width="8" height="6"/><rect x="480" y="376" width="8" height="6"/><rect x="492" y="376" width="8" height="6"/><rect x="504" y="376" width="8" height="6"/><rect x="516" y="376" width="8" height="6"/><rect x="528" y="376" width="8" height="6"/>
+            <rect x="456" y="386" width="8" height="6"/><rect x="468" y="386" width="8" height="6"/><rect x="480" y="386" width="8" height="6"/><rect x="492" y="386" width="8" height="6"/><rect x="504" y="386" width="8" height="6"/><rect x="516" y="386" width="8" height="6"/><rect x="528" y="386" width="8" height="6"/>
+            <rect x="456" y="396" width="8" height="6"/><rect x="468" y="396" width="8" height="6"/><rect x="480" y="396" width="8" height="6"/>
+          </g>
+          <path d="M466 374 l8 10 M474 374 l-8 10 M478 374 l8 10 M486 374 l-8 10" stroke="#d33" stroke-width="1.2"/>
+          <circle cx="508" cy="389" r="7" fill="none" stroke="#d33" stroke-width="1.4"/>
+          <text x="520" y="408" font-size="6" fill="#d33">winter break!</text>
+        </g>
+
+        <!-- glow-in-the-dark stars stuck to the wall -->
+        <g class="glow-stars" fill="#d8ff9a">
+          <path d="M880 228 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z"/>
+          <path d="M940 280 l2 5 5 1 -4 3 1 5 -4 -2 -4 2 1 -5 -4 -3 5 -1z"/>
+          <path d="M700 100 l2 5 5 1 -4 3 1 5 -4 -2 -4 2 1 -5 -4 -3 5 -1z"/>
+          <path d="M1040 300 l3 6 6 1 -4 4 1 6 -6 -3 -5 3 1 -6 -4 -4 6 -1z"/>
+          <path d="M60 300 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z"/>
+          <circle cx="905" cy="300" r="2.4"/><circle cx="560" cy="100" r="2"/><circle cx="40" cy="380" r="2.2"/>
         </g>
       </g>
 
@@ -276,6 +410,27 @@
             <line x1="1140" y1="560" x2="1240" y2="560"/><line x1="1140" y1="572" x2="1240" y2="572"/>
             <line x1="1140" y1="584" x2="1240" y2="584"/><line x1="1140" y1="596" x2="1240" y2="596"/>
           </g>
+          <!-- 56K modem on top, lights blinking -->
+          <g id="modem">
+            <path d="M1124 430 L1130 404 H1250 L1256 430 Z" fill="url(#g-beige-dark)" stroke="#8f876c" stroke-width="1.5"/>
+            <text x="1140" y="424" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#6d6650">56K</text>
+            <g class="modem-leds">
+              <rect class="m-led" x="1176" y="417" width="6" height="4" rx="1" fill="#5cff7a"/>
+              <rect class="m-led l2" x="1188" y="417" width="6" height="4" rx="1" fill="#5cff7a"/>
+              <rect class="m-led l3" x="1200" y="417" width="6" height="4" rx="1" fill="#ffb020"/>
+              <rect class="m-led l4" x="1212" y="417" width="6" height="4" rx="1" fill="#5cff7a"/>
+              <rect class="m-led l5" x="1224" y="417" width="6" height="4" rx="1" fill="#ff5c5c"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- beige computer speaker -->
+        <g id="speaker">
+          <rect x="474" y="588" width="72" height="132" rx="8" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
+          <circle cx="510" cy="630" r="22" fill="#4a4436"/><circle cx="510" cy="630" r="9" fill="#2c281f"/>
+          <circle cx="510" cy="680" r="13" fill="#4a4436"/><circle cx="510" cy="680" r="5" fill="#2c281f"/>
+          <circle cx="532" cy="708" r="3" class="power-led" fill="#3ddc6a"/>
+          <rect x="488" y="704" width="22" height="6" rx="3" fill="#b7ae92"/>
         </g>
 
         <!-- MONITOR (clickable) -->
@@ -331,36 +486,180 @@
         <!-- glow on the desk in front of the monitor -->
         <ellipse id="glow-desk" class="glow" cx="800" cy="760" rx="420" ry="90" fill="url(#g-glow)"/>
 
-        <!-- keyboard -->
+        <!-- keyboard: a beige 104-key board, keys drawn in perspective -->
         <g id="keyboard">
-          <path d="M600 770 L1000 770 L1030 840 L570 840 z" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
-          <g fill="#d9d1bb" stroke="#a39b80" stroke-width="1">
-            <path d="M612 778 h376 l6 12 h-388 z"/>
-            <path d="M606 794 h388 l6 12 h-400 z"/>
-            <path d="M598 810 h404 l6 12 h-416 z"/>
-            <path d="M700 826 h200 l3 8 h-206 z"/>
+          <!-- coiled-ish cable running back behind the monitor to the tower -->
+          <path d="M800 772 C 800 752 860 748 900 742 S 1060 736 1112 722" fill="none" stroke="#6d6650" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="800" cy="852" rx="250" ry="8" fill="#000" opacity="0.3"/>
+          <path d="M600 772 L1000 772 L1028 848 L572 848 z" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
+          <path d="M602 774 L998 774" stroke="#fffaea" stroke-width="1.5" opacity="0.7"/>
+          <text x="612" y="776.5" font-family="system-ui, sans-serif" font-size="4" font-weight="800" fill="#8f876c" letter-spacing="1">NOGGET</text>
+          <path d="M572 848 L1028 848 L1026 856 L574 856 z" fill="#a39b80"/>
+          <g fill="#ece6d3" stroke="#9d9478" stroke-width="0.8">
+            <path d="M612.2 778.0H627.8L624.8 787.0H608.9Z"/>
+            <path d="M642.9 778.0H658.5L656.1 787.0H640.2Z"/>
+            <path d="M663.4 778.0H679.0L676.9 787.0H661.0Z"/>
+            <path d="M683.9 778.0H699.4L697.7 787.0H681.8Z"/>
+            <path d="M704.3 778.0H719.9L718.5 787.0H702.6Z"/>
+            <path d="M735.0 778.0H750.6L749.8 787.0H733.9Z"/>
+            <path d="M755.5 778.0H771.0L770.6 787.0H754.7Z"/>
+            <path d="M776.0 778.0H791.5L791.4 787.0H775.5Z"/>
+            <path d="M796.4 778.0H812.0L812.2 787.0H796.3Z"/>
+            <path d="M827.1 778.0H842.7L843.5 787.0H827.5Z"/>
+            <path d="M847.6 778.0H863.1L864.3 787.0H848.4Z"/>
+            <path d="M868.0 778.0H883.6L885.1 787.0H869.2Z"/>
+            <path d="M888.5 778.0H904.1L905.9 787.0H890.0Z"/>
+            <path d="M608.0 789.4H623.4L620.4 798.4H604.7Z"/>
+            <path d="M628.2 789.4H643.6L641.0 798.4H625.3Z"/>
+            <path d="M648.5 789.4H663.8L661.5 798.4H645.8Z"/>
+            <path d="M668.7 789.4H684.0L682.1 798.4H666.4Z"/>
+            <path d="M688.9 789.4H704.3L702.7 798.4H687.0Z"/>
+            <path d="M709.1 789.4H724.5L723.2 798.4H707.5Z"/>
+            <path d="M729.3 789.4H744.7L743.8 798.4H728.1Z"/>
+            <path d="M749.5 789.4H764.9L764.4 798.4H748.6Z"/>
+            <path d="M769.8 789.4H785.1L784.9 798.4H769.2Z"/>
+            <path d="M790.0 789.4H805.4L805.5 798.4H789.8Z"/>
+            <path d="M810.2 789.4H825.6L826.0 798.4H810.3Z"/>
+            <path d="M830.4 789.4H845.8L846.6 798.4H830.9Z"/>
+            <path d="M850.6 789.4H866.0L867.2 798.4H851.5Z"/>
+            <path d="M870.9 789.4H906.4L908.3 798.4H872.0Z"/>
+            <path d="M926.5 789.4H939.8L942.2 798.4H928.6Z"/>
+            <path d="M944.0 789.4H957.3L960.0 798.4H946.4Z"/>
+            <path d="M961.5 789.4H974.8L977.8 798.4H964.2Z"/>
+            <path d="M979.0 789.4H992.3L995.6 798.4H982.0Z"/>
+            <path d="M603.9 800.8H629.9L627.1 809.8H600.6Z"/>
+            <path d="M634.9 800.8H650.5L648.1 809.8H632.1Z"/>
+            <path d="M655.5 800.8H671.2L669.1 809.8H653.1Z"/>
+            <path d="M676.2 800.8H691.9L690.1 809.8H674.1Z"/>
+            <path d="M696.8 800.8H712.5L711.1 809.8H695.1Z"/>
+            <path d="M717.5 800.8H733.2L732.1 809.8H716.1Z"/>
+            <path d="M738.1 800.8H753.8L753.1 809.8H737.1Z"/>
+            <path d="M758.8 800.8H774.5L774.1 809.8H758.1Z"/>
+            <path d="M779.4 800.8H795.1L795.1 809.8H779.1Z"/>
+            <path d="M800.1 800.8H815.8L816.1 809.8H800.1Z"/>
+            <path d="M820.8 800.8H836.4L837.1 809.8H821.1Z"/>
+            <path d="M841.4 800.8H857.1L858.1 809.8H842.1Z"/>
+            <path d="M862.1 800.8H877.8L879.1 809.8H863.1Z"/>
+            <path d="M882.7 800.8H908.7L910.6 809.8H884.1Z"/>
+            <path d="M929.3 800.8H942.8L945.3 809.8H931.4Z"/>
+            <path d="M947.1 800.8H960.7L963.4 809.8H949.6Z"/>
+            <path d="M965.0 800.8H978.6L981.6 809.8H967.7Z"/>
+            <path d="M982.9 800.8H996.5L999.8 809.8H985.9Z"/>
+            <path d="M599.7 812.2H631.6L628.9 821.2H596.4Z"/>
+            <path d="M636.6 812.2H652.7L650.3 821.2H633.9Z"/>
+            <path d="M657.7 812.2H673.8L671.7 821.2H655.4Z"/>
+            <path d="M678.8 812.2H694.8L693.2 821.2H676.8Z"/>
+            <path d="M699.9 812.2H715.9L714.6 821.2H698.2Z"/>
+            <path d="M721.0 812.2H737.0L736.0 821.2H719.7Z"/>
+            <path d="M742.1 812.2H758.1L757.5 821.2H741.1Z"/>
+            <path d="M763.2 812.2H779.2L778.9 821.2H762.5Z"/>
+            <path d="M784.3 812.2H800.3L800.4 821.2H784.0Z"/>
+            <path d="M805.4 812.2H821.4L821.8 821.2H805.4Z"/>
+            <path d="M826.5 812.2H842.5L843.2 821.2H826.9Z"/>
+            <path d="M847.6 812.2H863.6L864.7 821.2H848.3Z"/>
+            <path d="M868.6 812.2H911.0L912.9 821.2H869.7Z"/>
+            <path d="M932.0 812.2H945.9L948.3 821.2H934.1Z"/>
+            <path d="M950.2 812.2H964.1L966.8 821.2H952.7Z"/>
+            <path d="M968.5 812.2H982.4L985.4 821.2H971.2Z"/>
+            <path d="M986.7 812.2H1000.6L1003.9 821.2H989.8Z"/>
+            <path d="M595.6 823.6H638.8L636.3 832.6H592.3Z"/>
+            <path d="M644.0 823.6H660.4L658.2 832.6H641.5Z"/>
+            <path d="M665.5 823.6H681.9L680.1 832.6H663.3Z"/>
+            <path d="M687.1 823.6H703.4L701.9 832.6H685.2Z"/>
+            <path d="M708.6 823.6H725.0L723.8 832.6H707.1Z"/>
+            <path d="M730.1 823.6H746.5L745.7 832.6H729.0Z"/>
+            <path d="M751.7 823.6H768.0L767.6 832.6H750.8Z"/>
+            <path d="M773.2 823.6H789.6L789.4 832.6H772.7Z"/>
+            <path d="M794.7 823.6H811.1L811.3 832.6H794.6Z"/>
+            <path d="M816.2 823.6H832.6L833.2 832.6H816.5Z"/>
+            <path d="M837.8 823.6H854.1L855.0 832.6H838.3Z"/>
+            <path d="M859.3 823.6H913.3L915.2 832.6H860.2Z"/>
+            <path d="M934.7 823.6H948.9L951.3 832.6H936.8Z"/>
+            <path d="M953.4 823.6H967.5L970.2 832.6H955.8Z"/>
+            <path d="M972.0 823.6H986.1L989.2 832.6H974.7Z"/>
+            <path d="M990.6 823.6H1004.8L1008.1 832.6H993.6Z"/>
+            <path d="M591.4 835.0H613.6L610.7 844.0H588.1Z"/>
+            <path d="M618.9 835.0H641.1L638.6 844.0H616.0Z"/>
+            <path d="M646.3 835.0H668.5L666.5 844.0H643.9Z"/>
+            <path d="M673.8 835.0H805.8L805.9 844.0H671.8Z"/>
+            <path d="M811.1 835.0H833.3L833.8 844.0H811.2Z"/>
+            <path d="M838.5 835.0H860.7L861.7 844.0H839.1Z"/>
+            <path d="M866.0 835.0H888.2L889.6 844.0H867.0Z"/>
+            <path d="M893.5 835.0H915.6L917.5 844.0H894.9Z"/>
+            <path d="M937.5 835.0H951.9L954.3 844.0H939.6Z"/>
+            <path d="M956.5 835.0H970.9L973.6 844.0H958.9Z"/>
+            <path d="M975.5 835.0H989.9L992.9 844.0H978.2Z"/>
+            <path d="M994.5 835.0H1008.9L1012.2 844.0H997.5Z"/>
           </g>
+          <!-- Num / Caps / Scroll lights -->
+          <circle class="kb-led" cx="935" cy="782" r="1.8" fill="#5cff7a"/>
+          <circle cx="955" cy="782" r="1.8" fill="#3a4a3a"/><circle cx="975" cy="782" r="1.8" fill="#3a4a3a"/>
         </g>
 
-        <!-- mouse and pad -->
+        <!-- mouse pad and a ball mouse, cord running back to the tower -->
         <g id="mouse">
-          <rect x="1060" y="776" width="150" height="70" rx="8" fill="#3b2a5c" transform="skewX(-10)"/>
-          <ellipse cx="1080" cy="806" rx="20" ry="28" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
-          <line x1="1080" y1="780" x2="1080" y2="800" stroke="#8f876c" stroke-width="2"/>
-          <path d="M1080 778 c0 -30 30 -40 40 -70" fill="none" stroke="#8f876c" stroke-width="3"/>
+          <!-- mouse pad with a sunset-over-water print -->
+          <path d="M1048 782 L1184 782 L1200 858 L1036 858 z" fill="#1d3a6e" stroke="#13284d" stroke-width="2"/>
+          <path d="M1053 787 L1179 787 L1186 818 L1046 818 z" fill="#ff8a5c"/>
+          <path d="M1092 818 a26 16 0 0 1 52 0 z" fill="#ffd36b"/>
+          <path d="M1046 818 L1186 818 L1194 853 L1041 853 z" fill="#2d5aa0"/>
+          <path d="M1052 828 q8 -3 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 M1048 840 q8 -3 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#8fd3ff" stroke-width="1.2" opacity="0.7"/>
+          <!-- cord: out of the front of the mouse, back to the tower -->
+          <path d="M1124 800 C 1126 776 1142 760 1150 732" fill="none" stroke="#6d6650" stroke-width="3" stroke-linecap="round"/>
+          <!-- a two-button ball mouse -->
+          <ellipse cx="1124" cy="842" rx="26" ry="6" fill="#000" opacity="0.4"/>
+          <path d="M1103 812 C 1103 796 1145 796 1145 812 L 1148 832 C 1148 848 1100 848 1100 832 Z" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
+          <path d="M1102 818 C 1112 821 1136 821 1146 818" fill="none" stroke="#8f876c" stroke-width="1.5"/>
+          <path d="M1124 800 L1124 820" stroke="#8f876c" stroke-width="1.5"/>
+          <path d="M1108 806 C 1110 802 1116 800 1120 800" fill="none" stroke="#fffaea" stroke-width="1.5" opacity="0.8"/>
         </g>
 
-        <!-- CD jewel cases -->
+        <!-- CDs: an open jewel case with a burned mix, and a spindle of blank CD-Rs -->
         <g id="cds">
-          <g transform="rotate(-8 1320 790)">
-            <rect x="1270" y="760" width="110" height="96" rx="3" fill="#9fd6ff" opacity="0.6" stroke="#dff2ff"/>
-            <circle cx="1325" cy="808" r="34" fill="#e9eef7"/><circle cx="1325" cy="808" r="8" fill="#9fd6ff"/>
-            <path d="M1325 774 a34 34 0 0 1 30 18" stroke="#ff8fb1" stroke-width="6" fill="none"/>
+          <g transform="rotate(-6 1258 812)">
+            <rect x="1206" y="766" width="104" height="92" rx="3" fill="#cfe2f5" opacity="0.35" stroke="#eef6ff" stroke-width="2"/>
+            <rect x="1212" y="772" width="92" height="80" rx="2" fill="#1d1f26"/>
+            <circle cx="1258" cy="812" r="37" fill="url(#g-disc)" stroke="#aab4c8" stroke-width="1"/>
+            <circle cx="1258" cy="812" r="37" fill="url(#g-disc-shine)"/>
+            <circle cx="1258" cy="812" r="13" fill="#e6ebf2" stroke="#b8c2d6"/>
+            <circle cx="1258" cy="812" r="5" fill="#1d1f26"/>
+            <text x="1258" y="794" text-anchor="middle" font-family="'Comic Sans MS', 'Segoe Print', cursive" font-size="8" font-weight="700" fill="#1b2a8a">AYA'S MIX #4</text>
+            <text x="1258" y="838" text-anchor="middle" font-family="'Comic Sans MS', 'Segoe Print', cursive" font-size="8" fill="#c2306a">burned 12/01 :)</text>
+            <path d="M1206 766 L1200 760 L1200 852 L1206 858" fill="#cfe2f5" opacity="0.4" stroke="#eef6ff"/>
           </g>
-          <g transform="rotate(10 1430 800)">
-            <rect x="1390" y="770" width="104" height="92" rx="3" fill="#ffcf6b" opacity="0.75" stroke="#fff4cf"/>
-            <text x="1442" y="822" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#5a3a24">MIX '01</text>
+          <!-- a loose disc, face up, catching the screen light -->
+          <g class="cd-shine">
+            <ellipse cx="1180" cy="884" rx="34" ry="11" fill="#000" opacity="0.3"/>
+            <ellipse cx="1180" cy="878" rx="34" ry="11" fill="url(#g-disc)" stroke="#8796ad" stroke-width="0.8"/>
+            <ellipse cx="1180" cy="878" rx="34" ry="11" fill="url(#g-disc-shine)"/>
+            <ellipse cx="1180" cy="878" rx="11" ry="3.6" fill="#dfe6ef" stroke="#a8b3c6" stroke-width="0.6"/>
+            <ellipse cx="1180" cy="878" rx="4" ry="1.4" fill="#2e1f18"/>
           </g>
+          <g id="spindle">
+            <ellipse cx="1350" cy="852" rx="34" ry="9" fill="#111"/>
+            <!-- stacked discs: silver edges, the top one shows its rainbow and hole -->
+            <g fill="#c9d0dc" stroke="#7d8ca6" stroke-width="0.6">
+              <ellipse cx="1350" cy="846" rx="30" ry="8"/><ellipse cx="1350" cy="843" rx="30" ry="8"/>
+              <ellipse cx="1350" cy="840" rx="30" ry="8"/><ellipse cx="1350" cy="837" rx="30" ry="8"/>
+              <ellipse cx="1350" cy="834" rx="30" ry="8"/><ellipse cx="1350" cy="831" rx="30" ry="8"/>
+              <ellipse cx="1350" cy="828" rx="30" ry="8"/>
+            </g>
+            <ellipse cx="1350" cy="825" rx="30" ry="8" fill="url(#g-disc)" stroke="#7d8ca6" stroke-width="0.6"/>
+            <ellipse cx="1350" cy="825" rx="30" ry="8" fill="url(#g-disc-shine)"/>
+            <ellipse cx="1350" cy="825" rx="10" ry="2.8" fill="#dfe6ef" stroke="#a8b3c6" stroke-width="0.6"/>
+            <rect x="1347" y="780" width="6" height="46" fill="#222"/>
+            <path d="M1318 850 L1318 790 Q1350 770 1382 790 L1382 850" fill="#cfe2f5" opacity="0.18" stroke="#eef6ff" stroke-opacity="0.6"/>
+            <text x="1350" y="866" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8" font-weight="700" fill="#ffd36b">50 CD-R</text>
+          </g>
+        </g>
+
+        <!-- floppy disk with homework on it -->
+        <g id="floppy" transform="rotate(-14 500 860)">
+          <rect x="468" y="828" width="62" height="64" rx="3" fill="#24307a" stroke="#141b4a"/>
+          <rect x="484" y="828" width="30" height="20" fill="#c8ccd4"/><rect x="503" y="831" width="6" height="14" fill="#24307a"/>
+          <rect x="476" y="856" width="46" height="30" fill="#f6f2e6"/>
+          <text x="499" y="869" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="8" fill="#1b2a8a">CSC 139</text>
+          <text x="499" y="880" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="7" fill="#c2306a">hw3 FINAL</text>
         </g>
       </g>
 
@@ -427,7 +726,7 @@
             <ul class="pf-navlist">
               <li><a href="#intro">Welcome</a></li>
               <li><a href="#about">About me</a></li>
-              <li><a href="#featured">Featured project</a></li>
+              <li><a href="#featured">Featured project</a> <img class="pf-gif" src="assets/gif/new.gif" width="36" height="16" alt=""></li>
               <li><a href="#projects">Other projects</a></li>
               <li><a href="#experience">Experience &amp; education</a></li>
               <li><a href="#skills">Skills</a></li>
@@ -449,7 +748,7 @@
 
           <section class="pf-box" aria-labelledby="pf-links-title">
             <h2 class="pf-box-title" id="pf-links-title">Links</h2>            <ul class="pf-navlist">
-              <li><a href="mailto:xnogget@gmail.com" data-config-email>E-mail me</a></li>
+              <li><a href="mailto:xnogget@gmail.com" data-config-email>E-mail me</a> <img class="pf-gif" src="assets/gif/mail.gif" width="40" height="32" alt=""></li>
               <li><a href="https://github.com/nogget">GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>LinkedIn</a></li>
               <li><a href="projects/cougar-electric.html">Cougar Electric case study</a></li>
@@ -471,13 +770,15 @@
             <h2 class="pf-panel-title" id="intro-title">Welcome</h2>
             <div class="pf-panel-body">
               <p class="headline">Hi, I'm Ayanne, a Computer Science student at <strong>Sacramento State</strong>, graduating <strong>Spring 2027</strong>. I build front-end features for mobile and web apps, and I'm looking for my first role anywhere in <strong>computing</strong>: software development, web and mobile, security, IT, or something I haven't tried yet.</p>
-              <p class="pf-label">What I focus on:</p>
-              <ul class="focus-list" aria-label="Focus areas">
-                <li>React Native / Expo front-end</li>
-                <li>TypeScript and JavaScript</li>
-                <li>Security: auth, Firestore rules, crypto coursework</li>
+              <p class="pf-label">What I'm doing:</p>
+              <ul class="focus-list" aria-label="What I'm doing">
                 <li>UI and visual design</li>
-                <li>Python, C++, and systems coursework</li>
+                <li>Web design</li>
+                <li>Web development</li>
+                <li>Mobile apps</li>
+                <li>Digital content</li>
+                <li>AutoCAD work</li>
+                <li>Cybersecurity</li>
               </ul>
               <p class="pf-buttons">
                 <a class="pf-btn pf-btn-default" href="projects/cougar-electric.html">Read the case study</a>
@@ -544,7 +845,7 @@
                 <h3>PairPlay</h3>
                 <p class="meta">Team project &middot; front-end &middot; Spring 2026</p>
                 <figure class="pf-figure pf-thumb">
-                  <img src="assets/img/pairplay-explore.jpg" width="640" height="305" loading="lazy" alt="PairPlay's Explore page: video cards with approval status, report and tip counts, and a Viewer panel for tipping a creator">
+                  <img src="assets/img/pairplay-explore.jpg" width="420" height="330" loading="lazy" alt="PairPlay's Explore page: video cards with approval status, report and tip counts, and Play, Queue and Report buttons">
                   <figcaption>&ldquo;Share. Support. Discover.&rdquo;</figcaption>
                 </figure>
                 <p>A video sharing app where creators prove they own their content and can be tipped in ETH through smart contracts.</p>
@@ -560,7 +861,7 @@
                 <h3>Greener Davis environmental game</h3>
                 <p class="meta">CSC 131 &middot; team of 5 &middot; Fall 2025</p>
                 <figure class="pf-figure pf-thumb">
-                  <img src="assets/img/davis.jpg" width="400" height="379" loading="lazy" alt="Screenshot of the game's town map: houses, a pond, a zoo, turkeys, squirrels and raccoons to help, trash cans to close, and a quest counter">
+                  <img src="assets/img/davis.jpg" width="420" height="328" loading="lazy" alt="Screenshot of the game's town map: houses, a pond, a fountain, and turkeys, squirrels and raccoons to help">
                   <figcaption>&ldquo;Save water, sort trash, help the wildlife.&rdquo;</figcaption>
                 </figure>
                 <p>An online environmental education game for 3rd to 5th graders, hosted on the City of Davis website. Players learn about saving water, sorting trash, and helping local wildlife.</p>
@@ -590,34 +891,6 @@
                   <tr><th scope="row">What I built</th><td>Passwords are hashed with bcrypt. After the password check, the server sends a 6-digit one-time code, and only a correct, unexpired code gets a session token. I added account lockout after repeated failures and ran it over HTTPS with a certificate signed by my own small test CA.</td></tr>
                   <tr><th scope="row">Technologies</th><td>Python, Flask, SQLite, bcrypt, TLS</td></tr>
                   <tr><th scope="row">Links</th><td>The repository is private because it's graded course work. I'm happy to walk through it.</td></tr>
-                </table>
-              </article>
-
-              <article class="card pf-project" id="card-portfolio">
-                <h3>This portfolio</h3>
-                <p class="meta">Personal project &middot; 2026</p>
-                <figure class="pf-figure pf-thumb">
-                  <img src="assets/img/desktop.svg" width="320" height="200" loading="lazy" alt="Sketch of the XP-style desktop inside the monitor, with icons, a Welcome window and a Start button">
-                  <figcaption>&ldquo;Log in. The password is on the sticky note.&rdquo;</figcaption>
-                </figure>
-                <p>A late-90s bedroom you can look around, with a working XP-style desktop inside the monitor: draggable windows, a Start menu, Minesweeper, and a few secrets.</p>
-                <table class="pf-facts">
-                  <tr><th scope="row">What I built</th><td>Everything, by hand. Every piece of content also exists as plain HTML (this page), so it works with JavaScript turned off and with screen readers.</td></tr>
-                  <tr><th scope="row">Technologies</th><td>HTML, CSS, JavaScript, inline SVG. No frameworks or libraries.</td></tr>
-                </table>
-              </article>
-
-              <article class="card pf-project" id="card-boba">
-                <h3>Bubble Tea flavor picker</h3>
-                <p class="meta">Personal page &middot; individual &middot; 2026</p>
-                <figure class="pf-figure pf-thumb">
-                  <img src="assets/img/boba.svg" width="210" height="270" loading="lazy" alt="Cartoon cup of brown sugar milk tea with tapioca pearls and a smiling face">
-                  <figcaption>&ldquo;Pick a flavor, any flavor.&rdquo;</figcaption>
-                </figure>
-                <p>A one-page site about bubble tea, hosted on GitHub Pages. Six flavor buttons (brown sugar, taro, matcha, mango, strawberry, Thai tea) swap the picture, name and description with a little JavaScript.</p>
-                <table class="pf-facts">
-                  <tr><th scope="row">Technologies</th><td>HTML, JavaScript, SVG, GitHub Pages</td></tr>
-                  <tr><th scope="row">Links</th><td><a href="https://nogget.github.io/">Live site</a> &middot; <a href="https://github.com/nogget/nogget.github.io">Repository on GitHub</a></td></tr>
                 </table>
               </article>
             </div>
@@ -696,7 +969,7 @@
           <section class="pf-panel" id="contact" aria-labelledby="contact-title">
             <h2 class="pf-panel-title" id="contact-title">Contact</h2>
             <div class="pf-panel-body">
-              <p>I'm open to internships and new-grad roles in computing. Have an opportunity or a question about my work? E-mail me, and I'll get back to you soon.</p>
+              <p>Interested in my work or collaborating? Feel free to reach out!</p>
               <table class="pf-facts pf-contact">
                 <tr><th scope="row">E-mail</th><td><a href="mailto:xnogget@gmail.com" data-config-email><span data-config-email-text>xnogget@gmail.com</span></a></td></tr>
                 <tr><th scope="row">GitHub</th><td><a href="https://github.com/nogget">github.com/nogget</a></td></tr>
@@ -709,7 +982,8 @@
       </div>
 
       <footer class="pf-footer">
-        <p><img class="pf-gif" src="assets/gif/goldfish.gif" width="48" height="28" alt="">&copy; 2026 Ayanne &middot; Built by hand with HTML, CSS and a little JavaScript &middot; No trackers</p>
+        <img class="pf-gif-bar" src="assets/gif/construction.gif" width="160" height="22" alt="">
+        <p>&copy; 2026 Ayanne &middot; Built by hand with HTML, CSS and a little JavaScript &middot; No trackers</p>
         <p><a href="#recruiter">Back to top</a></p>
       </footer>
     </div>
