@@ -66,7 +66,7 @@ Interested in my work or collaborating? Feel free to reach out!
 
 - Email: [xnogget@gmail.com](mailto:xnogget@gmail.com)
 - GitHub: [nogget](https://github.com/nogget)
-- LinkedIn: [Ayanne Amboy](https://www.linkedin.com/in/aya-amboy-0a3a15400/)
+- LinkedIn: [Ayanne A.](https://www.linkedin.com/in/aya-amboy-0a3a15400/)
 
 Created by Ayanne A., Computer Science student at
 California State University, Sacramento for CSC 139 – Operating System
