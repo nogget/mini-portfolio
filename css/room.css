@@ -946,3 +946,25 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .im-toast:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
 @keyframes toastUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .im-toast { animation: none; } }
+
+/* ---------- IE start page: original late-90s portal ---------- */
+.portal { flex: 1; overflow: auto; background: #fff; font: 13px/1.35 "Times New Roman", serif; color: #000; }
+.portal a { color: #00c; }
+.portal a:visited { color: #551a8b; }
+.portal-top { display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 12px 4px; border-bottom: 3px double #c00; flex-wrap: wrap; gap: 6px; }
+.portal-logo { font: italic 900 34px/1 "Arial Black", Arial, sans-serif; color: #c00; letter-spacing: -1px; text-shadow: 2px 2px 0 #ffcc00; }
+.portal-logo span { color: #039; font-size: 20px; }
+.portal-tabs { font: 12px Arial, sans-serif; }
+.portal-marquee { display: block; background: #000080; color: #ff0; font: bold 12px Arial, sans-serif; padding: 2px 0; }
+.portal-search { text-align: center; padding: 10px; background: #ffffcc; border-bottom: 1px solid #cc9; font: 13px Arial, sans-serif; }
+.portal-search input { font: 13px Arial, sans-serif; }
+.portal-cols { display: flex; gap: 10px; padding: 10px 12px; }
+.portal-main { flex: 1; min-width: 0; }
+.portal-side { width: 190px; flex: none; }
+.portal-dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 16px; margin-bottom: 12px; }
+.portal-dir b { font-size: 15px; }
+.portal-box { border: 1px solid #669; margin-bottom: 10px; }
+.portal-box-h { background: #336; color: #fff; font: bold 12px Arial, sans-serif; padding: 2px 6px; }
+.portal-box p { margin: 6px; }
+.portal-foot { text-align: center; font: 11px Arial, sans-serif; color: #555; padding: 8px 0 14px; border-top: 1px solid #ccc; }
+.portal-counter { display: inline-block; background: #000; color: #0f0; font: bold 12px "Courier New", monospace; padding: 1px 4px; letter-spacing: 2px; }
