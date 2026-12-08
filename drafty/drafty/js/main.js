@@ -103,7 +103,6 @@ const CONFIG = {
     drive: '<svg viewBox="0 0 48 48"><rect x="4" y="16" width="40" height="18" rx="3" fill="#d9d4c4" stroke="#7a7460" stroke-width="2"/><rect x="8" y="26" width="18" height="3" fill="#7a7460"/><circle cx="37" cy="27" r="2.5" fill="#3ddc6a"/><rect x="4" y="16" width="40" height="5" fill="#fff" opacity=".4"/></svg>',
     cd: '<svg viewBox="0 0 48 48"><rect x="4" y="18" width="40" height="16" rx="3" fill="#d9d4c4" stroke="#7a7460" stroke-width="2"/><circle cx="24" cy="14" r="11" fill="#e9eef7" stroke="#9aa6bf" stroke-width="2"/><circle cx="24" cy="14" r="3" fill="#9fd6ff"/><path d="M24 3a11 11 0 0 1 10 6" stroke="#ff8fb1" stroke-width="3" fill="none"/></svg>',
     cmd: '<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="2" fill="#000" stroke="#6b7da3" stroke-width="2"/><rect x="4" y="8" width="40" height="6" fill="#3b78e7"/><path d="M10 22l6 4-6 4" fill="none" stroke="#c0c0c0" stroke-width="2.5"/><path d="M19 31h9" stroke="#c0c0c0" stroke-width="2.5"/></svg>',
-    ram: '<svg viewBox="0 0 48 48"><rect x="4" y="16" width="40" height="16" rx="1" fill="#1f7a3a" stroke="#0d4a20" stroke-width="2"/><g fill="#111"><rect x="8" y="19" width="6" height="8"/><rect x="17" y="19" width="6" height="8"/><rect x="26" y="19" width="6" height="8"/><rect x="35" y="19" width="6" height="8"/></g><g fill="#f5c542"><rect x="7" y="32" width="2" height="4"/><rect x="11" y="32" width="2" height="4"/><rect x="15" y="32" width="2" height="4"/><rect x="19" y="32" width="2" height="4"/><rect x="27" y="32" width="2" height="4"/><rect x="31" y="32" width="2" height="4"/><rect x="35" y="32" width="2" height="4"/><rect x="39" y="32" width="2" height="4"/></g><circle cx="38" cy="12" r="8" fill="#ffd22e" stroke="#9a7a00" stroke-width="2"/><path d="M38 8v5M38 15.5v.5" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg>',
   };
 
   // original avatar: a pixel goldfish with hearts and bubbles (drawn from a pixel map)
@@ -598,7 +597,6 @@ const CONFIG = {
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
       { id: 'mines', label: 'Minesweeper', icon: 'mine', open: () => openMines() },
-      { id: 'ram', label: 'download_more_ram.exe', icon: 'ram', open: () => downloadRam() },
       { id: 'recycle', label: 'Recycle Bin', icon: 'bin', open: () => openRecycle() },
       { id: 'recruiter', label: 'Plain Portfolio', icon: 'star', href: '#recruiter' },
     ];
@@ -777,6 +775,8 @@ const CONFIG = {
       $$('[aria-labelledby]', copy).forEach((n) => n.removeAttribute('aria-labelledby'));
       copy.removeAttribute('aria-labelledby');
       copy.classList.remove('section', 'intro');
+      // collapsed sections (like Experience) always show their content inside a window
+      $$('details', copy).forEach((d) => { d.open = true; });
       $$('.wrap', copy).forEach((n) => n.classList.remove('wrap', 'read'));
       // external links open in a new tab so the desktop stays open
       $$('a[href^="http"]', copy).forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
@@ -1344,19 +1344,6 @@ const CONFIG = {
       });
       const rec = WM.get(id);
       if (rec) rec.el.classList.remove('maximized');
-    }
-
-    // ---------- the fake error popup ----------
-    function downloadRam() {
-      progressDialog('Downloading...', 'Saving more_ram.zip from downloadmoreram.example', [
-        'Connecting to server...', 'Negotiating with the server...', 'Downloading 64 MB...', 'Downloading 128 MB...', 'Installing RAM...',
-      ], fakeCrash, 'globe');
-    }
-    function fakeCrash() {
-      dialog('download_more_ram.exe', 'error', 'download_more_ram.exe has encountered a problem and needs to close. We are sorry for the inconvenience.\n\nError 0x00000RAM: not enough memory to download more memory.', [
-        { label: 'Send Error Report', run: () => dialog('Error Reporting', 'info', 'Thank you! Your report was sent to /dev/null.\n\nIf you actually want to reach me, the Contact window works for real.', [{ label: 'Contact', run: openContact }, { label: 'OK' }]) },
-        { label: 'Don\u2019t Send' },
-      ]);
     }
 
     // ---------- Run... ----------
@@ -2082,6 +2069,14 @@ const CONFIG = {
   // =========================================================================
   // Hash links: #recruiter (and other sections) always work, even from the OS
   // =========================================================================
+  // a link to a collapsed section (like #experience) opens it
+  function openTargetDetails() {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const details = target && target.querySelector('details');
+    if (details) details.open = true;
+  }
+  openTargetDetails();
+  window.addEventListener('hashchange', openTargetDetails);
   window.addEventListener('hashchange', () => {
     if (!osRoot.hidden && location.hash && location.hash !== '#room') OS.exitToRecruiter(location.hash);
   });

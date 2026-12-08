@@ -56,13 +56,18 @@ html:not(.js) .js-only { display: none !important; }
 .room.is-zoomed .skip-room,
 .room.is-zoomed .tilt-btn { opacity: 0; pointer-events: none; }
 
-.skip-room {
+/* a classic Windows push button, matching the plain portfolio */
+.skip-room, .skip-room:visited {
   position: absolute; top: max(0.75rem, env(safe-area-inset-top)); left: 0.75rem; z-index: 5;
-  background: #ffd36b; color: #111; font-weight: 800; text-decoration: none;
-  padding: 0.55rem 0.95rem; border-radius: 999px; box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  padding: 5px 14px; background: #d4d0c8; color: #000; text-decoration: none;
+  font: bold 12px Tahoma, Verdana, sans-serif; border-radius: 0;
+  outline: 1px solid #000; outline-offset: -1px;
+  box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #ece9e2, 3px 3px 0 rgba(0,0,0,0.35);
   transition: opacity 0.3s;
 }
-.skip-room:hover, .skip-room:focus-visible { background: #fff; color: #111; outline: 3px solid #fff; outline-offset: 2px; }
+.skip-room:hover { background: #dedad2; color: #000; }
+.skip-room:active { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff, inset 2px 2px #808080; padding: 6px 13px 4px 15px; }
+.skip-room:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
 
 .nameplate {
   position: absolute; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 4;
@@ -71,7 +76,6 @@ html:not(.js) .js-only { display: none !important; }
   border-radius: 12px; backdrop-filter: blur(6px);
   transition: opacity 0.3s;
 }
-.nameplate h1 { font-size: 2.1rem; line-height: 1; margin: 0 0 0.4rem; color: #fff; }
 .np-kicker { margin: 0 0 0.35rem; font: 600 0.72rem/1 ui-monospace, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd36b; }
 .np-line { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.45; color: #e7ecf7; }
 .np-line strong { color: #fff; }
@@ -89,7 +93,6 @@ html:not(.js) .js-only { display: none !important; }
 @media (max-width: 40rem) {
   .nameplate { left: 0.5rem; right: 0.5rem; max-width: none; padding: 0.75rem 0.9rem; }
   .tilt-btn { top: auto; right: 0.75rem; bottom: calc(100% - 7rem); font-size: 0.78rem; padding: 0.35rem 0.7rem; }
-  .nameplate h1 { font-size: 1.6rem; }
   .np-line { font-size: 0.86rem; }
 }
 @media (max-height: 30rem) and (orientation: landscape) {

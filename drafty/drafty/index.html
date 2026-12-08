@@ -380,8 +380,7 @@
     </svg>
 
     <div class="nameplate" id="nameplate">
-      <p class="np-kicker">Portfolio</p>
-      <h1>Ayanne</h1>
+      <h1 class="np-kicker">Portfolio<span class="visually-hidden"> of Ayanne</span></h1>
       <p class="np-line">Computer Science student at <strong>Sacramento State</strong> (graduating Spring 2027). I build front-end features for mobile and web apps, and I'm open to roles across <strong>software</strong>, <strong>web and mobile</strong>, <strong>security</strong>, <strong>IT</strong>, and beyond.</p>
       <ul class="np-links">
         <li><a href="https://github.com/nogget">GitHub</a></li>
@@ -406,7 +405,6 @@
 
       <header class="pf-banner">
         <div class="pf-banner-text">
-          <p class="pf-name">Ayanne</p>
           <p class="pf-tagline">Computer Science &middot; Sacramento State &middot; Class of 2027</p>
         </div>
         <p class="pf-banner-role">Software &middot; Web &amp; mobile &middot; Security &middot; IT</p>
@@ -594,20 +592,21 @@
                 </table>
               </article>
 
-              <article class="card pf-project" id="card-fancify">
-                <h3>Fancify My Text</h3>
-                <p class="meta">Course assignment &middot; individual &middot; 2026</p>
-                <p>A small DOM exercise: buttons and radio buttons that restyle a text box, plus a "Moo" button that uppercases the text and adds "-Moo" to the end of every sentence.</p>
+              <article class="card pf-project" id="card-boba">
+                <h3>Bubble Tea flavor picker</h3>
+                <p class="meta">Personal page &middot; individual &middot; 2026</p>
+                <p>A one-page site about bubble tea, hosted on GitHub Pages. Six flavor buttons (brown sugar, taro, matcha, mango, strawberry, Thai tea) swap the picture, name and description with a little JavaScript.</p>
                 <table class="pf-facts">
-                  <tr><th scope="row">Technologies</th><td>HTML, CSS, JavaScript</td></tr>
-                  <tr><th scope="row">Links</th><td><a href="https://github.com/nogget/CSC196A-Assignment5">Repository on GitHub</a></td></tr>
+                  <tr><th scope="row">Technologies</th><td>HTML, JavaScript, SVG, GitHub Pages</td></tr>
+                  <tr><th scope="row">Links</th><td><a href="https://nogget.github.io/">Live site</a> &middot; <a href="https://github.com/nogget/nogget.github.io">Repository on GitHub</a></td></tr>
                 </table>
               </article>
             </div>
           </section>
 
           <section class="pf-panel" id="experience" aria-labelledby="experience-title">
-            <h2 class="pf-panel-title" id="experience-title">Experience and education</h2>
+            <details class="pf-collapse">
+            <summary class="pf-panel-title"><h2 id="experience-title">Experience and education</h2><span class="pf-winbtn" aria-hidden="true"></span></summary>
             <div class="pf-panel-body">
               <ol class="timeline">
                 <li>
@@ -658,6 +657,7 @@
                 </li>
               </ol>
             </div>
+            </details>
           </section>
 
           <section class="pf-panel" id="skills" aria-labelledby="skills-title">
@@ -677,7 +677,7 @@
           <section class="pf-panel" id="contact" aria-labelledby="contact-title">
             <h2 class="pf-panel-title" id="contact-title">Contact</h2>
             <div class="pf-panel-body">
-              <p>Feel free to contact me! I'm looking for internships and new-grad roles in software development, web and mobile, security, IT, or anything else computer-related. Whether you have an opportunity in mind, a question about one of my projects, or just want to say hello, I'd be happy to hear from you. E-mail is the best way to reach me.</p>
+              <p>I'm open to internships and new-grad roles in computing. Have an opportunity or a question about my work? E-mail me, and I'll get back to you soon.</p>
               <table class="pf-facts pf-contact">
                 <tr><th scope="row">E-mail</th><td><a href="mailto:xnogget@gmail.com" data-config-email><span data-config-email-text>xnogget@gmail.com</span></a></td></tr>
                 <tr><th scope="row">GitHub</th><td><a href="https://github.com/nogget">github.com/nogget</a></td></tr>
