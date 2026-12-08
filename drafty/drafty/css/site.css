@@ -287,3 +287,183 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 .shot-ph code { align-self: flex-start; font-size: 0.8rem; }
 .shot figcaption { font-size: 0.88rem; color: var(--ink-soft); padding: 0.4rem 0.2rem 0; }
 .case-body h3[id], .case-body .callout, .case-body figure[id] { scroll-margin-top: 7rem; }
+
+/* =====================================================================
+   PLAIN PORTFOLIO (#recruiter): a classic Windows-era personal site.
+   Tahoma/Verdana, beveled silver panels, muted blue title bars,
+   a sidebar, and ordinary underlined links. Scoped to .pf so the
+   case study page keeps its own look.
+   ===================================================================== */
+.pf {
+  --pf-silver: #d4d0c8;
+  --pf-silver-light: #ece9e2;
+  --pf-face: #f7f6f2;
+  --pf-shadow: #808080;
+  --pf-dark: #404040;
+  --pf-navy: #1f3a6e;
+  --pf-blue: #3a5f9c;
+  --pf-blue-soft: #a9b9d6;
+  --pf-ink: #1b1b1b;
+  --pf-ink-soft: #4b4f58;
+  --pf-link: #1c3f94;
+  --pf-visited: #5b2a86;
+  --pf-hover: #b3261e;
+  background: #9aa8bf repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 4px);
+  color: var(--pf-ink);
+  font: 14px/1.6 Tahoma, Verdana, "Segoe UI", Geneva, sans-serif;
+  padding: 24px 12px 40px;
+}
+.pf a { color: var(--pf-link); text-decoration: underline; text-underline-offset: 1px; }
+.pf a:visited { color: var(--pf-visited); }
+.pf a:hover { color: var(--pf-hover); }
+.pf a:focus-visible { outline: 1px dotted #000; outline-offset: 1px; border-radius: 0; }
+.pf code { font: 12px "Lucida Console", Consolas, "Courier New", monospace; background: var(--pf-silver-light); padding: 0 3px; border: 1px solid #c9c5bb; border-radius: 0; }
+
+/* the page itself: one raised silver sheet */
+.pf-page {
+  max-width: 1040px; margin: 0 auto; background: var(--pf-silver);
+  box-shadow: inset -1px -1px var(--pf-dark), inset 1px 1px #fff, inset -2px -2px var(--pf-shadow), inset 2px 2px var(--pf-silver-light), 4px 4px 0 rgba(0,0,0,0.18);
+  padding: 4px;
+}
+
+/* banner + menu bar */
+.pf-banner {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 18px 20px 14px; color: #fff;
+  background: linear-gradient(90deg, #13306a 0%, var(--pf-blue) 55%, #7f97c3 100%);
+  border-bottom: 1px solid #0c1f47;
+}
+.pf-name { margin: 0; font: bold 32px/1.1 Verdana, Tahoma, sans-serif; letter-spacing: -0.5px; text-shadow: 1px 1px 0 #0c1f47; }
+.pf-tagline { margin: 4px 0 0; font-size: 13px; color: #dfe7f5; }
+.pf-banner-role { margin: 0; font-size: 12px; color: #eef2fa; font-style: italic; }
+.pf-menubar {
+  display: flex; flex-wrap: wrap; gap: 0; padding: 3px 4px; margin-bottom: 8px;
+  background: var(--pf-silver); border-bottom: 1px solid var(--pf-shadow); box-shadow: 0 1px 0 #fff;
+  font-size: 12px;
+}
+.pf-menubar a, .pf-menubar a:visited { color: #000; text-decoration: none; padding: 2px 9px; border: 1px solid transparent; }
+.pf-menubar a:hover { color: #000; border-color: #fff var(--pf-shadow) var(--pf-shadow) #fff; }
+.pf-menubar a:active { border-color: var(--pf-shadow) #fff #fff var(--pf-shadow); }
+
+/* two columns: sidebar + content */
+.pf-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 10px; padding: 0 6px 6px; align-items: start; }
+.pf-sidebar { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 10px; }
+.pf-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* sidebar boxes and content panels share the same raised frame + title bar */
+.pf-box, .pf-panel {
+  background: var(--pf-silver);
+  box-shadow: inset -1px -1px var(--pf-dark), inset 1px 1px var(--pf-silver-light), inset -2px -2px var(--pf-shadow), inset 2px 2px #fff;
+  padding: 3px;
+  scroll-margin-top: 12px;
+}
+.pf-box-title, .pf-panel-title {
+  margin: 0; padding: 3px 7px; color: #fff; font: bold 12px/1.4 Tahoma, Verdana, sans-serif; letter-spacing: 0.2px;
+  background: linear-gradient(90deg, var(--pf-navy), var(--pf-blue) 60%, var(--pf-blue-soft));
+}
+.pf-panel-title { font-size: 13px; padding: 4px 8px; }
+.pf-box > :not(.pf-box-title) { margin: 6px 4px 4px; }
+.pf-panel-body {
+  margin-top: 3px; padding: 14px 18px 16px; background: var(--pf-face);
+  box-shadow: inset 1px 1px var(--pf-shadow), inset -1px -1px #fff;
+}
+.pf-panel-body > :last-child { margin-bottom: 0; }
+.pf p { margin: 0 0 12px; }
+
+.pf-navlist { list-style: none; padding: 0; font-size: 13px; }
+.pf-navlist li { padding: 2px 0 2px 12px; position: relative; }
+.pf-navlist li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 4px; height: 4px; background: var(--pf-blue); }
+.pf-quick { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 12px; line-height: 1.45; }
+.pf-quick dt { font-weight: bold; color: var(--pf-ink-soft); }
+.pf-quick dd { margin: 0; }
+
+/* intro */
+.pf .headline { font-size: 15px; }
+.pf .headline strong { color: var(--pf-navy); }
+.pf-label { font-weight: bold; margin-bottom: 4px !important; }
+.pf .focus-list { margin: 0 0 14px; padding-left: 22px; }
+.pf .focus-list li { margin: 1px 0; }
+
+/* classic push buttons */
+.pf-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-btn, .pf-btn:visited {
+  display: inline-block; min-width: 96px; padding: 4px 14px; text-align: center;
+  font: 12px Tahoma, Verdana, sans-serif; color: #000; text-decoration: none; background: var(--pf-silver);
+  box-shadow: inset -1px -1px var(--pf-dark), inset 1px 1px #fff, inset -2px -2px var(--pf-shadow), inset 2px 2px var(--pf-silver-light);
+}
+.pf-btn:hover { color: #000; background: #dedad2; }
+.pf-btn:active { box-shadow: inset 1px 1px var(--pf-dark), inset -1px -1px #fff, inset 2px 2px var(--pf-shadow); padding: 5px 13px 3px 15px; }
+.pf-btn-default { outline: 1px solid #000; outline-offset: -1px; font-weight: bold; }
+.pf .pf-btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+
+/* projects */
+.pf-project + .pf-project { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--pf-shadow); box-shadow: inset 0 1px 0 #fff; }
+.pf-project h3 { margin: 0 0 2px; font: bold 16px/1.35 Verdana, Tahoma, sans-serif; color: var(--pf-navy); }
+.pf-project h3 a, .pf-project h3 a:visited { color: var(--pf-navy); }
+.pf .meta { margin: 0 0 8px; font-size: 12px; color: var(--pf-ink-soft); }
+.pf-figure { float: right; width: min(300px, 42%); margin: 2px 0 10px 16px; padding: 3px; background: var(--pf-silver); box-shadow: inset -1px -1px var(--pf-dark), inset 1px 1px #fff; }
+.pf-figure svg { display: block; width: 100%; height: auto; box-shadow: inset 1px 1px var(--pf-shadow); }
+.pf-figure figcaption { font-size: 11px; color: var(--pf-ink-soft); padding: 4px 3px 1px; line-height: 1.35; }
+.pf-facts { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--pf-shadow); margin-top: 6px; }
+.pf-facts th, .pf-facts td { border: 1px solid #c4c0b6; padding: 6px 9px; text-align: left; vertical-align: top; }
+.pf-facts th { width: 9.5rem; background: #e6e3dc; font-weight: bold; color: #2c2c2c; white-space: nowrap; }
+.pf-facts ul { margin: 0; padding-left: 18px; }
+.pf-facts li + li { margin-top: 3px; }
+.pf-note { font-size: 12px; color: var(--pf-ink-soft); }
+.pf-contact { width: auto; min-width: min(100%, 26rem); margin: 4px 0 14px; }
+.pf-contact th { width: auto; }
+
+/* experience */
+.pf .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pf .timeline > li { display: grid; grid-template-columns: 10rem 1fr; gap: 12px; border: 0; padding: 0 0 12px; border-bottom: 1px dotted #a9a59b; }
+.pf .timeline > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pf .timeline .when { margin: 0; font-size: 12px; font-weight: bold; color: var(--pf-navy); }
+.pf .timeline h3 { margin: 0 0 1px; font-size: 14px; }
+.pf .timeline .muted { margin: 0 0 4px; font-size: 12px; color: var(--pf-ink-soft); }
+.pf .timeline ul { margin: 0; padding-left: 18px; }
+
+/* skills: a two-column property list */
+.pf .skills { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; background: #fff; border: 1px solid var(--pf-shadow); }
+.pf .skills > div { display: grid; grid-template-columns: 11rem 1fr; border-bottom: 1px solid #c4c0b6; }
+.pf .skills > div:last-child { border-bottom: 0; }
+.pf .skills dt { margin: 0; padding: 6px 9px; font-weight: bold; background: #e6e3dc; border-right: 1px solid #c4c0b6; font-size: 13px; }
+.pf .skills dd { margin: 0; padding: 6px 9px; color: var(--pf-ink); font-size: 13px; }
+
+/* footer */
+.pf-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin: 4px 6px 2px; padding: 6px 8px; font-size: 11px; color: var(--pf-ink-soft); box-shadow: inset 1px 1px var(--pf-shadow), inset -1px -1px #fff; }
+.pf-footer p { margin: 0; }
+
+/* undo the older shared styles (pills, rounded cards, monospace) inside the classic page */
+.pf .focus-list { display: block; }
+.pf .focus-list li { border: 0; background: none; border-radius: 0; padding: 0; font-size: inherit; list-style: square; }
+.pf .card { display: block; background: none; border: 0; border-radius: 0; padding: 0; }
+.pf .card p { font-size: inherit; }
+.pf .pf-project h3 { font-size: 16px; }
+.pf .meta, .pf .card .meta, .pf .timeline .when { font-family: Tahoma, Verdana, sans-serif; letter-spacing: 0; }
+.pf .timeline ul { list-style: square; }
+.pf a.pf-btn, .pf a.pf-btn:visited, .pf a.pf-btn:hover { color: #000; text-decoration: none; }
+
+/* narrow screens: the sidebar stacks above the content */
+@media (max-width: 760px) {
+  .pf { padding: 0; }
+  .pf-page { box-shadow: none; }
+  .pf-layout { grid-template-columns: 1fr; padding: 0 4px 4px; }
+  .pf-sidebar { position: static; }
+  .pf-sidebar .pf-box:not(:first-child) { display: none; }
+  .pf-sidebar .pf-navlist { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .pf-menubar { display: none; }
+  .pf-name { font-size: 26px; }
+  .pf-panel-body { padding: 12px; }
+  .pf-figure { float: none; width: 100%; margin: 4px 0 10px; }
+  .pf-facts th { white-space: normal; width: 7rem; }
+  .pf .timeline > li, .pf .skills > div { grid-template-columns: 1fr; gap: 2px; }
+  .pf .skills dt { border-right: 0; }
+}
+
+@media print {
+  .pf { background: #fff; padding: 0; }
+  .pf-page, .pf-box, .pf-panel { box-shadow: none; background: #fff; }
+  .pf-sidebar, .pf-menubar { display: none; }
+  .pf-layout { grid-template-columns: 1fr; }
+  .pf-banner, .pf-box-title, .pf-panel-title { background: none; color: #000; text-shadow: none; }
+}

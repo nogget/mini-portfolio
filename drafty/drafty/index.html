@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ayanne | Computer Science student at Sacramento State</title>
-  <meta name="description" content="Portfolio of Ayanne, a Computer Science student at Sacramento State (Spring 2027) working on front-end for mobile and web, heading toward cybersecurity and UI design. Featured: the Cougar Electric technician map and work forms.">
+  <meta name="description" content="Portfolio of Ayanne, a Computer Science student at Sacramento State (Spring 2027) building front-end features for mobile and web apps, and looking for internships and new-grad roles in any computer-related field. Featured: the Cougar Electric technician map and work forms.">
   <meta name="theme-color" content="#0b1020">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
@@ -380,13 +380,13 @@
     </svg>
 
     <div class="nameplate" id="nameplate">
-      <p class="np-kicker">nogget.github.io</p>
+      <p class="np-kicker">Portfolio</p>
       <h1>Ayanne</h1>
-      <p class="np-line">Computer Science student at <strong>Sacramento State</strong> (graduating Spring 2027). I build front-end features for mobile and web apps, and I'm heading toward <strong>cybersecurity</strong> and <strong>UI design</strong>.</p>
+      <p class="np-line">Computer Science student at <strong>Sacramento State</strong> (graduating Spring 2027). I build front-end features for mobile and web apps, and I'm open to roles across <strong>software</strong>, <strong>web and mobile</strong>, <strong>security</strong>, <strong>IT</strong>, and beyond.</p>
       <ul class="np-links">
         <li><a href="https://github.com/nogget">GitHub</a></li>
         <li><a href="projects/cougar-electric.html">Case study</a></li>
-        <li><a href="mailto:[YOUR_EMAIL]" data-config-email>Email</a></li>
+        <li><a href="mailto:xnogget@gmail.com" data-config-email>Email</a></li>
         <li><a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>LinkedIn</a></li>
       </ul>
       <p class="np-hint"><span class="js-only">Click the monitor to log in. </span><a href="#recruiter">Skip to plain portfolio</a></p>
@@ -399,213 +399,301 @@
   <div id="os" class="os" hidden></div>
 
   <!-- ===================== PLAIN PORTFOLIO (normal HTML, same content) ===================== -->
-  <div id="recruiter" class="recruiter" tabindex="-1">
-    <header class="topbar">
-      <div class="wrap">
-        <a class="brand" href="#recruiter">Ayanne<span>.</span></a>
-        <nav class="topnav" aria-label="Plain portfolio">
-          <a href="#about">About</a>
-          <a href="#featured">Case study</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-          <a href="#room" class="js-only">Back to the room</a>
-        </nav>
-      </div>
-    </header>
+  <!-- The desktop windows copy text from #intro .headline, #intro .focus-list, #about,
+       #projects .card, #experience and #skills, so keep those ids and classes. -->
+  <div id="recruiter" class="recruiter pf" tabindex="-1">
+    <div class="pf-page">
 
-    <main id="main">
-      <section class="intro" id="intro" aria-labelledby="intro-title">
-        <div class="wrap">
-          <p class="kicker">Plain portfolio &middot; same content, no animation</p>
-          <h2 id="intro-title" class="intro-title">Ayanne</h2>
-          <p class="headline">Computer Science student at <strong>Sacramento State</strong>, graduating <strong>Spring 2027</strong>. I build front-end features for mobile and web apps, and I'm working toward <strong>cybersecurity</strong> and <strong>UI design</strong>.</p>
-          <ul class="focus-list" aria-label="Focus areas">
-            <li>React Native / Expo front-end</li>
-            <li>TypeScript and JavaScript</li>
-            <li>Security: auth, Firestore rules, crypto coursework</li>
-            <li>UI and visual design</li>
-          </ul>
-          <ul class="links">
-            <li><a class="btn primary" href="projects/cougar-electric.html">Read the featured case study</a></li>
-            <li><a class="btn" href="https://github.com/nogget">GitHub: nogget</a></li>
-            <li><a class="btn" href="mailto:[YOUR_EMAIL]" data-config-email>Email: <span data-config-email-text>[YOUR_EMAIL]</span></a></li>
-            <li><a class="btn" href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>LinkedIn</a></li>
-          </ul>
+      <header class="pf-banner">
+        <div class="pf-banner-text">
+          <p class="pf-name">Ayanne</p>
+          <p class="pf-tagline">Computer Science &middot; Sacramento State &middot; Class of 2027</p>
         </div>
-      </section>
+        <p class="pf-banner-role">Software &middot; Web &amp; mobile &middot; Security &middot; IT</p>
+      </header>
 
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="wrap read">
-          <h2 id="about-title">About me</h2>
-          <p>I'm a CS student at Sacramento State. I transferred from Solano Community College, and I work as a student assistant while I finish my degree. Before that I was an engineering and sales intern at CKC Automation for about a year and a half.</p>
-          <p>Most of my recent code is front-end work on a real client app. In our senior project, a dispatch app for an electrical contractor, I built the map where customers find nearby electricians and the forms electricians fill out on site. I like the part where the UI has to survive real life: bad coordinates, slow servers, no signal in a basement.</p>
-          <p>The other thing I keep coming back to is security. I've taken classes in cryptography, computer forensics, and computer systems attacks and countermeasures, and I built a two-factor login system for a class. I want to work in cybersecurity or in design, and honestly I think the two meet more than people say: a lot of security problems start with a confusing screen.</p>
-        </div>
-      </section>
+      <nav class="pf-menubar" aria-label="Portfolio pages">
+        <a href="#intro">Home</a>
+        <a href="#about">About</a>
+        <a href="#featured">Featured project</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <section class="section" id="featured" aria-labelledby="featured-title">
-        <div class="wrap">
-          <h2 id="featured-title">Featured case study</h2>
-          <article class="feature">
-            <div>
-              <h3><a href="projects/cougar-electric.html">Cougar Electric: technician map and on-site work forms</a></h3>
-              <p class="muted">CSC 190 senior project &middot; 6-person team &middot; React Native, Expo, TypeScript, Firebase, Leaflet</p>
-              <p>An emergency electrician dispatch app for a real client. I built two features end to end:</p>
-              <ul>
-                <li><strong>Nearby technician map (CE-34):</strong> one map contract with two engines (react-native-maps on phones, Leaflet in the browser), pin clustering, real drive times from OSRM with a labeled fallback, filters.</li>
-                <li><strong>Estimate and work documentation forms (CE-46):</strong> a 4-step flow with a price book, labor timer, before/after photos, signature pad, and drafts that autosave on the phone.</li>
-                <li>35 unit tests with <code>node --test</code>. The write-up covers three real problems: the map API that only worked on phones, dependency conflicts after an Expo upgrade, and markers that crashed or piled up.</li>
+      <div class="pf-layout">
+        <aside class="pf-sidebar">
+          <nav class="pf-box" aria-labelledby="pf-nav-title">
+            <h2 class="pf-box-title" id="pf-nav-title">Navigation</h2>
+            <ul class="pf-navlist">
+              <li><a href="#intro">Welcome</a></li>
+              <li><a href="#about">About me</a></li>
+              <li><a href="#featured">Featured project</a></li>
+              <li><a href="#projects">Other projects</a></li>
+              <li><a href="#experience">Experience &amp; education</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li class="js-only"><a href="#room">Back to the room</a></li>
+            </ul>
+          </nav>
+
+          <section class="pf-box" aria-labelledby="pf-facts-title">
+            <h2 class="pf-box-title" id="pf-facts-title">Quick facts</h2>
+            <dl class="pf-quick">
+              <dt>School</dt><dd>Sacramento State</dd>
+              <dt>Major</dt><dd>Computer Science</dd>
+              <dt>Graduating</dt><dd>Spring 2027</dd>
+              <dt>Location</dt><dd>Sacramento, CA</dd>
+              <dt>Looking for</dt><dd>Internships and new-grad roles in any computer-related field</dd>
+            </dl>
+          </section>
+
+          <section class="pf-box" aria-labelledby="pf-links-title">
+            <h2 class="pf-box-title" id="pf-links-title">Links</h2>
+            <ul class="pf-navlist">
+              <li><a href="mailto:xnogget@gmail.com" data-config-email>E-mail me</a></li>
+              <li><a href="https://github.com/nogget">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>LinkedIn</a></li>
+              <li><a href="projects/cougar-electric.html">Cougar Electric case study</a></li>
+            </ul>
+          </section>
+
+          <section class="pf-box" aria-labelledby="pf-repos-title">
+            <h2 class="pf-box-title" id="pf-repos-title">Repositories</h2>
+            <ul class="pf-navlist">
+              <li><a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Cougar Electric</a> <span class="pf-note">(team, senior project)</span></li>
+              <li><a href="https://github.com/CSUS146-SP26/146_Group_13">PairPlay</a> <span class="pf-note">(team project)</span></li>
+              <li><a href="https://github.com/loyrZ/MisterDavisGreen-OnlineGame">Greener Davis game</a> <span class="pf-note">(team, CSC 131)</span></li>
+            </ul>
+          </section>
+        </aside>
+
+        <main id="main" class="pf-main">
+          <section class="pf-panel" id="intro" aria-labelledby="intro-title">
+            <h2 class="pf-panel-title" id="intro-title">Welcome</h2>
+            <div class="pf-panel-body">
+              <p class="headline">Hi, I'm Ayanne, a Computer Science student at <strong>Sacramento State</strong>, graduating <strong>Spring 2027</strong>. I build front-end features for mobile and web apps, and I'm looking for my first role anywhere in <strong>computing</strong>: software development, web and mobile, security, IT, or something I haven't tried yet.</p>
+              <p class="pf-label">What I focus on:</p>
+              <ul class="focus-list" aria-label="Focus areas">
+                <li>React Native / Expo front-end</li>
+                <li>TypeScript and JavaScript</li>
+                <li>Security: auth, Firestore rules, crypto coursework</li>
+                <li>UI and visual design</li>
+                <li>Python, C++, and systems coursework</li>
               </ul>
-              <ul class="links">
-                <li><a class="btn primary" href="projects/cougar-electric.html">Read the case study</a></li>
-                <li><a class="btn" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo</a></li>
-              </ul>
+              <p class="pf-buttons">
+                <a class="pf-btn pf-btn-default" href="projects/cougar-electric.html">Read the case study</a>
+                <a class="pf-btn" href="#projects">View projects</a>
+                <a class="pf-btn" href="#contact">Contact me</a>
+              </p>
             </div>
-            <figure>
-              <svg viewBox="0 0 360 240" role="img" aria-labelledby="mini-title" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-                <title id="mini-title">Sketch of the map screen: a service location with numbered clusters and electrician pins around it</title>
-                <rect width="360" height="240" rx="12" fill="#0d1422"/>
-                <g stroke="#1b2538"><line x1="0" y1="60" x2="360" y2="60"/><line x1="0" y1="120" x2="360" y2="120"/><line x1="0" y1="180" x2="360" y2="180"/><line x1="90" y1="0" x2="90" y2="240"/><line x1="180" y1="0" x2="180" y2="240"/><line x1="270" y1="0" x2="270" y2="240"/></g>
-                <circle cx="180" cy="120" r="70" fill="none" stroke="#3a4250" stroke-dasharray="4 5"/>
-                <line x1="232" y1="86" x2="180" y2="120" stroke="#f5b900" stroke-width="2.5" stroke-dasharray="6 5"/>
-                <circle cx="180" cy="120" r="7" fill="#f5b900" stroke="#070b13" stroke-width="3"/>
-                <rect x="217" y="58" width="30" height="26" rx="8" fill="#f5b900"/><text x="232" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#070b13">MR</text>
-                <rect x="120" y="70" width="30" height="26" rx="8" fill="#111722" stroke="#7ee2a8" stroke-width="2"/><text x="135" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">PS</text>
-                <circle cx="110" cy="175" r="16" fill="#111722" stroke="#7ee2a8" stroke-width="3"/><text x="110" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#f8fafc">3</text>
-                <rect x="250" y="150" width="30" height="26" rx="8" fill="#111722" stroke="#8290a6" stroke-width="2"/><text x="265" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#8290a6">TN</text>
-                <rect x="12" y="196" width="336" height="34" rx="8" fill="#111722"/>
-                <text x="24" y="217" font-size="12" fill="#f8fafc">Marcus Reed · 1.0 mi · about 5 min</text>
-              </svg>
-              <figcaption class="muted" style="font-size:.85rem">Simplified sketch. The case study has an interactive version built from the same math.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </section>
+          </section>
 
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="wrap">
-          <h2 id="projects-title">Other work</h2>
-          <p class="muted read">Smaller projects, described honestly. The featured case study above is where the depth is.</p>
-          <div class="cards">
-            <article class="card" id="card-mfa">
-              <h3>Two-factor login server</h3>
-              <p class="meta">CSC 154 &middot; Python, Flask, SQLite, bcrypt &middot; 2026</p>
-              <p>An authentication server and command-line client. Passwords are hashed with bcrypt; after the password check the server sends a 6-digit one-time code, and only a correct, unexpired code gets a session token. I added account lockout after repeated failures and ran it over HTTPS with a certificate signed by my own small test CA.</p>
-              <p class="card-links muted">The repo is private for now because it's graded course work. I'm happy to walk through it.</p>
-            </article>
-            <article class="card" id="card-portfolio">
-              <h3>This portfolio</h3>
-              <p class="meta">Plain HTML, CSS and JavaScript &middot; no libraries &middot; 2026</p>
-              <p>A late-90s bedroom you can look around, with a working XP-style desktop inside the monitor: draggable windows, a Start menu, Minesweeper, and a few secrets. Everything readable also exists as plain HTML, so it works with JavaScript turned off.</p>
-              <p class="card-links"><a href="https://github.com/nogget/nogget.github.io">Source on GitHub</a></p>
-            </article>
-            <article class="card" id="card-fancify">
-              <h3>Fancify My Text</h3>
-              <p class="meta">Course assignment &middot; HTML, CSS, JavaScript &middot; 2026</p>
-              <p>A small DOM exercise: buttons and radio buttons that restyle a text box, plus a "Moo" button that uppercases the text and adds "-Moo" to the end of every sentence. Simple on purpose; I spent most of my time on the sticker-style design.</p>
-              <p class="card-links"><a href="https://github.com/nogget/CSC196A-Assignment5">Repo on GitHub</a></p>
-            </article>
-            <article class="card" id="card-pairplay">
-              <h3>PairPlay</h3>
-              <p class="meta">Team project &middot; front-end &middot; May 2026</p>
-              <p>A video sharing app where creators prove they own their content and get tipped in ETH through smart contracts. I built front-end flows: wallet connection, creator registration, video upload, tipping, moderation status, and browsing.</p>
-            </article>
-            <article class="card" id="card-davis">
-              <h3>Greener Davis environmental games</h3>
-              <p class="meta">5-person team &middot; JavaScript &middot; Oct 2025</p>
-              <p>An online environmental education game for 3rd to 5th graders, hosted on the City of Davis website. I helped design it and build the interactive learning parts.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+          <section class="pf-panel" id="about" aria-labelledby="about-title">
+            <h2 class="pf-panel-title" id="about-title">About me</h2>
+            <div class="pf-panel-body">
+              <p>I'm a CS student at Sacramento State. I transferred from Solano Community College, and I work as a student assistant while I finish my degree. Before that I was an engineering and sales intern at CKC Automation for about a year and a half.</p>
+              <p>Most of my recent code is front-end work on a real client app. In our senior project, a dispatch app for an electrical contractor, I built the map where customers find nearby electricians and the forms electricians fill out on site. I like the part where the UI has to survive real life: bad coordinates, slow servers, no signal in a basement.</p>
+              <p>I've also gone deep on security: I've taken classes in cryptography, computer forensics, and computer systems attacks and countermeasures, and I built a two-factor login system for a class. I'm not tied to one corner of computing. Software development, web and mobile, security, IT, and design all interest me, and the common thread is that I like understanding how the whole system fits together and making it work for the people who use it.</p>
+            </div>
+          </section>
 
-      <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="wrap">
-          <h2 id="experience-title">Experience and education</h2>
-          <ol class="timeline">
-            <li>
-              <p class="when">Mar 2026 &ndash; now</p>
-              <div>
-                <h3>Student Assistant, Division of the State Architect</h3>
-                <p class="muted">Sacramento, CA &middot; working student</p>
-                <ul><li>Index, organize and quality-check scanned documents for readability, completeness and department guidelines.</li></ul>
-              </div>
-            </li>
-            <li>
-              <p class="when">Fall 2026 &ndash; Spring 2027</p>
-              <div>
-                <h3>Senior project developer, Cougar Electric (CSC 190/191)</h3>
-                <p class="muted">Team "Agile Avengers" &middot; client project</p>
-                <ul>
-                  <li>Built the nearby technician map and the estimate and work documentation forms (see <a href="projects/cougar-electric.html">case study</a>).</li>
-                  <li>Earlier stories: photo/video attachment picker, customer Firestore rules, sign-in errors and lockout.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="when">Jun 2024 &ndash; Feb 2026</p>
-              <div>
-                <h3>Engineering &amp; Sales Intern, CKC Automation</h3>
-                <p class="muted">Benicia, CA &middot; former intern</p>
-                <ul>
-                  <li>Updated and maintained technical drawings, schematics and documentation in CAD for the engineering team, especially during overflow.</li>
-                  <li>Produced and edited promotional videos for company products, including a hose crimper machine.</li>
-                  <li>Supported the sales team with data entry and proposals for customer communication.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="when">2024 &ndash; Spring 2027</p>
-              <div>
-                <h3>Computer Science, Sacramento State (in progress)</h3>
-                <p class="muted">Sacramento, CA</p>
-                <ul><li>Relevant courses: Operating System Principles, Cryptography, Computer Forensics, Computer Systems Attacks and Countermeasures, Senior Project.</li></ul>
-              </div>
-            </li>
-            <li>
-              <p class="when">2022 &ndash; 2024</p>
-              <div>
-                <h3>Associate degree for transfer, Solano Community College</h3>
-                <p class="muted">Fairfield, CA &middot; Computer Information Science</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
+          <section class="pf-panel" id="featured" aria-labelledby="featured-title">
+            <h2 class="pf-panel-title" id="featured-title">Featured project</h2>
+            <div class="pf-panel-body">
+              <article class="pf-project">
+                <h3><a href="projects/cougar-electric.html">Cougar Electric: technician map and on-site work forms</a></h3>
+                <p class="meta">CSC 190/191 senior project &middot; 6-person team &middot; real client &middot; Fall 2026 &ndash; Spring 2027</p>
+                <figure class="pf-figure">
+                  <svg viewBox="0 0 360 240" role="img" aria-labelledby="mini-title" xmlns="http://www.w3.org/2000/svg" font-family="Tahoma, Verdana, sans-serif">
+                    <title id="mini-title">Sketch of the map screen: a service location with numbered clusters and electrician pins around it</title>
+                    <rect width="360" height="240" fill="#0d1422"/>
+                    <g stroke="#1b2538"><line x1="0" y1="60" x2="360" y2="60"/><line x1="0" y1="120" x2="360" y2="120"/><line x1="0" y1="180" x2="360" y2="180"/><line x1="90" y1="0" x2="90" y2="240"/><line x1="180" y1="0" x2="180" y2="240"/><line x1="270" y1="0" x2="270" y2="240"/></g>
+                    <circle cx="180" cy="120" r="70" fill="none" stroke="#3a4250" stroke-dasharray="4 5"/>
+                    <line x1="232" y1="86" x2="180" y2="120" stroke="#f5b900" stroke-width="2.5" stroke-dasharray="6 5"/>
+                    <circle cx="180" cy="120" r="7" fill="#f5b900" stroke="#070b13" stroke-width="3"/>
+                    <rect x="217" y="58" width="30" height="26" rx="8" fill="#f5b900"/><text x="232" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#070b13">MR</text>
+                    <rect x="120" y="70" width="30" height="26" rx="8" fill="#111722" stroke="#7ee2a8" stroke-width="2"/><text x="135" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">PS</text>
+                    <circle cx="110" cy="175" r="16" fill="#111722" stroke="#7ee2a8" stroke-width="3"/><text x="110" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#f8fafc">3</text>
+                    <rect x="250" y="150" width="30" height="26" rx="8" fill="#111722" stroke="#8290a6" stroke-width="2"/><text x="265" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#8290a6">TN</text>
+                    <rect x="12" y="196" width="336" height="34" rx="8" fill="#111722"/>
+                    <text x="24" y="217" font-size="12" fill="#f8fafc">Marcus Reed · 1.0 mi · about 5 min</text>
+                  </svg>
+                  <figcaption>Simplified sketch of the map screen. The case study has an interactive version.</figcaption>
+                </figure>
+                <p>An emergency electrician dispatch app built for a real client, an electrical contractor. Customers request help and see nearby technicians on a map; technicians document the job on site.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">What we built</th><td>A React Native app for phones and the web: customer requests, a live technician map, job estimates, and work documentation, backed by Firebase.</td></tr>
+                  <tr><th scope="row">My contributions</th><td>
+                    <ul>
+                      <li><strong>Nearby technician map (CE-34):</strong> one map interface with two engines (react-native-maps on phones, Leaflet in the browser), pin clustering, real drive times from OSRM with a labeled fallback, and filters.</li>
+                      <li><strong>Estimate and work documentation forms (CE-46):</strong> a 4-step flow with a price book, labor timer, before/after photos, signature pad, and drafts that autosave on the phone.</li>
+                      <li>Earlier stories: photo/video attachment picker, customer Firestore security rules, sign-in errors and account lockout.</li>
+                      <li>35 unit tests with <code>node --test</code>.</li>
+                    </ul>
+                  </td></tr>
+                  <tr><th scope="row">Technologies</th><td>React Native, Expo, TypeScript, Firebase Auth, Firestore, Leaflet, react-native-maps, OSRM</td></tr>
+                  <tr><th scope="row">Links</th><td><a href="projects/cougar-electric.html">Read the case study</a> &middot; <a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repository on GitHub</a></td></tr>
+                </table>
+              </article>
+            </div>
+          </section>
 
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="wrap">
-          <h2 id="skills-title">Tools I've actually used</h2>
-          <dl class="skills">
-            <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C++, Lua, HTML/CSS</dd></div>
-            <div><dt>Mobile and web</dt><dd>React Native, Expo Router, Leaflet, react-native-maps</dd></div>
-            <div><dt>Backend and data</dt><dd>Firebase Auth, Firestore and security rules, Flask, SQLite</dd></div>
-            <div><dt>Testing and workflow</dt><dd>node --test, Git and pull requests, Jira</dd></div>
-            <div><dt>Design and CAD</dt><dd>Adobe Creative Cloud, AutoCAD, SolidWorks</dd></div>
-            <div><dt>Other</dt><dd>Haas CNC Certification Program</dd></div>
-          </dl>
-        </div>
-      </section>
+          <section class="pf-panel" id="projects" aria-labelledby="projects-title">
+            <h2 class="pf-panel-title" id="projects-title">Other projects</h2>
+            <div class="pf-panel-body">
+              <article class="card pf-project" id="card-pairplay">
+                <h3>PairPlay</h3>
+                <p class="meta">Team project &middot; front-end &middot; Spring 2026</p>
+                <p>A video sharing app where creators prove they own their content and can be tipped in ETH through smart contracts.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">What we built</th><td>A web app where creators connect a crypto wallet, register, upload videos and prove they own them, and viewers browse and tip creators in ETH. Uploads also carry a moderation status.</td></tr>
+                  <tr><th scope="row">My contributions</th><td>Front-end flows: wallet connection, creator registration, video upload, tipping, moderation status, and browsing.</td></tr>
+                  <tr><th scope="row">Technologies</th><td>Ethereum smart contracts, crypto wallet integration, web front-end</td></tr>
+                  <tr><th scope="row">Links</th><td><a href="https://github.com/CSUS146-SP26/146_Group_13">Team repository on GitHub</a> <span class="pf-note">(class organization repo; ask me for access if it doesn't load)</span></td></tr>
+                </table>
+              </article>
 
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <div class="wrap read">
-          <h2 id="contact-title">Contact</h2>
-          <p>I'm looking for internships and new-grad roles in security or front-end / UI. The fastest way to reach me is email.</p>
-          <ul class="contact-list">
-            <li>Email: <a href="mailto:[YOUR_EMAIL]" data-config-email><span data-config-email-text>[YOUR_EMAIL]</span></a></li>
-            <li>GitHub: <a href="https://github.com/nogget">github.com/nogget</a></li>
-            <li>LinkedIn: <a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>linkedin.com/in/aya-amboy-0a3a15400</a></li>
-          </ul>
-        </div>
-      </section>
-    </main>
+              <article class="card pf-project" id="card-davis">
+                <h3>Greener Davis environmental game</h3>
+                <p class="meta">CSC 131 &middot; team of 5 &middot; Fall 2025</p>
+                <p>An online environmental education game for 3rd to 5th graders, hosted on the City of Davis website. Players learn about saving water, sorting trash, and helping local wildlife.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">What we built</th><td>An explorable house and front yard (day and night) where players walk between rooms, help animals through short quests, and play mini-games about leaky faucets, toilets, and sorting trash.</td></tr>
+                  <tr><th scope="row">My contributions</th><td>
+                    <ul>
+                      <li>Helped design the game: the setting, the learning goals, and how quests lead players through it.</li>
+                      <li>Worked on the explorable world: rooms, doors between them, and a camera that follows the player.</li>
+                      <li>Worked on the animal quests (squirrel, raccoon, turkey, and others) and their objective icons.</li>
+                    </ul>
+                  </td></tr>
+                  <tr><th scope="row">Technologies</th><td>JavaScript, HTML, CSS, Node.js, Express, Handlebars</td></tr>
+                  <tr><th scope="row">Links</th><td><a href="https://github.com/loyrZ/MisterDavisGreen-OnlineGame">Repository on GitHub</a></td></tr>
+                </table>
+              </article>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>Built by hand with HTML, CSS and a little JavaScript. No trackers, no external files. <a href="https://github.com/nogget/nogget.github.io">View the source</a>.</p>
+              <article class="card pf-project" id="card-mfa">
+                <h3>Two-factor login server</h3>
+                <p class="meta">CSC 154 &middot; individual &middot; 2026</p>
+                <p>An authentication server and command-line client that adds a one-time code step after the password.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">What I built</th><td>Passwords are hashed with bcrypt. After the password check, the server sends a 6-digit one-time code, and only a correct, unexpired code gets a session token. I added account lockout after repeated failures and ran it over HTTPS with a certificate signed by my own small test CA.</td></tr>
+                  <tr><th scope="row">Technologies</th><td>Python, Flask, SQLite, bcrypt, TLS</td></tr>
+                  <tr><th scope="row">Links</th><td>The repository is private because it's graded course work. I'm happy to walk through it.</td></tr>
+                </table>
+              </article>
+
+              <article class="card pf-project" id="card-portfolio">
+                <h3>This portfolio</h3>
+                <p class="meta">Personal project &middot; 2026</p>
+                <p>A late-90s bedroom you can look around, with a working XP-style desktop inside the monitor: draggable windows, a Start menu, Minesweeper, and a few secrets.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">What I built</th><td>Everything, by hand. Every piece of content also exists as plain HTML (this page), so it works with JavaScript turned off and with screen readers.</td></tr>
+                  <tr><th scope="row">Technologies</th><td>HTML, CSS, JavaScript, inline SVG. No frameworks or libraries.</td></tr>
+                </table>
+              </article>
+
+              <article class="card pf-project" id="card-fancify">
+                <h3>Fancify My Text</h3>
+                <p class="meta">Course assignment &middot; individual &middot; 2026</p>
+                <p>A small DOM exercise: buttons and radio buttons that restyle a text box, plus a "Moo" button that uppercases the text and adds "-Moo" to the end of every sentence.</p>
+                <table class="pf-facts">
+                  <tr><th scope="row">Technologies</th><td>HTML, CSS, JavaScript</td></tr>
+                  <tr><th scope="row">Links</th><td><a href="https://github.com/nogget/CSC196A-Assignment5">Repository on GitHub</a></td></tr>
+                </table>
+              </article>
+            </div>
+          </section>
+
+          <section class="pf-panel" id="experience" aria-labelledby="experience-title">
+            <h2 class="pf-panel-title" id="experience-title">Experience and education</h2>
+            <div class="pf-panel-body">
+              <ol class="timeline">
+                <li>
+                  <p class="when">Mar 2026 &ndash; now</p>
+                  <div>
+                    <h3>Student Assistant, Division of the State Architect</h3>
+                    <p class="muted">Sacramento, CA</p>
+                    <ul><li>Index, organize and quality-check scanned documents for readability, completeness and department guidelines.</li></ul>
+                  </div>
+                </li>
+                <li>
+                  <p class="when">Fall 2026 &ndash; Spring 2027</p>
+                  <div>
+                    <h3>Senior project developer, Cougar Electric (CSC 190/191)</h3>
+                    <p class="muted">Team "Agile Avengers" &middot; client project</p>
+                    <ul>
+                      <li>Built the nearby technician map and the estimate and work documentation forms (see the <a href="projects/cougar-electric.html">case study</a>).</li>
+                      <li>Earlier stories: photo/video attachment picker, customer Firestore rules, sign-in errors and lockout.</li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <p class="when">Jun 2024 &ndash; Feb 2026</p>
+                  <div>
+                    <h3>Engineering &amp; Sales Intern, CKC Automation</h3>
+                    <p class="muted">Benicia, CA</p>
+                    <ul>
+                      <li>Updated and maintained technical drawings, schematics and documentation in CAD for the engineering team, especially during overflow.</li>
+                      <li>Produced and edited promotional videos for company products, including a hose crimper machine.</li>
+                      <li>Supported the sales team with data entry and proposals for customer communication.</li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <p class="when">2024 &ndash; Spring 2027</p>
+                  <div>
+                    <h3>B.S. Computer Science, Sacramento State (in progress)</h3>
+                    <p class="muted">Sacramento, CA</p>
+                    <ul><li>Relevant courses: Operating System Principles, Cryptography, Computer Forensics, Computer Systems Attacks and Countermeasures, Software Engineering, Senior Project.</li></ul>
+                  </div>
+                </li>
+                <li>
+                  <p class="when">2022 &ndash; 2024</p>
+                  <div>
+                    <h3>Associate degree for transfer, Solano Community College</h3>
+                    <p class="muted">Fairfield, CA &middot; Computer Information Science</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="pf-panel" id="skills" aria-labelledby="skills-title">
+            <h2 class="pf-panel-title" id="skills-title">Skills and tools</h2>
+            <div class="pf-panel-body">
+              <dl class="skills">
+                <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C++, Lua, HTML/CSS</dd></div>
+                <div><dt>Mobile and web</dt><dd>React Native, Expo Router, Leaflet, react-native-maps, Node.js, Express</dd></div>
+                <div><dt>Backend and data</dt><dd>Firebase Auth, Firestore and security rules, Flask, SQLite</dd></div>
+                <div><dt>Testing and workflow</dt><dd>node --test, Git and pull requests, Jira</dd></div>
+                <div><dt>Design and CAD</dt><dd>Adobe Creative Cloud, AutoCAD, SolidWorks</dd></div>
+                <div><dt>Other</dt><dd>Haas CNC Certification Program</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="pf-panel" id="contact" aria-labelledby="contact-title">
+            <h2 class="pf-panel-title" id="contact-title">Contact</h2>
+            <div class="pf-panel-body">
+              <p>Feel free to contact me! I'm looking for internships and new-grad roles in software development, web and mobile, security, IT, or anything else computer-related. Whether you have an opportunity in mind, a question about one of my projects, or just want to say hello, I'd be happy to hear from you. E-mail is the best way to reach me.</p>
+              <table class="pf-facts pf-contact">
+                <tr><th scope="row">E-mail</th><td><a href="mailto:xnogget@gmail.com" data-config-email><span data-config-email-text>xnogget@gmail.com</span></a></td></tr>
+                <tr><th scope="row">GitHub</th><td><a href="https://github.com/nogget">github.com/nogget</a></td></tr>
+                <tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>linkedin.com/in/aya-amboy-0a3a15400</a></td></tr>
+              </table>
+              <p class="pf-buttons"><a class="pf-btn pf-btn-default" href="mailto:xnogget@gmail.com" data-config-email>Send me an e-mail</a></p>
+            </div>
+          </section>
+        </main>
       </div>
-    </footer>
+
+      <footer class="pf-footer">
+        <p>&copy; 2026 Ayanne &middot; Built by hand with HTML, CSS and a little JavaScript &middot; No trackers</p>
+        <p><a href="#recruiter">Back to top</a></p>
+      </footer>
+    </div>
   </div>
 
   <script src="js/main.js" defer></script>
