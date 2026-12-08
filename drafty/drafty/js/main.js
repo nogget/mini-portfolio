@@ -15,7 +15,7 @@ const CONFIG = {
   name: 'Ayanne',
   userName: 'Aya',
   username: 'aya',
-  password: 'nogget', // shown on the sticky note on the monitor (change it here, the note updates itself)
+  password: 'goldfish', // shown on the sticky note on the monitor (change it here, the note updates itself)
 
   // also written into index.html (mailto links) so it works without JavaScript
   email: 'xnogget@gmail.com',
@@ -37,6 +37,83 @@ const CONFIG = {
   const isReduced = () => reduceMotion.matches;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  // =========================================================================
+  // Sound: tiny Windows-ish blips made with Web Audio (no audio files).
+  // Only plays after the visitor has clicked something; the tray speaker mutes it.
+  // =========================================================================
+  const Sound = (function () {
+    const KEY = 'nogget-muted';
+    let ctx = null;
+    let muted = false;
+    try { muted = localStorage.getItem(KEY) === '1'; } catch (e) { /* private mode */ }
+    function audio() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    // one note: frequency (Hz), start offset (s), length (s), wave type, volume
+    function note(c, freq, at, len, type, vol) {
+      const t = c.currentTime + at;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + len + 0.05);
+    }
+    function noise(c, at, len, vol) {
+      const t = c.currentTime + at;
+      const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const src = c.createBufferSource();
+      const filter = c.createBiquadFilter();
+      const gain = c.createGain();
+      filter.type = 'lowpass'; filter.frequency.value = 900;
+      gain.gain.value = vol;
+      src.buffer = buf;
+      src.connect(filter).connect(gain).connect(c.destination);
+      src.start(t);
+    }
+    const SOUNDS = {
+      // a soft rising chord when the desktop appears
+      startup: (c) => [[311, 0], [392, 0.12], [466, 0.24], [622, 0.36], [784, 0.5]].forEach(([f, at]) => note(c, f, at, 1.6 - at, 'triangle', 0.08)),
+      // the same idea going down
+      logoff: (c) => [[784, 0], [622, 0.12], [466, 0.24], [311, 0.38]].forEach(([f, at]) => note(c, f, at, 1.1 - at * 0.5, 'triangle', 0.08)),
+      shutdown: (c) => [[659, 0], [523, 0.18], [392, 0.36], [262, 0.56]].forEach(([f, at]) => note(c, f, at, 1.4 - at, 'triangle', 0.08)),
+      // a two-note "dun-dun" for errors
+      error: (c) => { note(c, 440, 0, 0.18, 'square', 0.05); note(c, 330, 0.16, 0.3, 'square', 0.05); },
+      // a single bell for info messages
+      ding: (c) => { note(c, 1319, 0, 0.6, 'sine', 0.1); note(c, 2637, 0, 0.3, 'sine', 0.03); },
+      // a short tick for the Start button
+      click: (c) => note(c, 1800, 0, 0.04, 'square', 0.03),
+      tada: (c) => [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.3]].forEach(([f, at]) => note(c, f, at, 0.7, 'triangle', 0.09)),
+      boom: (c) => { noise(c, 0, 0.6, 0.5); note(c, 90, 0, 0.5, 'sine', 0.2); },
+    };
+    return {
+      play(name) {
+        if (muted || !SOUNDS[name]) return;
+        const c = audio();
+        if (c) { try { SOUNDS[name](c); } catch (e) { /* audio is optional */ } }
+      },
+      get muted() { return muted; },
+      toggle() {
+        muted = !muted;
+        try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch (e) { /* ignore */ }
+        if (!muted) this.play('ding');
+        return muted;
+      },
+    };
+  })();
 
   // small DOM builder: h('div', {class: 'x', onclick: fn}, child, 'text')
   function h(tag, attrs, ...children) {
@@ -391,7 +468,7 @@ const CONFIG = {
     const login = h('div', { class: 'os-screen login xp-welcome', hidden: true },
       h('div', { class: 'xp-top' }),
       h('div', { class: 'xp-mid' }, loginCard, loginStatus),
-      h('div', { class: 'login-sticky', 'aria-label': 'Sticky note with the password' }, 'password:', h('b', null, CONFIG.password)),
+      h('div', { class: 'login-sticky', 'aria-label': 'Sticky note with the password' }, 'password:', h('b', null, CONFIG.password), h('img', { src: 'assets/gif/goldfish.gif', alt: '', width: 48, height: 28 })),
       h('div', { class: 'xp-foot login-foot' },
         h('button', { type: 'button', class: 'power-link', onclick: () => turnOffDialog() }, pwrSquare('off'), h('span', null, 'Turn off computer')),
         h('p', { class: 'login-brand', html: XP_LOGO }),
@@ -478,6 +555,7 @@ const CONFIG = {
     let wrongTries = 0;
     function loginFailed(kind) {
       wrongTries += 1;
+      Sound.play('error');
       const faces = ['(´• ω •`)', '(⊙_⊙;)', '(っ˘̩╭╮˘̩)っ', 'ʕ•ᴥ•ʔ'];
       const text = kind === 'user'
         ? `There's no account called "${userInput.value.trim()}" on this computer. The only user here is "${CONFIG.username}".`
@@ -546,13 +624,24 @@ const CONFIG = {
       volume: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="#f2f2f2" stroke="#3a4a6a" stroke-width=".8"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.6 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>',
       network: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="7" y="7" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="2.2" y="3.2" width="5.6" height="3.6" fill="#2f78e0"/><rect x="8.2" y="8.2" width="5.6" height="3.6" fill="#2f78e0"/></svg>',
     };
+    // the speaker in the tray mutes and unmutes the sound effects
+    const volumeBtn = h('button', { type: 'button', class: 'tray-ic' });
+    function paintVolume() {
+      const off = Sound.muted;
+      volumeBtn.innerHTML = TRAY.volume + (off ? '<svg class="tray-mute" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11.5" cy="11.5" r="3.6" fill="#d8312a" stroke="#fff" stroke-width=".8"/><path d="M9.6 9.6l3.8 3.8" stroke="#fff" stroke-width="1.3"/></svg>' : '');
+      volumeBtn.title = off ? 'Sound off (click to turn on)' : 'Sound on (click to mute)';
+      volumeBtn.setAttribute('aria-label', 'Sound effects');
+      volumeBtn.setAttribute('aria-pressed', String(!off));
+    }
+    volumeBtn.addEventListener('click', () => { Sound.toggle(); paintVolume(); });
+    paintVolume();
     const taskbar = h('div', { class: 'taskbar' },
       startBtn,
       tasks,
       h('div', { class: 'tray' },
         h('a', { href: '#recruiter', class: 'tray-plain', title: 'Plain HTML version of this portfolio' }, icon('star'), h('span', { class: 'tray-label keep' }, 'Plain portfolio')),
         h('button', { type: 'button', title: 'Back to the room', onclick: () => leave() }, icon('room'), h('span', { class: 'tray-label' }, 'Room')),
-        h('button', { type: 'button', class: 'tray-ic', title: 'Volume', 'aria-label': 'Volume', html: TRAY.volume, onclick: () => noSoundCard() }),
+        volumeBtn,
         h('span', { class: 'tray-ic', title: 'Local Area Connection: connected (probably)', html: TRAY.network }),
         clock));
 
@@ -581,6 +670,7 @@ const CONFIG = {
       }
       if (firstDesktop) {
         firstDesktop = false;
+        Sound.play('startup');
         later(openWelcome, isReduced() ? 0 : 1100);
         later(() => Helper.show('intro'), 9000);
       }
@@ -775,8 +865,8 @@ const CONFIG = {
       $$('[aria-labelledby]', copy).forEach((n) => n.removeAttribute('aria-labelledby'));
       copy.removeAttribute('aria-labelledby');
       copy.classList.remove('section', 'intro');
-      // collapsed sections (like Experience) always show their content inside a window
-      $$('details', copy).forEach((d) => { d.open = true; });
+      // collapsed sections (like Experience) start minimized in windows too
+      $$('details', copy).forEach((d) => { d.open = false; });
       $$('.wrap', copy).forEach((n) => n.classList.remove('wrap', 'read'));
       // external links open in a new tab so the desktop stays open
       $$('a[href^="http"]', copy).forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
@@ -1179,7 +1269,7 @@ const CONFIG = {
       });
     }
     function noSoundCard() {
-      dialog('Media Player', 'error', 'No sound card was found.\n\nInstall a sound card, or just imagine a really nice dial-up tone.');
+      dialog('Media Player', 'error', 'This CD is too scratched to play.\n\nJust imagine a really nice dial-up tone.');
     }
 
     // ---------- Control Panel ----------
@@ -1520,6 +1610,7 @@ const CONFIG = {
     function dialog(title, iconName, text, buttons) {
       const id = 'dialog-' + (++dialogCount);
       const a = { w: desktop.clientWidth, h: desktop.clientHeight };
+      Sound.play(iconName === 'error' ? 'error' : 'ding');
       WM.open(id, {
         title, icon: iconName, w: 390, h: 150 + Math.ceil(String(text).length / 48) * 18, x: Math.max(8, a.w / 2 - 195), y: Math.max(8, a.h / 2 - 130),
         build: () => {
@@ -1633,11 +1724,13 @@ const CONFIG = {
         over = true; clearInterval(minesTimer); face.textContent = '😵';
         mined.forEach((m) => { cells[m].classList.add('open'); cells[m].textContent = '💣'; });
         cells[i].classList.add('boom');
+        Sound.play('boom');
       }
       function win() {
         over = true; clearInterval(minesTimer); face.textContent = '😎';
         mined.forEach((m) => { cells[m].textContent = '🚩'; });
         counter.textContent = pad(0);
+        Sound.play('tada');
         Helper.say(`You cleared Minesweeper in ${seconds} seconds! That's more focus than most people give a portfolio.`);
       }
       face.addEventListener('click', reset);
@@ -1732,6 +1825,7 @@ const CONFIG = {
         h('button', { type: 'button', onclick: () => { closeStart(); turnOffDialog(); } }, pwrSquare('off'), 'Turn Off Computer')));
 
     function openStart() {
+      Sound.play('click');
       startMenu.hidden = false;
       startBtn.setAttribute('aria-expanded', 'true');
       allPrograms.hidden = true;
@@ -1817,6 +1911,7 @@ const CONFIG = {
     }
     // Log Off: "Logging off..." -> "Saving your settings..." -> welcome screen, windows closed
     function logOff() {
+      if (state === 'desktop') Sound.play('logoff');
       clearTimers();
       closeStart();
       Helper.hide();
@@ -1832,6 +1927,7 @@ const CONFIG = {
     // the blue "shutting down" screen, then black, then the CRT picture collapses to a dot
     function powerDown(steps, then) {
       const fromDesktop = state === 'desktop';
+      Sound.play('shutdown');
       clearTimers();
       WM.closeAll();
       Helper.hide();
@@ -1876,6 +1972,7 @@ const CONFIG = {
       if (binIcon) binIcon.outerHTML = ICON.binEmpty;
       Helper.hide();
       bsod.textContent = '';
+      Sound.play('error');
       [
         'A problem has been detected and Nogget XP has been shut down to prevent damage to your portfolio.',
         'RECYCLE_BIN_TOO_EMPTY',
@@ -2069,14 +2166,12 @@ const CONFIG = {
   // =========================================================================
   // Hash links: #recruiter (and other sections) always work, even from the OS
   // =========================================================================
-  // a link to a collapsed section (like #experience) opens it
-  function openTargetDetails() {
+  // collapsed sections (like #experience) start minimized; clicking a link to one opens it
+  window.addEventListener('hashchange', () => {
     const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     const details = target && target.querySelector('details');
     if (details) details.open = true;
-  }
-  openTargetDetails();
-  window.addEventListener('hashchange', openTargetDetails);
+  });
   window.addEventListener('hashchange', () => {
     if (!osRoot.hidden && location.hash && location.hash !== '#room') OS.exitToRecruiter(location.hash);
   });

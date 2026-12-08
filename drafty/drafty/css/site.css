@@ -417,6 +417,13 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 .pf-figure { float: right; width: min(300px, 42%); margin: 2px 0 10px 16px; padding: 3px; background: var(--pf-silver); box-shadow: inset -1px -1px var(--pf-dark), inset 1px 1px #fff; }
 .pf-figure svg { display: block; width: 100%; height: auto; box-shadow: inset 1px 1px var(--pf-shadow); }
 .pf-figure figcaption { font-size: 11px; color: var(--pf-ink-soft); padding: 4px 3px 1px; line-height: 1.35; }
+/* small project pictures with a one-line tagline */
+.pf-thumb { width: min(140px, 30%); margin-bottom: 6px; }
+.pf-thumb img { display: block; width: 100%; height: auto; max-height: 110px; object-fit: contain; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow); }
+.pf-thumb figcaption { font-style: italic; text-align: center; color: var(--pf-navy); }
+/* little animated gifs, the way sites used to have them */
+.pf-gif { image-rendering: pixelated; vertical-align: middle; }
+.pf-footer .pf-gif { margin-right: 6px; }
 .pf-facts { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--pf-shadow); margin-top: 6px; }
 .pf-facts th, .pf-facts td { border: 1px solid #c4c0b6; padding: 6px 9px; text-align: left; vertical-align: top; }
 .pf-facts th { width: 9.5rem; background: #e6e3dc; font-weight: bold; color: #2c2c2c; white-space: nowrap; }
@@ -467,6 +474,7 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
   .pf-menubar { display: none; }
   .pf-panel-body { padding: 12px; }
   .pf-figure { float: none; width: 100%; margin: 4px 0 10px; }
+  .pf-thumb { width: min(180px, 100%); }
   .pf-facts th { white-space: normal; width: 7rem; }
   .pf .timeline > li, .pf .skills > div { grid-template-columns: 1fr; gap: 2px; }
   .pf .skills dt { border-right: 0; }

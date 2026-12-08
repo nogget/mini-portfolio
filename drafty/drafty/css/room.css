@@ -213,7 +213,8 @@ body.os-open { overflow: hidden; }
   font: 15px "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
   box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
-.login-sticky b { display: block; font-size: 20px; color: #c2306a; }
+.login-sticky b { display: block; font-size: 19px; color: #c2306a; }
+.login-sticky img { display: block; width: 48px; height: 28px; margin: 4px 0 0 auto; image-rendering: pixelated; }
 .login-sticky::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #f2e26a; }
 
 /* XP colored power squares (login arrow, Turn Off, Restart, Log Off...) */
@@ -447,6 +448,8 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .tray a:hover, .tray button:hover { text-decoration: underline; }
 .tray svg { width: 16px; height: 16px; }
 .tray-ic { display: flex; align-items: center; }
+.tray button.tray-ic { position: relative; }
+.tray .tray-mute { position: absolute; left: 0; top: 0; }
 .tray .clock { margin-left: 2px; }
 .desktop.arriving .icons { animation: deskIn 0.45s 0.75s ease-out both; }
 .desktop.arriving .taskbar { animation: deskIn 0.35s 0.3s ease-out both; }
@@ -713,6 +716,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
   .task span { display: none; }
   .tray .tray-label { display: none; }
   .login-sticky { top: 6%; right: 6%; width: 100px; font-size: 13px; }
+  .login-sticky b { font-size: 16px; }
   .sm-cols { grid-template-columns: 1fr; }
   .sm-right { border-left: 0; border-top: 1px solid #95bdee; }
   .all-programs { left: auto; right: 0; bottom: 100%; }
