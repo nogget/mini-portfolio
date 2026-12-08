@@ -98,6 +98,9 @@ const CONFIG = {
       click: (c) => note(c, 1800, 0, 0.04, 'square', 0.03),
       tada: (c) => [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.3]].forEach(([f, at]) => note(c, f, at, 0.7, 'triangle', 0.09)),
       boom: (c) => { noise(c, 0, 0.6, 0.5); note(c, 90, 0, 0.5, 'sine', 0.2); },
+      // instant messages: a soft two-note pop in, a quick blip out (original, not any app's real sound)
+      imIn: (c) => { note(c, 988, 0, 0.12, 'sine', 0.09); note(c, 1319, 0.08, 0.22, 'sine', 0.08); },
+      imOut: (c) => note(c, 740, 0, 0.08, 'triangle', 0.06),
     };
     return {
       play(name) {
@@ -155,6 +158,16 @@ const CONFIG = {
     bin: '<svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#d8e4f0" stroke="#7a8aa6" stroke-width="2"/><rect x="9" y="10" width="30" height="5" rx="2" fill="#b8c7da" stroke="#7a8aa6" stroke-width="2"/><path d="M19 19l1 18M24 19v18M29 19l-1 18" stroke="#7a8aa6" stroke-width="2"/><path d="M16 9c2-4 6-2 8-5 2 3 6 1 8 5" fill="#f4f0e0" stroke="#999"/></svg>',
     binEmpty: '<svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#d8e4f0" stroke="#7a8aa6" stroke-width="2"/><rect x="9" y="10" width="30" height="5" rx="2" fill="#b8c7da" stroke="#7a8aa6" stroke-width="2"/><path d="M19 19l1 18M24 19v18M29 19l-1 18" stroke="#7a8aa6" stroke-width="2"/></svg>',
     mine: '<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" fill="#c0c0c0" stroke="#7b7b7b" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="#111"/><path d="M24 9v32M8 25h32M13 14l22 22M35 14L13 36" stroke="#111" stroke-width="3"/><circle cx="20" cy="21" r="3" fill="#fff"/></svg>',
+    calc: '<svg viewBox="0 0 48 48"><rect x="8" y="3" width="32" height="42" rx="3" fill="#d4d0c8" stroke="#6d6d6d" stroke-width="2"/><rect x="12" y="7" width="24" height="9" fill="#e8f4d8" stroke="#6d6d6d"/><path d="M32 13h-6" stroke="#333" stroke-width="2"/><g fill="#fff" stroke="#6d6d6d"><rect x="12" y="20" width="6" height="5"/><rect x="21" y="20" width="6" height="5"/><rect x="30" y="20" width="6" height="5"/><rect x="12" y="28" width="6" height="5"/><rect x="21" y="28" width="6" height="5"/><rect x="30" y="28" width="6" height="5"/><rect x="12" y="36" width="6" height="5"/><rect x="21" y="36" width="6" height="5"/></g><rect x="30" y="36" width="6" height="5" fill="#e0524a" stroke="#6d6d6d"/></svg>',
+    im: '<svg viewBox="0 0 48 48"><path d="M6 8h30a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ffd34d" stroke="#a87a00" stroke-width="2"/><path d="M14 20c3-4 9-4 12 0c-3 4-9 4-12 0z" fill="#ff8a2a"/><path d="M14 20l-4-3v6z" fill="#ff8a2a"/><circle cx="22" cy="19" r="1.3" fill="#111"/><circle cx="34" cy="14" r="2" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="31" cy="25" r="1.4" fill="none" stroke="#fff" stroke-width="1"/></svg>',
+    imWarn: '<svg viewBox="0 0 48 48"><path d="M26 4L12 26h10L16 44l22-26H27L34 4z" fill="#e0242a" stroke="#7a0e10" stroke-width="2" stroke-linejoin="round"/></svg>',
+    imBlock: '<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="11" fill="#ffd8a8" stroke="#8a5a2a" stroke-width="2"/><circle cx="20" cy="24" r="1.6"/><circle cx="28" cy="24" r="1.6"/><path d="M19 31q5 -3 10 0" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#e0242a" stroke-width="4"/><path d="M11 11l26 26" stroke="#e0242a" stroke-width="4"/></svg>',
+    imExpr: '<svg viewBox="0 0 48 48"><path d="M6 30c0-14 12-22 24-20s14 14 6 18s-4 10-12 10S6 40 6 30z" fill="#d79a4a" stroke="#7a4e1a" stroke-width="2"/><circle cx="16" cy="24" r="4" fill="#e0242a"/><circle cx="24" cy="17" r="4" fill="#2f6fe0"/><circle cx="33" cy="18" r="3.5" fill="#3cb043"/><circle cx="17" cy="34" r="3.5" fill="#ffd34d"/></svg>',
+    imVideo: '<svg viewBox="0 0 48 48"><rect x="6" y="14" width="26" height="20" rx="3" fill="#b8b8b8" stroke="#777" stroke-width="2"/><path d="M32 20l10-6v20l-10-6z" fill="#b8b8b8" stroke="#777" stroke-width="2"/><circle cx="19" cy="24" r="5" fill="#8a8a8a"/></svg>',
+    imTalk: '<svg viewBox="0 0 48 48"><circle cx="18" cy="18" r="7" fill="#b8b8b8" stroke="#777" stroke-width="2"/><path d="M6 42c0-10 6-14 12-14s12 4 12 14z" fill="#b8b8b8" stroke="#777" stroke-width="2"/><path d="M32 12q6 6 0 12M37 8q10 10 0 20" fill="none" stroke="#999" stroke-width="2.5"/></svg>',
+    imSend: '<svg viewBox="0 0 48 48"><path d="M4 22l38-14-10 34-8-12z" fill="#fff" stroke="#555" stroke-width="2" stroke-linejoin="round"/><path d="M24 30l18-22" stroke="#555" stroke-width="2"/><path d="M4 34h10M2 40h12" stroke="#888" stroke-width="2"/></svg>',
+    imFish: '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#7fd0ff"/><path d="M0 50q8-4 16 0t16 0t16 0t16 0V64H0z" fill="#e3b462"/><path d="M8 52c-4-10 4-14 0-24" fill="none" stroke="#2fbf5a" stroke-width="3"/><path d="M14 32c8-12 30-12 38 0c-8 12-30 12-38 0z" fill="#ff8a2a"/><path d="M14 32l-10-8v16z" fill="#ff6a1a"/><circle cx="44" cy="29" r="3" fill="#fff"/><circle cx="45" cy="29" r="1.6" fill="#111"/><path d="M28 22q4-6 10-2" fill="#ff6a1a"/><circle cx="54" cy="14" r="3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="50" cy="6" r="2" fill="none" stroke="#fff" stroke-width="1.2"/></svg>',
+    imCat: '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#c9b8ff"/><g fill="#fff" opacity=".5"><circle cx="8" cy="10" r="2"/><circle cx="54" cy="8" r="1.5"/><circle cx="58" cy="40" r="2"/></g><path d="M14 22l4-14 10 10h8l10-10 4 14v18c0 12-10 18-18 18s-18-6-18-18z" fill="#4a4a5a"/><circle cx="25" cy="32" r="5" fill="#ffd34d"/><circle cx="39" cy="32" r="5" fill="#ffd34d"/><path d="M25 28v8M39 28v8" stroke="#111" stroke-width="2.5"/><path d="M29 42l3 3l3-3z" fill="#ff8fb1"/><path d="M10 40h12M10 46h12M42 40h12M42 46h12" stroke="#ddd" stroke-width="1.2"/></svg>',
     star: '<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#ffd36b" stroke="#b5862a" stroke-width="2"/><path d="M24 11l4 9 10 1-7.5 6.5L33 37l-9-5-9 5 2.5-9.5L10 21l10-1z" fill="#fff" stroke="#b5862a" stroke-width="1.5"/></svg>',
     notepad: '<svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" fill="#fff" stroke="#6b7da3" stroke-width="2"/><rect x="10" y="6" width="28" height="6" fill="#7fb2f0"/><path d="M15 18h18M15 23h18M15 28h18M15 33h12" stroke="#9aa6bf" stroke-width="2"/></svg>',
     html: '<svg viewBox="0 0 48 48"><path d="M10 4h20l8 8v32H10z" fill="#fff" stroke="#7a8aa6" stroke-width="2"/><circle cx="31" cy="33" r="9" fill="#3b8de8"/><path d="M26 30c3 1 2 4 5 4s2 3 0 4" fill="none" stroke="#7ee27a" stroke-width="2.5"/><path d="M15 15h12M15 20h14M15 25h8" stroke="#9aa6bf" stroke-width="2"/></svg>',
@@ -687,6 +700,8 @@ const CONFIG = {
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
       { id: 'mines', label: 'Minesweeper', icon: 'mine', open: () => openMines() },
+      { id: 'im', label: 'Instant Message', icon: 'im', open: () => openIM() },
+      { id: 'calc', label: 'Calculator', icon: 'calc', open: () => openCalc() },
       { id: 'recycle', label: 'Recycle Bin', icon: 'bin', open: () => openRecycle() },
       { id: 'recruiter', label: 'Plain Portfolio', icon: 'star', href: '#recruiter' },
     ];
@@ -1541,7 +1556,7 @@ const CONFIG = {
       const cmd = raw.trim().toLowerCase().replace(/\.exe$/, '').replace(/\s+/g, ' ');
       const open = (url) => { window.open(url, '_blank', 'noopener'); return true; };
       const table = {
-        'help': () => dialog('Run: help', 'info', 'Some things you can type here:\n\nwhoami, resume, projects, cougar, github, linkedin, email, winmine, notepad, iexplore, control, cmd, defrag\n\nThere are a few secret ones too.'),
+        'help': () => dialog('Run: help', 'info', 'Some things you can type here:\n\nwhoami, resume, projects, cougar, github, linkedin, email, winmine, calc, im, notepad, iexplore, control, cmd, defrag\n\nThere are a few secret ones too.'),
         'whoami': () => dialog('whoami', 'info', `${CONFIG.username}\n\n${CONFIG.name}: Computer Science student at Sacramento State (Spring 2027). I build front-end features for mobile and web apps and I'm open to internships and new-grad roles in any computer-related field.`),
         'resume': openResume, 'winword': openResume, 'wordpad': openResume,
         'projects': openProjects,
@@ -1550,6 +1565,8 @@ const CONFIG = {
         'linkedin': () => open(CONFIG.linkedin),
         'email': openContact, 'mail': openContact, 'outlook': openContact, 'msimn': openContact, 'contact': openContact,
         'winmine': openMines, 'minesweeper': openMines, 'mines': openMines,
+        'calc': openCalc, 'calculator': openCalc,
+        'im': openIM, 'chat': openIM, 'messenger': openIM, 'instant message': openIM,
         'notepad': openWelcome, 'welcome': openWelcome,
         'iexplore': () => openBrowser(), 'ie': () => openBrowser(), 'internet': () => openBrowser(), 'browser': () => openBrowser(),
         'control': openControlPanel, 'control panel': openControlPanel, 'desk.cpl': openDisplayProps, 'sysdm.cpl': openSystemProps, 'appwiz.cpl': openAddRemove, 'timedate.cpl': openDateTime,
@@ -1699,6 +1716,206 @@ const CONFIG = {
       });
       const rec = WM.get(id);
       if (rec) rec.el.classList.remove('maximized');
+    }
+
+    // ---------- Calculator: the old standard calculator ----------
+    function openCalc() {
+      WM.open('calc', { title: 'Calculator', icon: 'calc', w: 290, h: 262, build: () => buildCalc() });
+      const rec = WM.get('calc');
+      if (rec) { rec.el.classList.remove('maximized'); setTimeout(() => $('.calc', rec.el)?.focus(), 30); }
+    }
+    function buildCalc() {
+      let shown = '0';        // what the display shows
+      let acc = null;         // the number waiting for an operator
+      let op = null;          // pending operator
+      let fresh = true;       // the next digit starts a new number
+      let memory = 0;
+      let errored = false;
+      const display = h('div', { class: 'calc-display', role: 'status', 'aria-live': 'polite' }, '0.');
+      const memBox = h('div', { class: 'calc-mem', 'aria-label': 'Memory' });
+      const fmt = (n) => {
+        if (!Number.isFinite(n)) return null;
+        let t = String(parseFloat(n.toPrecision(14)));
+        if (/e/.test(t)) t = n.toExponential(9).replace(/\.?0+e/, 'e');
+        return t;
+      };
+      const show = () => { display.textContent = errored ? shown : (shown.includes('.') || /e/.test(shown) ? shown : shown + '.'); memBox.textContent = memory !== 0 ? 'M' : ''; };
+      const fail = (msg) => { errored = true; shown = msg; acc = null; op = null; fresh = true; Sound.play('error'); };
+      const value = () => parseFloat(shown);
+      const compute = (a, b, o) => o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : o === '/' ? (b === 0 ? NaN : a / b) : b;
+      const setResult = (n, divByZero) => {
+        const t = fmt(n);
+        if (t === null) { fail(divByZero ? 'Cannot divide by zero.' : 'Invalid input for function.'); return; }
+        shown = t;
+      };
+      function press(k) {
+        if (errored && k !== 'C' && k !== 'CE') return;
+        if (/^\d$/.test(k)) {
+          if (fresh || shown === '0') { shown = k; fresh = false; } else if (shown.replace(/[-.]/g, '').length < 16) shown += k;
+        } else if (k === '.') {
+          if (fresh) { shown = '0.'; fresh = false; } else if (!shown.includes('.')) shown += '.';
+        } else if (k === 'BS') {
+          if (!fresh) { shown = shown.length > 1 && !(shown.length === 2 && shown[0] === '-') ? shown.slice(0, -1) : '0'; }
+        } else if (k === 'CE') { shown = '0'; fresh = true; errored = false; }
+        else if (k === 'C') { shown = '0'; acc = null; op = null; fresh = true; errored = false; }
+        else if ('+-*/'.includes(k)) {
+          if (op && !fresh) { const b = value(); setResult(compute(acc, b, op), op === '/' && b === 0); }
+          if (!errored) { acc = value(); op = k; fresh = true; }
+        } else if (k === '=') {
+          if (op !== null) { const b = value(); setResult(compute(acc, b, op), op === '/' && b === 0); op = null; acc = null; }
+          fresh = true;
+        } else if (k === '+/-') { if (shown !== '0') shown = shown.startsWith('-') ? shown.slice(1) : '-' + shown; }
+        else if (k === 'sqrt') { const v = value(); if (v < 0) fail('Invalid input for function.'); else { setResult(Math.sqrt(v)); fresh = true; } }
+        else if (k === '%') { setResult(acc === null ? 0 : (acc * value()) / 100); fresh = true; }
+        else if (k === '1/x') { const v = value(); if (v === 0) fail('Cannot divide by zero.'); else { setResult(1 / v); fresh = true; } }
+        else if (k === 'MC') memory = 0;
+        else if (k === 'MR') { setResult(memory); fresh = true; }
+        else if (k === 'MS') { memory = value(); fresh = true; }
+        else if (k === 'M+') { memory += value(); fresh = true; }
+        show();
+      }
+      const btn = (label, key, cls) => h('button', { type: 'button', class: 'calc-btn ' + (cls || ''), 'data-key': key, 'aria-label': label === '*' ? 'times' : label }, label);
+      const top = h('div', { class: 'calc-top' }, memBox, btn('Backspace', 'BS', 'red wide'), btn('CE', 'CE', 'red wide'), btn('C', 'C', 'red wide'));
+      const rows = [
+        [['MC', 'MC', 'red'], ['7', '7'], ['8', '8'], ['9', '9'], ['/', '/', 'red'], ['sqrt', 'sqrt']],
+        [['MR', 'MR', 'red'], ['4', '4'], ['5', '5'], ['6', '6'], ['*', '*', 'red'], ['%', '%']],
+        [['MS', 'MS', 'red'], ['1', '1'], ['2', '2'], ['3', '3'], ['-', '-', 'red'], ['1/x', '1/x']],
+        [['M+', 'M+', 'red'], ['0', '0'], ['+/-', '+/-'], ['.', '.'], ['+', '+', 'red'], ['=', '=', 'red']],
+      ];
+      const grid = h('div', { class: 'calc-grid' }, rows.flat().map(([l, k, c]) => btn(l, k, c)));
+      const root = h('div', { class: 'calc', tabindex: '0', 'aria-label': 'Calculator. You can type numbers and + - * / = with the keyboard.' },
+        menubar('Edit', 'View', 'Help'), h('div', { class: 'calc-body' }, display, top, grid));
+      root.addEventListener('click', (e) => { const b = e.target.closest('[data-key]'); if (b) { press(b.dataset.key); root.focus(); } });
+      root.addEventListener('keydown', (e) => {
+        const map = { Enter: '=', '=': '=', Backspace: 'BS', Escape: 'C', Delete: 'CE', '@': 'sqrt', r: '1/x', ',': '.' };
+        const k = map[e.key] || (/^[\d.+\-*/%]$/.test(e.key) ? e.key : null);
+        if (k) { e.preventDefault(); press(k); }
+      });
+      show();
+      return root;
+    }
+
+    // ---------- Instant Message: chat with Ayanne's (pretend) screen name ----------
+    const IM_ME = 'Visitor';
+    const IM_BUDDY = 'nogget01';
+    let imState = null;
+    function openIM() {
+      WM.open('im', {
+        title: `${IM_ME} : ${IM_BUDDY} - Instant Message`, icon: 'im', w: 520, h: 420,
+        build: () => buildIM(),
+        onClose: () => { if (imState) imState.timers.forEach(clearTimeout); imState = null; },
+      });
+      const rec = WM.get('im');
+      if (rec) setTimeout(() => $('.im-input', rec.el)?.focus(), 30);
+    }
+    function buildIM() {
+      const st = imState = { timers: [], warn: 0, style: { b: false, i: false, u: false }, theme: 0, said: 0 };
+      const later = (fn, ms) => st.timers.push(setTimeout(fn, ms));
+      const warnLabel = h('span', { class: 'im-warn' }, `${IM_BUDDY}'s Warning Level: 0%`);
+      const log = h('div', { class: 'im-log', role: 'log', 'aria-live': 'polite', 'aria-label': 'Conversation' });
+      const typing = h('div', { class: 'im-typing', 'aria-hidden': 'true' });
+      const input = h('div', { class: 'im-input', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Type a message. Enter sends.', spellcheck: 'true' });
+
+      // a message line; text only (never HTML), links made into real anchors
+      function line(who, text, style) {
+        const row = h('p', { class: 'im-line' }, h('b', { class: who === IM_ME ? 'im-me' : 'im-them' }, who + ':'), ' ');
+        const body = h('span', { class: 'im-text' });
+        if (style) { if (style.b) body.style.fontWeight = 'bold'; if (style.i) body.style.fontStyle = 'italic'; if (style.u) body.style.textDecoration = 'underline'; }
+        text.split(/(https?:\/\/\S+)/).forEach((part) => {
+          if (/^https?:\/\//.test(part)) body.append(h('a', { href: part, target: '_blank', rel: 'noopener' }, part));
+          else if (part) body.append(part);
+        });
+        row.append(body);
+        log.append(row);
+        log.scrollTop = log.scrollHeight;
+      }
+      const REPLIES = [
+        [/\b(hi+|hey+|hello|yo|sup|hiya)\b/, ['hiii :) welcome to my page!!', 'heyyy! did you find the fish tank yet']],
+        [/a\s*\/\s*s\s*\/\s*l|\basl\b/, ['lol. cs student / sacramento. that\'s all u get :P']],
+        [/resume|cv|password/, ['my Resume.doc is password protected... i wrote the password down and threw it away. check the Recycle Bin ;)']],
+        [/cougar|map|senior|case/, ['cougar electric is my senior project!! i built the technician map + the on-site work forms. the case study has a little demo you can play with: ' + new URL(CONFIG.caseStudy, location.href).href]],
+        [/project|work|built|portfolio/, ['ooh check the Projects folder on the desktop. cougar electric is the big one, then pairplay, the greener davis game, and a 2-factor login server']],
+        [/school|college|class|major|grad/, ['computer science at sac state, graduating spring 2027. go hornets!! \u{1F41D}']],
+        [/hire|job|intern|work with|position|role|recruit/, ['YES i\'m looking for internships + new-grad roles. software, web/mobile, security, IT... anything computer-y. email me: ' + CONFIG.email]],
+        [/email|contact|reach|linkedin/, ['email: ' + CONFIG.email + '  or linkedin: ' + CONFIG.linkedin]],
+        [/github|code|repo/, ['my github is ' + CONFIG.github + ' :)']],
+        [/skill|language|stack|know/, ['typescript, javascript, python, c++, react native, firebase... and AutoCAD from my internship lol']],
+        [/calc|math/, ['there\'s a calculator in Start > Accessories if u need one. i only use it for tip math']],
+        [/game|mine|bored/, ['play minesweeper!! my best time is a secret']],
+        [/brb|bye|gtg|g2g|cya|ttyl/, ['ok ttyl!! :) thanks for visiting']],
+        [/lol|haha|lmao|rofl/, ['hehe', 'lol :P']],
+        [/\?$/, ['hmm good question. try asking about my projects, school, my resume, or how to reach me']],
+      ];
+      const IDLE = ['brb my mom needs the phone line', '...sorry the dial-up dropped lol', 'k', 'omg wait what', 'lol ok but have u seen my lava lamp'];
+      function reply(text) {
+        const t = text.toLowerCase();
+        const hit = REPLIES.find(([re]) => re.test(t));
+        const pool = hit ? hit[1] : IDLE;
+        return pool[st.said++ % pool.length];
+      }
+      function buddySays(text, delay) {
+        typing.textContent = `${IM_BUDDY} is typing...`;
+        later(() => { typing.textContent = ''; line(IM_BUDDY, text); Sound.play('imIn'); }, delay);
+      }
+      function send() {
+        const text = input.textContent.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        line(IM_ME, text.slice(0, 500), st.style);
+        Sound.play('imOut');
+        input.textContent = '';
+        buddySays(reply(text), 900 + Math.min(2400, text.length * 40));
+      }
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+      // paste as plain text only
+      input.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text'); document.execCommand('insertText', false, t); });
+
+      const insert = (t) => { input.focus(); document.execCommand('insertText', false, t); };
+      const fmtBtn = (label, key, extra) => {
+        const b = h('button', { type: 'button', class: 'im-fmt', 'aria-pressed': 'false', title: extra }, label);
+        b.addEventListener('click', () => { st.style[key] = !st.style[key]; b.setAttribute('aria-pressed', String(st.style[key])); input.style[{ b: 'fontWeight', i: 'fontStyle', u: 'textDecoration' }[key]] = st.style[key] ? ({ b: 'bold', i: 'italic', u: 'underline' }[key]) : ''; input.focus(); });
+        return b;
+      };
+      const toolbar = h('div', { class: 'im-toolbar' },
+        h('button', { type: 'button', class: 'im-fmt', title: 'Smaller text', onclick: () => { input.style.fontSize = '11px'; } }, h('small', null, 'A')),
+        h('button', { type: 'button', class: 'im-fmt', title: 'Normal text', onclick: () => { input.style.fontSize = ''; } }, 'A'),
+        h('button', { type: 'button', class: 'im-fmt', title: 'Bigger text', onclick: () => { input.style.fontSize = '17px'; } }, h('big', null, 'A')),
+        h('span', { class: 'im-sep' }),
+        fmtBtn(h('b', null, 'B'), 'b', 'Bold'), fmtBtn(h('i', null, 'I'), 'i', 'Italic'), fmtBtn(h('u', null, 'U'), 'u', 'Underline'),
+        h('span', { class: 'im-sep' }),
+        h('button', { type: 'button', class: 'im-fmt im-link', title: 'Insert link', onclick: () => insert(' ' + CONFIG.github + ' ') }, 'link'),
+        h('button', { type: 'button', class: 'im-fmt', title: 'Insert smiley', 'aria-label': 'Insert smiley', onclick: () => insert(' :) ') }, '☺'),
+        h('button', { type: 'button', class: 'im-fmt', title: 'Insert fish', 'aria-label': 'Insert fish', onclick: () => insert(' ><> ') }, '><>'));
+
+      const bigBtn = (iconName, label, onclick, disabled) => h('button', { type: 'button', class: 'im-big', onclick, disabled: disabled || null }, icon(iconName), h('span', null, label));
+      const themes = ['', 'im-theme-sky', 'im-theme-stars', 'im-theme-fish'];
+      const actions = h('div', { class: 'im-actions' },
+        bigBtn('imWarn', 'Warn', () => {
+          if (st.warn >= 100) return;
+          st.warn = Math.min(100, st.warn + 10);
+          warnLabel.textContent = `${IM_BUDDY}'s Warning Level: ${st.warn}%`;
+          Sound.play('error');
+          buddySays(st.warn >= 100 ? 'ok rude. 100%?? i\'m telling my little brother' : 'hey!! what did i do :(', 700);
+        }),
+        bigBtn('imBlock', 'Block', () => dialog('Block', 'info', `You can't block ${IM_BUDDY}.\n\n${IM_BUDDY} IS the portfolio. :P`)),
+        h('span', { class: 'im-sep tall' }),
+        bigBtn('imExpr', 'Expressions', () => { st.theme = (st.theme + 1) % themes.length; log.className = 'im-log ' + themes[st.theme]; }),
+        bigBtn('mine', 'Games', () => openMines()),
+        bigBtn('imVideo', 'Video', null, true),
+        bigBtn('imTalk', 'Talk', null, true),
+        h('span', { class: 'im-spacer' }),
+        h('button', { type: 'button', class: 'im-send', onclick: send }, icon('imSend'), h('span', null, h('u', null, 'S'), 'end'), h('i', { class: 'im-meter', 'aria-hidden': 'true' })));
+
+      const root = h('div', { class: 'im' },
+        h('div', { class: 'menubar im-menubar', 'aria-hidden': 'true' }, h('span', null, 'File'), h('span', null, 'Edit'), h('span', null, 'Insert'), h('span', null, 'People'), warnLabel),
+        h('div', { class: 'im-top' }, h('div', { class: 'im-buddyicon them', html: ICON.imFish }), log),
+        h('div', { class: 'im-bottom' }, h('div', { class: 'im-buddyicon me', html: ICON.imCat }),
+          h('div', { class: 'im-compose' }, toolbar, input, typing)),
+        actions);
+
+      // she says hi first
+      later(() => buddySays('hey!! thanks for stopping by my page :)', 600), 400);
+      later(() => { if (log.children.length < 2) buddySays('ask me anything: projects, school, my resume, how to reach me...', 1400); }, 2600);
+      return root;
     }
 
     // ---------- minesweeper ----------
@@ -1853,6 +2070,8 @@ const CONFIG = {
       h('div', { class: 'sm-sep' }),
       smItem('mine', 'Games \u25B8 Minesweeper', null, openMines),
       smItem('notepad', 'Accessories \u25B8 Notepad', null, openWelcome),
+      smItem('calc', 'Accessories \u25B8 Calculator', null, openCalc),
+      smItem('im', 'Instant Message', null, openIM),
       smItem('cmd', 'Accessories \u25B8 Command Prompt', null, openCmd),
       smItem('help', 'Nugget the helper', null, () => Helper.show('intro')),
       h('div', { class: 'sm-sep' }),
@@ -1876,6 +2095,7 @@ const CONFIG = {
           smItem('html', 'Cougar Electric', 'Featured case study', () => openBrowser(CONFIG.caseStudy)),
           smItem('resume', 'Resume', 'Experience and skills', openResume),
           smItem('mine', 'Minesweeper', null, openMines),
+          smItem('im', 'Instant Message', 'Chat with ' + IM_BUDDY, openIM),
           smItem('notepad', 'Welcome.txt', 'Start here', openWelcome),
           h('div', { class: 'sm-all' }, h('div', { class: 'sm-sep' }), allBtn, allPrograms)),
         h('div', { class: 'sm-right' },
