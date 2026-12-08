@@ -321,7 +321,7 @@
               <rect x="958" y="520" width="98" height="90" fill="#fff38a"/>
               <rect x="958" y="520" width="98" height="14" fill="#f2e26a"/>
               <text x="966" y="556" font-size="13" fill="#333">password:</text>
-              <text id="sticky-pw-text" x="966" y="582" font-size="18" font-weight="700" fill="#c2306a">nogget</text>
+              <text id="sticky-pw-text" x="966" y="582" font-size="16" font-weight="700" fill="#c2306a">goldfish</text>
               <text x="966" y="600" font-size="10" fill="#555">(don't tell)</text>
             </g>
             <rect class="monitor-hit" x="560" y="236" width="480" height="440" rx="22" fill="transparent"/>
@@ -449,6 +449,7 @@
 
           <section class="pf-box" aria-labelledby="pf-links-title">
             <h2 class="pf-box-title" id="pf-links-title">Links</h2>
+            <img class="pf-gif pf-links-gif" src="assets/gif/globe.gif" width="32" height="32" alt="">
             <ul class="pf-navlist">
               <li><a href="mailto:xnogget@gmail.com" data-config-email>E-mail me</a></li>
               <li><a href="https://github.com/nogget">GitHub</a></li>
@@ -544,6 +545,10 @@
               <article class="card pf-project" id="card-pairplay">
                 <h3>PairPlay</h3>
                 <p class="meta">Team project &middot; front-end &middot; Spring 2026</p>
+                <figure class="pf-figure pf-thumb">
+                  <img src="assets/img/pairplay-explore.jpg" width="640" height="305" loading="lazy" alt="PairPlay's Explore page: video cards with approval status, report and tip counts, and a Viewer panel for tipping a creator">
+                  <figcaption>&ldquo;Share. Support. Discover.&rdquo;</figcaption>
+                </figure>
                 <p>A video sharing app where creators prove they own their content and can be tipped in ETH through smart contracts.</p>
                 <table class="pf-facts">
                   <tr><th scope="row">What we built</th><td>A web app where creators connect a crypto wallet, register, upload videos and prove they own them, and viewers browse and tip creators in ETH. Uploads also carry a moderation status.</td></tr>
@@ -556,6 +561,10 @@
               <article class="card pf-project" id="card-davis">
                 <h3>Greener Davis environmental game</h3>
                 <p class="meta">CSC 131 &middot; team of 5 &middot; Fall 2025</p>
+                <figure class="pf-figure pf-thumb">
+                  <img src="assets/img/davis.svg" width="320" height="200" loading="lazy" alt="Drawing of the game's house and front yard with a tree, a squirrel, a water drop and recycling bins">
+                  <figcaption>&ldquo;Save water, sort trash, help the wildlife.&rdquo;</figcaption>
+                </figure>
                 <p>An online environmental education game for 3rd to 5th graders, hosted on the City of Davis website. Players learn about saving water, sorting trash, and helping local wildlife.</p>
                 <table class="pf-facts">
                   <tr><th scope="row">What we built</th><td>An explorable house and front yard (day and night) where players walk between rooms, help animals through short quests, and play mini-games about leaky faucets, toilets, and sorting trash.</td></tr>
@@ -574,6 +583,10 @@
               <article class="card pf-project" id="card-mfa">
                 <h3>Two-factor login server</h3>
                 <p class="meta">CSC 154 &middot; individual &middot; 2026</p>
+                <figure class="pf-figure pf-thumb">
+                  <img src="assets/img/mfa.svg" width="320" height="200" loading="lazy" alt="Sketch of the command-line client: password verified, then asking for a 6-digit code">
+                  <figcaption>&ldquo;A password is only step one.&rdquo;</figcaption>
+                </figure>
                 <p>An authentication server and command-line client that adds a one-time code step after the password.</p>
                 <table class="pf-facts">
                   <tr><th scope="row">What I built</th><td>Passwords are hashed with bcrypt. After the password check, the server sends a 6-digit one-time code, and only a correct, unexpired code gets a session token. I added account lockout after repeated failures and ran it over HTTPS with a certificate signed by my own small test CA.</td></tr>
@@ -585,6 +598,10 @@
               <article class="card pf-project" id="card-portfolio">
                 <h3>This portfolio</h3>
                 <p class="meta">Personal project &middot; 2026</p>
+                <figure class="pf-figure pf-thumb">
+                  <img src="assets/img/desktop.svg" width="320" height="200" loading="lazy" alt="Sketch of the XP-style desktop inside the monitor, with icons, a Welcome window and a Start button">
+                  <figcaption>&ldquo;Log in. The password is on the sticky note.&rdquo;</figcaption>
+                </figure>
                 <p>A late-90s bedroom you can look around, with a working XP-style desktop inside the monitor: draggable windows, a Start menu, Minesweeper, and a few secrets.</p>
                 <table class="pf-facts">
                   <tr><th scope="row">What I built</th><td>Everything, by hand. Every piece of content also exists as plain HTML (this page), so it works with JavaScript turned off and with screen readers.</td></tr>
@@ -595,6 +612,10 @@
               <article class="card pf-project" id="card-boba">
                 <h3>Bubble Tea flavor picker</h3>
                 <p class="meta">Personal page &middot; individual &middot; 2026</p>
+                <figure class="pf-figure pf-thumb">
+                  <img src="assets/img/boba.svg" width="210" height="270" loading="lazy" alt="Cartoon cup of brown sugar milk tea with tapioca pearls and a smiling face">
+                  <figcaption>&ldquo;Pick a flavor, any flavor.&rdquo;</figcaption>
+                </figure>
                 <p>A one-page site about bubble tea, hosted on GitHub Pages. Six flavor buttons (brown sugar, taro, matcha, mango, strawberry, Thai tea) swap the picture, name and description with a little JavaScript.</p>
                 <table class="pf-facts">
                   <tr><th scope="row">Technologies</th><td>HTML, JavaScript, SVG, GitHub Pages</td></tr>
@@ -683,14 +704,14 @@
                 <tr><th scope="row">GitHub</th><td><a href="https://github.com/nogget">github.com/nogget</a></td></tr>
                 <tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/aya-amboy-0a3a15400/" data-config-linkedin>linkedin.com/in/aya-amboy-0a3a15400</a></td></tr>
               </table>
-              <p class="pf-buttons"><a class="pf-btn pf-btn-default" href="mailto:xnogget@gmail.com" data-config-email>Send me an e-mail</a></p>
+              <p class="pf-buttons pf-mail-row"><img class="pf-gif" src="assets/gif/mail.gif" width="32" height="28" alt=""><a class="pf-btn pf-btn-default" href="mailto:xnogget@gmail.com" data-config-email>Send me an e-mail</a></p>
             </div>
           </section>
         </main>
       </div>
 
       <footer class="pf-footer">
-        <p>&copy; 2026 Ayanne &middot; Built by hand with HTML, CSS and a little JavaScript &middot; No trackers</p>
+        <p><img class="pf-gif" src="assets/gif/goldfish.gif" width="48" height="28" alt="">&copy; 2026 Ayanne &middot; Built by hand with HTML, CSS and a little JavaScript &middot; No trackers</p>
         <p><a href="#recruiter">Back to top</a></p>
       </footer>
     </div>
