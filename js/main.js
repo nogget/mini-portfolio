@@ -104,6 +104,8 @@ const CONFIG = {
       // instant messages: a soft two-note pop in, a quick blip out (original, not any app's real sound)
       imIn: (c) => { note(c, 988, 0, 0.12, 'sine', 0.09); note(c, 1319, 0.08, 0.22, 'sine', 0.08); },
       imOut: (c) => note(c, 740, 0, 0.08, 'triangle', 0.06),
+      // the drive tray motor: a short low whirr and a click
+      tray: (c) => { noise(c, 0, 0.32, 0.18); note(c, 95, 0, 0.3, 'sawtooth', 0.025); note(c, 2400, 0.3, 0.03, 'square', 0.02); },
     };
     return {
       play(name) {
@@ -261,7 +263,8 @@ const CONFIG = {
   const monitorLink = $('#monitor-link');
   const osRoot = $('#os');
 
-  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0 };
+  // zoom > 1 pulls the camera back a little so more of the room fits
+  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1 };
   let pointer = { x: 0, y: 0 };
   let target = { x: 0, y: 0 };
   let zoomed = false;
@@ -273,14 +276,14 @@ const CONFIG = {
     let w, hgt, x, y;
     if (aspect >= VIEW.w / VIEW.h) {
       // wide screens: show the full width, crop top and bottom a little
-      w = VIEW.w; hgt = VIEW.w / aspect; x = 0; y = Math.max(-200, Math.min(VIEW.h - hgt, 470 - hgt * 0.5));
+      w = VIEW.w * VIEW.zoom; hgt = w / aspect; x = (VIEW.w - w) / 2; y = Math.max(-200, Math.min(VIEW.h - hgt * 0.94, 470 - hgt * 0.5));
     } else if (VIEW.h * aspect >= 620) {
       // normal screens: full height, crop the sides
-      hgt = VIEW.h; w = VIEW.h * aspect; y = 0;
+      hgt = VIEW.h * VIEW.zoom; w = hgt * aspect; y = (VIEW.h - hgt) / 2;
       x = VIEW.monitorX - w / 2 + VIEW.panX;
     } else {
       // tall phones: keep the whole monitor visible, show more wall and desk
-      w = 620; hgt = w / aspect;
+      w = 620 * VIEW.zoom; hgt = w / aspect;
       x = VIEW.monitorX - w / 2 + VIEW.panX;
       y = VIEW.monitorY - hgt * 0.47;
     }
@@ -521,7 +524,7 @@ const CONFIG = {
       '',
       'Detecting IDE drives ...',
       '  Primary Master   : PORTFOLIO_HDD 40GB',
-      "  Secondary Master : CD-ROM  (MIX '01 inserted)",
+      "  Secondary Master : DVD/CD-ROM 48x",
       '',
       'Checking case study ....... OK',
       'Checking repo links ....... OK',
@@ -718,7 +721,7 @@ const CONFIG = {
     const DESK_ICONS = [
       { id: 'docs', label: 'My Documents', icon: 'docs', open: () => openDocuments() },
       { id: 'mycomputer', label: 'My Computer', icon: 'computer', open: () => openMyComputer() },
-      { id: 'browser', label: 'Internet Explorer', icon: 'globe', open: () => openBrowser() },
+      { id: 'browser', label: 'Web Navigator', icon: 'globe', open: () => openBrowser() },
       { id: 'projects', label: 'Projects', icon: 'projects', open: () => openProjects() },
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
@@ -1176,7 +1179,7 @@ const CONFIG = {
       const existing = WM.get('browser');
       if (existing) { WM.restore('browser'); existing.navigate(url || START_PAGE); return; }
       const rec = WM.open('browser', {
-        title: 'Internet Explorer', icon: 'globe', w: 800, h: 560,
+        title: 'NOGGET Web Navigator', icon: 'globe', w: 900, h: 620,
         build: () => buildBrowser(),
       });
       rec.navigate = rec.el.querySelector('.browser-root').navigate;
@@ -1185,39 +1188,68 @@ const CONFIG = {
     function buildBrowser() {
       const history = [];
       let index = -1;
-      const root = h('div', { class: 'browser-root', style: 'display:flex;flex-direction:column;flex:1;min-height:0' });
-      const backBtn = h('button', { type: 'button', class: 'tb-btn', 'aria-label': 'Back' }, icon('back'), 'Back');
-      const fwdBtn = h('button', { type: 'button', class: 'tb-btn', 'aria-label': 'Forward' }, icon('fwd'));
-      const homeBtn = h('button', { type: 'button', class: 'tb-btn' }, 'Home');
-      const refreshBtn = h('button', { type: 'button', class: 'tb-btn' }, 'Refresh');
-      [backBtn, fwdBtn].forEach((b) => { const s = b.querySelector('svg'); s.style.width = '20px'; s.style.height = '20px'; });
-      const address = h('input', { type: 'text', 'aria-label': 'Address', spellcheck: 'false' });
-      const goBtn = h('button', { type: 'button', class: 'go' }, 'Go');
-      const view = h('div', { style: 'flex:1;min-height:0;display:flex;flex-direction:column;background:#fff' });
-      const status = h('div', { class: 'statusbar' }, 'Done');
+      const root = h('div', { class: 'browser-root nwn', style: 'display:flex;flex-direction:column;flex:1;min-height:0' });
+      // toolbar art: small original icons in the IE5 spirit
+      const BI = {
+        back: '<svg viewBox="0 0 24 24"><path d="M11 4 3 12l8 8v-5h10V9H11z" fill="#2fa83a" stroke="#145c1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 6.5 5.5 12" stroke="#b8f0a0" stroke-width="1.4"/></svg>',
+        fwd: '<svg viewBox="0 0 24 24"><path d="M13 4l8 8-8 8v-5H3V9h10z" fill="#2fa83a" stroke="#145c1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M13 6.5 18.5 12" stroke="#b8f0a0" stroke-width="1.4"/></svg>',
+        reload: '<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#1d5fd0" stroke-width="3" stroke-linecap="round"/><path d="M20.5 3.5v6h-6z" fill="#1d5fd0"/></svg>',
+        home: '<svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8" fill="none" stroke="#a33" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="#f6e3a8" stroke="#7a5a20" stroke-width="1.2"/><rect x="10" y="14" width="4" height="6" fill="#b5651d"/><rect x="15" y="5" width="2.5" height="4" fill="#a33"/></svg>',
+        fav: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M12 10.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#ffef7a" stroke="#c48a00" stroke-width=".8"/></svg>',
+        folders: '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M3 10h18v10H3z" fill="#ffe08a" stroke="#a8801e"/></svg>',
+        search: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#bfe6ff" stroke="#1d5fd0" stroke-width="2.4"/><path d="M14.5 14.5 21 21" stroke="#7a5a20" stroke-width="3.4" stroke-linecap="round"/></svg>',
+        globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#3a8ef0" stroke="#164f9e"/><path d="M4 5c2 1 2 3 1 4s1 3 2 3M10 3c-1 2 1 3 2 3s1 2 0 3" fill="none" stroke="#5fd05f" stroke-width="1.6"/></svg>',
+        goggles: '<svg viewBox="0 0 32 16"><path d="M2 6c0-2 2-3 4-3h20c2 0 4 1 4 3" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="9" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><circle cx="23" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><path d="M14.5 9h3" stroke="#222" stroke-width="2"/><path d="M6.5 7.5l2-2M20.5 7.5l2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      };
+      const bigBtn = (name, label) => h('button', { type: 'button', class: 'nwn-btn', 'aria-label': label }, h('span', { class: 'nwn-ic', html: BI[name] }), h('span', null, label));
+      const backBtn = bigBtn('back', 'Back');
+      const fwdBtn = bigBtn('fwd', 'Forward');
+      const refreshBtn = bigBtn('reload', 'Reload');
+      const homeBtn = bigBtn('home', 'Home');
+      const favBtn = bigBtn('fav', 'Favorites');
+      const foldersBtn = bigBtn('folders', 'Folders');
+      const searchBtn = bigBtn('search', 'Search');
+      const address = h('input', { type: 'text', 'aria-label': 'Address', spellcheck: 'false', list: 'nwn-typed' });
+      const typed = h('datalist', { id: 'nwn-typed' });
+      const goBtn = h('button', { type: 'button', class: 'nwn-go' }, 'Go');
+      const view = h('div', { class: 'nwn-view' });
+      const statusText = h('span', null, 'Done');
+      const status = h('div', { class: 'statusbar nwn-status' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), statusText, h('span', { class: 'nwn-zone' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), 'Internet'));
+      const setStatus = (t) => { statusText.textContent = t; };
 
+      // Links bar (Favorites shows and hides it)
       const fav = h('div', { class: 'favbar', 'aria-label': 'Favorites' }, h('strong', null, 'Links:'));
-      const favs = [
-        ['Case study', CONFIG.caseStudy],
-        ['GitHub', CONFIG.github],
-        ['LinkedIn', CONFIG.linkedin],
-        ['Team repo', CONFIG.teamRepo],
-      ];
-      favs.forEach(([label, href]) => {
+      [['Aya\u2019s Web Corner', START_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(([label, href]) => {
         const ext = href.startsWith('http');
-        const a = h('a', { href, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
+        const a = h('a', { href: ext ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
         if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
         fav.append(a);
       });
       fav.append(h('a', { href: '#recruiter' }, 'Plain portfolio'));
 
+      // the Goggles Toolbar, like the search toolbars everyone had installed in 2001
+      const gq = h('input', { type: 'text', 'aria-label': 'Search the web with Goggles', placeholder: 'Search the Web...' });
+      const gogglesSearch = (q) => {
+        const v = String(q || '').trim();
+        if (!v) { gq.focus(); return; }
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(v), '_blank', 'noopener');
+        setStatus('Goggles is searching the Web for "' + v + '"... (opened in a new tab)');
+      };
+      const gbar = h('form', { class: 'nwn-goggles', role: 'search', onsubmit: (e) => { e.preventDefault(); gogglesSearch(gq.value); } },
+        h('span', { class: 'gg-logo', html: BI.goggles + '<b>Goggles</b>' }), gq,
+        h('button', { type: 'submit' }, 'Search Web'),
+        h('span', { class: 'gg-extra' }, '\u2605 PageRank: ', h('i', { class: 'gg-rank' }, h('i')), '  \u{1F6AB} 0 pop-ups blocked'));
+
       root.append(
-        h('div', { class: 'toolbar' }, backBtn, fwdBtn, refreshBtn, homeBtn),
-        h('div', { class: 'addr' }, 'Address', address, goBtn),
-        fav, view, status);
+        menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
+        h('div', { class: 'nwn-toolbar' },
+          backBtn, fwdBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
+          h('label', { class: 'nwn-addr' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), h('span', null, 'Address:'), address, typed, goBtn),
+          h('span', { class: 'nwn-sep' }), favBtn, foldersBtn, searchBtn),
+        gbar, fav, view, status);
 
       function absolute(url) {
-        if (url === START_PAGE || /^(https?:\/\/)?(www\.)?nogget\.net\/?$/i.test(url)) return START_PAGE;
+        if (url === START_PAGE || /^(https?:\/\/)?(www\.)?(nogget|ayanne)\.net\/?$/i.test(url)) return START_PAGE;
         try { return new URL(url, location.href).href; } catch (e) { return url; }
       }
       function isInternal(url) {
@@ -1227,32 +1259,44 @@ const CONFIG = {
           return u.origin === location.origin || (location.protocol === 'file:' && u.protocol === 'file:');
         } catch (e) { return false; }
       }
+      function setTitle(t) {
+        const win = root.closest('.win');
+        const el = win && win.querySelector('.t-title');
+        if (el) el.textContent = 'NOGGET Web Navigator - ' + t;
+      }
       function render(url) {
         view.textContent = '';
         if (absolute(url) === START_PAGE) url = START_PAGE;
-        address.value = url === START_PAGE ? 'http://www.nogget.net/' : absolute(url);
+        address.value = url === START_PAGE ? 'http://www.ayanne.net/' : absolute(url);
+        if (![...typed.options].some((o) => o.value === address.value)) typed.append(h('option', { value: address.value }));
         backBtn.disabled = index <= 0;
         fwdBtn.disabled = index >= history.length - 1;
-        if (url === START_PAGE) { view.append(startPage()); status.textContent = 'Done'; return; }
+        if (url === START_PAGE) { view.append(homePage()); setTitle('Aya\u2019s Web Corner'); setStatus('Done'); return; }
         if (isInternal(url)) {
-          status.textContent = 'Opening page ' + address.value + '...';
+          setStatus('Opening page ' + address.value + '...');
+          setTitle(address.value);
           const frame = h('iframe', { class: 'browser-frame', title: 'Web page', src: url });
-          frame.addEventListener('load', () => { status.textContent = 'Done'; });
+          frame.addEventListener('load', () => {
+            setStatus('Done');
+            try { if (frame.contentDocument.title) setTitle(frame.contentDocument.title); } catch (e) { /* other origin */ }
+          });
           view.append(frame);
           return;
         }
         // other sites block being shown inside a frame, so open them for real
+        setTitle('Cannot display page');
         const link = h('a', { href: url, target: '_blank', rel: 'noopener' }, url);
         view.append(h('div', { class: 'start-page' },
           h('h2', null, 'This page opens in a new tab'),
           h('p', null, 'Most sites (like GitHub) do not allow being shown inside another page, so this one opens in a real browser tab:'),
           h('p', null, link)));
-        status.textContent = 'Done';
+        setStatus('Done');
       }
-      function go(url, typed) {
-        if (typed && !isInternal(url)) {
+      function go(url, typedIn) {
+        if (typedIn && !isInternal(url)) {
           let full = url;
-          if (!/^[a-z]+:/i.test(full)) full = 'https://' + full;
+          if (!/^[a-z]+:/i.test(full)) full = /\s/.test(full) || !/\./.test(full) ? null : 'https://' + full;
+          if (!full) { gogglesSearch(url); return; } // typed words, not an address: search for them
           window.open(full, '_blank', 'noopener');
           url = full;
         }
@@ -1261,55 +1305,127 @@ const CONFIG = {
         index = history.length - 1;
         render(url);
       }
-      function startPage() {
-        // an original late-90s web portal, the kind every family PC opened to
-        const link = (label, href, ext) => {
+
+      // ---------- Aya's Web Corner: a personal homepage from around 2001 ----------
+      // Text comes from the plain portfolio below the room, so there is one place to edit it.
+      function homePage() {
+        const txt = (sel, rootEl) => { const n = $(sel, rootEl); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+        const link = (label, href) => {
+          const ext = /^https?:/.test(href) && !isInternal(href);
           const a = h('a', { href, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
-          if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
+          if (!ext && !href.startsWith('#')) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
+          a.addEventListener('mouseenter', () => setStatus(a.href));
+          a.addEventListener('mouseleave', () => setStatus('Done'));
           return a;
         };
-        const q = h('input', { type: 'text', 'aria-label': 'Search the Web', size: 28 });
-        const search = (e) => {
-          e.preventDefault();
-          const v = q.value.trim(); if (!v) return;
-          window.open('https://duckduckgo.com/?q=' + encodeURIComponent(v), '_blank', 'noopener');
+        const act = (label, fn) => h('a', { href: '#', onclick: (e) => { e.preventDefault(); fn(); } }, label);
+        const page = h('div', { class: 'awc' });
+        const jump = (id) => act(id[0].toUpperCase() + id.slice(1), () => { const t = page.querySelector('#awc-' + id); if (t) t.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' }); });
+        const folder = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="#f2c94c" stroke="#8a6a18"/><path d="M1 6h18v9H1z" fill="#ffe08a" stroke="#8a6a18"/></svg>';
+        const navItem = (a) => h('li', null, h('span', { class: 'awc-folder', html: folder }), a);
+        const goldfish = '<svg viewBox="0 0 120 90" role="img" aria-label="My goldfish, the real owner of this homepage"><defs><linearGradient id="awc-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7a6a"/><stop offset="1" stop-color="#173a34"/></linearGradient></defs><rect width="120" height="90" fill="url(#awc-w)"/><path d="M8 90c2-20 8-30 4-50M18 90c-2-16 6-22 2-40M104 90c2-18-6-26-2-44" stroke="#2f8f3a" stroke-width="4" fill="none"/><ellipse cx="22" cy="86" rx="22" ry="8" fill="#8a7a60"/><ellipse cx="100" cy="88" rx="26" ry="7" fill="#6d604a"/><g transform="translate(62 44)"><path d="M-26 0l-14-12c4 8 4 16 0 24z" fill="#ff9a3a" opacity=".9"/><ellipse rx="26" ry="16" fill="#ff8a1f"/><path d="M-6-15c8-12 22-6 26 0" fill="#ffb060"/><path d="M-4 15c6 8 16 6 18 0" fill="#ffb060"/><circle cx="14" cy="-3" r="4" fill="#fff"/><circle cx="15" cy="-3" r="2.2" fill="#111"/><path d="M-10-10q8 6 0 20" stroke="#e06a10" stroke-width="1.4" fill="none"/></g><g fill="none" stroke="#dff" stroke-width="1.2"><circle cx="92" cy="30" r="3"/><circle cx="96" cy="18" r="2"/><circle cx="90" cy="8" r="1.4"/></g></svg>';
+
+        // projects: the featured one plus every card in the plain portfolio
+        const thumbs = {
+          'card-portfolio': '<svg viewBox="0 0 80 56"><rect width="80" height="56" fill="#c8d8ff"/><rect x="16" y="8" width="48" height="36" rx="4" fill="#d9d1bb" stroke="#8f876c"/><rect x="21" y="12" width="38" height="26" rx="2" fill="#2a6ee0"/><rect x="21" y="34" width="38" height="4" fill="#2457c5"/><path d="M30 44h20l4 6H26z" fill="#b7ae92"/></svg>',
+          'card-nogget': '<svg viewBox="0 0 80 56"><rect width="80" height="56" fill="#ffe0f0"/><path d="M28 12h24l-3 38H31z" fill="#f3d9b8" stroke="#a8691f"/><rect x="26" y="9" width="28" height="5" rx="2" fill="#ff9ad5"/><path d="M44 9l6-8" stroke="#ff5c9a" stroke-width="3"/><g fill="#4a2c1a"><circle cx="35" cy="44" r="2.4"/><circle cx="41" cy="45" r="2.4"/><circle cx="47" cy="44" r="2.4"/><circle cx="38" cy="39" r="2.4"/><circle cx="44" cy="39" r="2.4"/></g></svg>',
         };
-        const channels = [
-          ['Projects', [['Cougar Electric', CONFIG.caseStudy], ['Map demo', CONFIG.caseStudy + '#demo'], ['Forms', CONFIG.caseStudy + '#form-demo'], ['PairPlay demo', CONFIG.pairplayDemo]]],
-          ['Code', [['My GitHub', CONFIG.github, 1], ['Team repo', CONFIG.teamRepo, 1], ['PairPlay code', CONFIG.pairplayCode, 1], ['PR #19', CONFIG.mapPR, 1], ['PR #27', CONFIG.formsPR, 1]]],
-          ['People', [['LinkedIn', CONFIG.linkedin, 1], ['Plain portfolio', '#recruiter', 1]]],
-        ];
-        const dir = h('div', { class: 'portal-dir' }, ...channels.map(([name, items]) =>
-          h('div', null, h('b', null, name), h('br'),
-            ...items.flatMap(([l, href, ext], i) => [i ? ', ' : null, ext && href.startsWith('#') ? h('a', { href }, l) : link(l, href, !!ext)]),
-            '...')));
-        const hits = String(4000 + Math.floor((Date.now() / 3.6e6) % 5000)).padStart(6, '0');
-        return h('div', { class: 'portal' },
-          h('div', { class: 'portal-top' },
-            h('div', { class: 'portal-logo' }, 'nogget', h('span', null, '.net')),
-            h('div', { class: 'portal-tabs' }, link('My Start', START_PAGE), ' | ', link('Case Study', CONFIG.caseStudy), ' | ', h('a', { href: '#recruiter' }, 'Portfolio'), ' | ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); openContact(); } }, 'Mail'))),
-          h('marquee', { class: 'portal-marquee', scrollamount: 3 }, '*** Welcome to the information superhighway! *** New this week: Cougar Electric case study *** Best viewed at 800x600 ***'),
-          h('form', { class: 'portal-search', onsubmit: search }, h('b', null, 'Search the Web: '), q, ' ', h('button', { type: 'submit' }, 'Search!')),
-          h('div', { class: 'portal-cols' },
-            h('div', { class: 'portal-main' },
-              dir,
-              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Featured Site'),
-                h('p', null, h('b', null, link('Cougar Electric', CONFIG.caseStudy)), ' \u2014 ', 'a field-service app that helps electricians find nearby jobs, fill out estimates and get customer sign-off. Read how it was built, see the bugs fixed, and try the map demo.'))),
-            h('div', { class: 'portal-side' },
-              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Weather'), h('p', null, 'Sacramento, CA', h('br'), '\u2600 72\u00b0F  Sunny')),
-              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Cool Links'),
-                h('p', null, link('Case study', CONFIG.caseStudy), h('br'), link('GitHub', CONFIG.github, true), h('br'), link('LinkedIn', CONFIG.linkedin, true))))),
-          h('div', { class: 'portal-foot' },
-            h('span', { class: 'portal-counter' }, hits), ' visitors since 1998', h('br'),
-            '\u00a9 1998\u20132026 nogget.net \u00b7 This page is best viewed with Internet Explorer 5.0'));
+        const projects = [{
+          id: 'cougar', title: 'Cougar Electric Mobile App', isNew: true,
+          meta: 'Senior project \u00b7 React Native / Expo \u00b7 2026\u201327',
+          desc: 'A dispatch app for an electrical contractor. I built the technician map customers use to find nearby electricians, and the estimate and work forms electricians fill out on site.',
+          img: 'assets/cougar/map-web.png',
+          links: [['Case study', CONFIG.caseStudy], ['Map demo', CONFIG.caseStudy + '#demo'], ['Team repo', CONFIG.teamRepo]],
+        }];
+        $$('#projects .pf-project').forEach((card) => {
+          const linkRow = $$('.pf-facts tr', card).find((tr) => /links/i.test(txt('th', tr)));
+          const anchors = linkRow ? $$('a', linkRow).filter((a) => !a.hasAttribute('download')) : [];
+          const img = $('figure img', card);
+          projects.push({
+            id: card.id, title: txt('h3', card), meta: txt('.meta', card),
+            desc: txt(':scope > p:not(.meta)', card),
+            img: img ? img.getAttribute('src') : null,
+            links: anchors.map((a) => [a.textContent.trim(), a.getAttribute('href')]),
+            note: anchors.length ? '' : (linkRow ? txt('td', linkRow) : ''),
+          });
+        });
+        const projectRows = projects.map((p) => h('div', { class: 'awc-proj' },
+          h('div', { class: 'awc-thumb', html: p.img ? '' : (thumbs[p.id] || thumbs['card-portfolio']) }, p.img ? h('img', { src: p.img, alt: '', loading: 'lazy' }) : null),
+          h('div', null,
+            h('h3', null, p.links[0] ? link(p.title, p.links[0][1]) : p.title, p.isNew ? h('img', { class: 'awc-new', src: 'assets/gif/new.gif', alt: 'New!' }) : null),
+            h('p', { class: 'awc-meta' }, p.meta),
+            h('p', null, p.desc),
+            p.links.length
+              ? h('p', { class: 'awc-src' }, 'Links: ', ...p.links.flatMap(([l, href], i) => [i ? ' | ' : null, link(l, href)]))
+              : (p.note ? h('p', { class: 'awc-src' }, p.note) : null))));
+
+        const skills = $$('#skills .skills > div').map((d) => h('tr', null, h('th', null, txt('dt', d)), h('td', null, txt('dd', d))));
+        const hits = String(13370 + Math.floor((Date.now() / 3.6e6) % 9000)).padStart(7, '0');
+
+        page.append(
+          // banner
+          h('div', { class: 'awc-banner' },
+            h('span', { class: 'awc-fish', html: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M14 20 2 8c2 8 2 16 0 24z" fill="#ffb060"/><ellipse cx="34" cy="20" rx="22" ry="13" fill="#ff8a1f"/><path d="M26 8c6-8 18-4 20 2" fill="#ffb060"/><circle cx="46" cy="17" r="3.2" fill="#fff"/><circle cx="47" cy="17" r="1.8" fill="#111"/></svg>' }),
+            h('h1', null, 'Aya\u2019s Web Corner'),
+            h('p', null, 'Computer Science \u2022 Sacramento State')),
+          h('marquee', { class: 'awc-marquee', scrollamount: '4' }, '\u2605 Welcome to my homepage on the World Wide Web! \u2605 Graduating Spring 2027 and looking for internships and new-grad roles \u2605 NEW: the Cougar Electric case study is up! \u2605 Sign my guestbook \u2605 Thanks for stopping by :) \u2605'),
+          h('div', { class: 'awc-cols' },
+            // sidebar
+            h('aside', { class: 'awc-side' },
+              h('div', { class: 'awc-photo', html: goldfish }),
+              h('h2', null, 'Ayanne'),
+              h('p', null, 'Computer Science', h('br'), 'Sacramento State'),
+              h('p', { class: 'awc-grad' }, h('span', { 'aria-hidden': 'true' }, '\u{1F393}'), ' Graduation:', h('br'), 'Spring 2027'),
+              h('hr'),
+              h('ul', { class: 'awc-nav' },
+                navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills')),
+                navItem(act('Contact', () => openContact()))),
+              h('hr'),
+              h('p', { class: 'awc-online' }, h('i'), ' Aya is ', h('b', null, 'online')),
+              h('img', { src: 'assets/gif/mail.gif', alt: '', class: 'awc-gif' }), h('br'),
+              act('E-mail me!', () => openContact())),
+            // main column
+            h('main', { class: 'awc-main' },
+              // a rotating 468x60 banner ad, the way every free host had one
+              h('a', { href: '#', class: 'awc-ad', 'aria-label': 'Banner: Ayanne is looking for internships. Click to send a message.', onclick: (e) => { e.preventDefault(); openContact(); } },
+                h('span', { class: 'awc-ad-track', 'aria-hidden': 'true' },
+                  h('span', null, '\u2605 NOW HIRING? \u2605 Ayanne graduates Spring 2027 \u2014 ', h('u', null, 'CLICK HERE!')),
+                  h('span', null, '\u26A1 Try the Cougar Electric map demo \u00bb'),
+                  h('span', null, '\u{1F41F} You are visitor #', hits.replace(/^0+/, ''), '! You WIN... a portfolio!'),
+                  h('span', null, '\u2605 NOW HIRING? \u2605 Ayanne graduates Spring 2027 \u2014 ', h('u', null, 'CLICK HERE!')))),
+              h('h2', { class: 'awc-h', id: 'awc-projects' }, 'Selected Projects'),
+              ...projectRows,
+              h('h2', { class: 'awc-h', id: 'awc-about' }, 'About me'),
+              h('p', { class: 'awc-p' }, txt('#intro .headline')),
+              h('p', { class: 'awc-p' }, txt('#about .pf-panel-body p')),
+              h('h2', { class: 'awc-h', id: 'awc-skills' }, 'Skills'),
+              h('table', { class: 'awc-skills' }, h('tbody', null, ...skills)),
+              // search the web from here too
+              h('form', { class: 'awc-search', role: 'search', onsubmit: (e) => { e.preventDefault(); gogglesSearch(e.target.q.value); } },
+                h('span', { class: 'gg-logo big', html: BI.goggles + '<b>Goggles</b>' }),
+                h('input', { name: 'q', type: 'text', 'aria-label': 'Search the web with Goggles' }),
+                h('button', { type: 'submit' }, 'Goggles Search'),
+                h('button', { type: 'button', onclick: () => go(CONFIG.caseStudy) }, 'I\u2019m Feeling Nostalgic')),
+              h('div', { class: 'awc-construction' }, h('span', null, '\u26A0 This page is ALWAYS under construction \u26A0')),
+              h('div', { class: 'awc-foot' },
+                h('div', { class: 'awc-counter', 'aria-label': `${Number(hits)} visitors` }, h('span', null, 'Visitors:'), ...hits.split('').map((d) => h('b', null, d))),
+                h('p', { class: 'awc-ring' }, '\u00ab ', act('prev', () => go(CONFIG.pairplayDemo)), ' | ', h('b', null, 'Sac State CS Webring'), ' | ', act('random', () => go(CONFIG.caseStudy)), ' | ', link('next', CONFIG.github), ' \u00bb'),
+                h('p', null, 'Built with HTML, CSS & JavaScript (and Notepad) \u00b7 Best viewed at 800\u00d7600 in NOGGET Web Navigator', h('br'),
+                  link('Plain portfolio', '#recruiter'), ' | ', act('Back to room', () => leave()), ' | ', link('GitHub', CONFIG.github), ' | ', link('LinkedIn', CONFIG.linkedin)),
+                h('p', { class: 'awc-copy' }, '\u00a9 1998\u20132026 Aya \u00b7 Last updated: ', new Date(document.lastModified || Date.now()).toLocaleDateString())))));
+        return page;
       }
 
       backBtn.addEventListener('click', () => { if (index > 0) { index -= 1; render(history[index]); } });
       fwdBtn.addEventListener('click', () => { if (index < history.length - 1) { index += 1; render(history[index]); } });
       homeBtn.addEventListener('click', () => go(START_PAGE));
       refreshBtn.addEventListener('click', () => render(history[index] || START_PAGE));
+      favBtn.addEventListener('click', () => { fav.hidden = !fav.hidden; favBtn.classList.toggle('on', !fav.hidden); });
+      foldersBtn.addEventListener('click', () => openDocuments());
+      searchBtn.addEventListener('click', () => { gq.focus(); gq.select(); });
       goBtn.addEventListener('click', () => go(address.value.trim() || START_PAGE, true));
       address.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(address.value.trim() || START_PAGE, true); });
+      favBtn.classList.add('on');
 
       root.navigate = (url) => go(url);
       return root;
@@ -1372,7 +1488,7 @@ const CONFIG = {
           { label: 'Projects', icon: 'projects', note: 'start here', open: openProjects },
           { label: 'My Documents', icon: 'docs', open: openDocuments },
           { label: 'Local Disk (C:)', icon: 'drive', open: openDriveC },
-          { label: "MIX '01 (D:)", icon: 'cd', open: openCD },
+          { label: 'DVD/CD-ROM (D:)', icon: 'cd', open: openCD },
           { label: 'Control Panel', icon: 'control', open: openControlPanel },
           { label: 'github.com/nogget', icon: 'code', href: CONFIG.github },
         ],
@@ -1392,16 +1508,38 @@ const CONFIG = {
         ],
       });
     }
+    // D: is the tower's real DVD/CD-ROM drive: it shows whatever disc is in the room's drive
+    // (see the CD section near the end of this file) and plays it through the CD Player.
     function openCD() {
-      const tracks = ['01 dialup_handshake.wav', '02 floppy_drive_solo.wav', '03 modem_lullaby.wav', '04 keyboard_rain.wav', '05 crt_hum (extended).wav'];
-      explorer('cd', "MIX '01 (D:)", 'cd', {
-        w: 560, h: 340, path: 'D:\\',
-        tasks: [{ title: 'Music Tasks', items: [{ label: 'Play all', run: noSoundCard }] }, OTHER_PLACES()],
-        files: tracks.map((t) => ({ label: t, icon: 'cd', open: noSoundCard })),
+      const cd = hooks.cd;
+      if (!cd) return;
+      const disc = cd.current();
+      if (WM.has('cd')) WM.close('cd');
+      if (!disc) {
+        explorer('cd', 'DVD/CD-ROM (D:)', 'cd', {
+          w: 560, h: 340, path: 'D:\\',
+          tasks: [
+            { title: 'Insert a disc', items: cd.discs().map((d) => ({ label: `${d.kind}: ${d.label}`, run: () => cd.insert(d.id).then(openCD) })) },
+            { title: 'Drive D:', text: 'No disc in the drive. Insert it above, or click the CD on the desk in the room.' },
+            OTHER_PLACES(),
+          ],
+          files: [],
+        });
+        return;
+      }
+      explorer('cd', `${disc.label} (D:)`, 'cd', {
+        w: 560, h: 360, path: 'D:\\',
+        tasks: [
+          { title: 'Music Tasks', items: [
+            { label: 'Play all', run: () => cd.playTrack(0) },
+            { label: 'Pause or resume', run: () => cd.toggle() },
+            { label: 'Eject', run: () => { WM.close('cd'); cd.eject(); } },
+          ] },
+          { title: 'Details', text: `${disc.kind}, ${disc.tracks.length} tracks. Original music, written as code and played live by your browser.` },
+          OTHER_PLACES(),
+        ],
+        files: disc.tracks.map((t, i) => ({ label: `${String(i + 1).padStart(2, '0')} ${t.title}.cda`, note: cd.length(t), icon: 'cd', open: () => cd.playTrack(i) })),
       });
-    }
-    function noSoundCard() {
-      dialog('Media Player', 'error', 'This CD is too scratched to play.\n\nJust imagine a really nice dial-up tone.');
     }
 
     // ---------- Control Panel ----------
@@ -2112,7 +2250,7 @@ const CONFIG = {
       return node;
     }
     const allPrograms = h('div', { class: 'all-programs', hidden: true, role: 'menu', 'aria-label': 'All Programs' },
-      smItem('globe', 'Internet Explorer', null, () => openBrowser()),
+      smItem('globe', 'Web Navigator', null, () => openBrowser()),
       smItem('mail', 'Contact (E-mail)', null, openContact),
       smItem('html', 'Cougar Electric case study', null, () => openBrowser(CONFIG.caseStudy)),
       smItem('resume', 'Resume', null, openResume),
@@ -2138,7 +2276,7 @@ const CONFIG = {
       h('div', { class: 'sm-head' }, avatarBox, CONFIG.userName),
       h('div', { class: 'sm-cols' },
         h('div', { class: 'sm-left' },
-          smItem('globe', 'Internet', 'Internet Explorer', () => openBrowser()),
+          smItem('globe', 'Internet', 'NOGGET Web Navigator', () => openBrowser()),
           smItem('mail', 'E-mail', 'Contact me', openContact),
           h('div', { class: 'sm-sep' }),
           smItem('html', 'Cougar Electric', 'Featured case study', () => openBrowser(CONFIG.caseStudy)),
@@ -2494,6 +2632,609 @@ const CONFIG = {
       OS.hooks.konami();
     }
   });
+
+  // =========================================================================
+  // Music: the discs on the desk. Every track is original, written here as a
+  // few lines of numbers (tempo, key, chords, groove) and played live with
+  // Web Audio, so there are no audio files and nothing to license.
+  // =========================================================================
+  const Music = (function () {
+    const SCALES = {
+      major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10],
+      dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11],
+    };
+    // drum patterns, one character per 16th note: x hit, g ghost (quiet), o open hi-hat
+    const DRUMS = {
+      four: { k: 'x...x...x...x...', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', o: '..o...o...o...o.' },
+      breakbeat: { k: 'x.....x...x.....', s: '....x..g....x..g', h: 'x.x.x.x.x.x.x.x.', o: '..............o.' },
+      half: { k: 'x.........x.....', s: '........x.......', h: 'x...x...x...x...', o: '................' },
+      hats: { k: '................', s: '................', h: 'x...x...x...x...', o: '................' },
+    };
+    const BASS = { half: [0, 8], pulse: [0, 2, 4, 6, 8, 10, 12, 14], walk: [0, 4, 8, 12], funk: [0, 3, 6, 8, 10, 14] };
+    const LEAD_VOL = { square: 0.045, sawtooth: 0.035, triangle: 0.09, sine: 0.1 };
+
+    // prog: chord roots as scale degrees (0 = I), one chord per bar
+    const DISCS = [
+      { id: 'mix4', label: "AYA'S MIX #4", kind: 'CD-R', tracks: [
+        { title: 'Dial-Up Daydream', bpm: 94, root: 60, scale: 'major', prog: [0, 4, 5, 3], drums: 'half', bass: 'walk', bassWave: 'triangle', lead: 'triangle', arp: true, swing: 0.14, seed: 11 },
+        { title: 'Floppy Drive Funk', bpm: 108, root: 57, scale: 'dorian', prog: [0, 3, 0, 4], drums: 'breakbeat', bass: 'funk', bassWave: 'square', lead: 'square', arp: false, swing: 0.2, seed: 23, density: 0.45 },
+        { title: 'Midnight Compile', bpm: 82, root: 57, scale: 'minor', prog: [0, 5, 2, 6], drums: 'half', bass: 'half', bassWave: 'sine', lead: 'sine', arp: true, swing: 0.1, seed: 37, padCut: 1500 },
+        { title: 'Sticky Note Serenade', bpm: 102, root: 65, scale: 'major', prog: [3, 4, 2, 5], drums: 'four', bass: 'pulse', bassWave: 'triangle', lead: 'square', arp: true, swing: 0, seed: 41 },
+        { title: 'Millennium Bug', bpm: 128, root: 57, scale: 'minor', prog: [0, 5, 6, 4], drums: 'four', bass: 'pulse', bassWave: 'sawtooth', lead: 'sawtooth', arp: true, swing: 0, seed: 53 },
+        { title: 'Neon Pager', bpm: 118, root: 62, scale: 'mixolydian', prog: [0, 6, 3, 0], drums: 'four', bass: 'funk', bassWave: 'square', lead: 'square', arp: false, swing: 0.08, seed: 67, density: 0.4 },
+        { title: 'Last Bell Before Break', bpm: 100, root: 64, scale: 'lydian', prog: [0, 1, 5, 4], drums: 'breakbeat', bass: 'walk', bassWave: 'triangle', lead: 'triangle', arp: true, swing: 0.12, seed: 79 },
+      ] },
+    ];
+    const BARS = 32;
+
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    // small seeded random numbers, so each track always plays the same melody
+    function rng(seed) {
+      return () => {
+        seed = (seed + 0x6D2B79F5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    // a two-bar melody; each note is a degree relative to the chord, so it follows the changes
+    function makeMotif(rand, density) {
+      const byStep = {};
+      let step = 0;
+      while (step < 32) {
+        const strong = step % 4 === 0;
+        if (rand() < (strong ? 0.85 : density)) {
+          const pool = strong ? [0, 2, 4, 7] : [1, 2, 3, 4, 5, -1];
+          const lens = strong ? [2, 3, 4, 6] : [1, 2, 2, 3];
+          const len = Math.min(lens[Math.floor(rand() * lens.length)], 32 - step);
+          byStep[step] = { deg: pool[Math.floor(rand() * pool.length)], len };
+          step += len;
+        } else {
+          step += 1;
+        }
+      }
+      return byStep;
+    }
+    function compose(t) {
+      const rand = rng(t.seed);
+      const scale = SCALES[t.scale];
+      const d = t.density || 0.32;
+      return {
+        motifs: [makeMotif(rand, d), makeMotif(rand, d + 0.1)],
+        pitch: (deg, oct) => t.root + 12 * oct + scale[((deg % 7) + 7) % 7] + 12 * Math.floor(deg / 7),
+      };
+    }
+    const stepDur = (t) => 60 / t.bpm / 4;
+    const lengthOf = (t) => BARS * 16 * stepDur(t);
+
+    // ---------- instruments ----------
+    let ctx = null, master = null, analyser = null, noiseBuf = null, levelBuf = null;
+    function voice(out, o) {
+      const osc = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      const a = o.a || 0.01, r = o.r || 0.08, end = o.t + o.len;
+      osc.type = o.type;
+      osc.frequency.setValueAtTime(o.freq, o.t);
+      if (o.detune) osc.detune.value = o.detune;
+      f.type = 'lowpass'; f.frequency.value = o.cutoff || 5000;
+      g.gain.setValueAtTime(0.0001, o.t);
+      g.gain.exponentialRampToValueAtTime(o.vol, o.t + a);
+      g.gain.exponentialRampToValueAtTime(o.vol * (o.sus || 0.6), Math.max(o.t + a + 0.01, end));
+      g.gain.exponentialRampToValueAtTime(0.0001, end + r);
+      if (o.vib) {
+        const lfo = ctx.createOscillator(), depth = ctx.createGain();
+        lfo.frequency.value = 5.2; depth.gain.value = o.vib;
+        lfo.connect(depth).connect(osc.detune);
+        lfo.start(o.t); lfo.stop(end + r + 0.05);
+      }
+      osc.connect(f).connect(g).connect(out);
+      osc.start(o.t); osc.stop(end + r + 0.05);
+    }
+    function kick(out, t, vol) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      o.connect(g).connect(out);
+      o.start(t); o.stop(t + 0.35);
+    }
+    function hiss(out, t, len, vol, type, freq) {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noiseBuf;
+      f.type = type; f.frequency.value = freq;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      s.connect(f).connect(g).connect(out);
+      s.start(t, Math.random() * 0.5); s.stop(t + len + 0.02);
+    }
+
+    // ---------- one 16th-note step of the song ----------
+    function playStep(out, T, S, bar, s, time) {
+      const sd = stepDur(T);
+      if (s % 2 === 1 && T.swing) time += T.swing * sd;
+      const sec = bar < 4 ? 'intro' : bar < 12 ? 'a' : bar < 20 ? 'b' : bar < BARS - 4 ? 'c' : 'outro';
+      const last = bar === BARS - 1;
+      const chord = T.prog[bar % T.prog.length];
+      const P = S.pitch;
+      // pad: a soft, slightly detuned chord held through the bar
+      if (s === 0) {
+        const len = sd * 16 * (last ? 1.5 : 1);
+        [0, 2, 4].forEach((d) => [-7, 7].forEach((det) => voice(out, {
+          type: 'sawtooth', freq: mtof(P(chord + d, 0)), t: time, len, vol: 0.02, a: 0.3, r: last ? 1.4 : 0.5,
+          cutoff: T.padCut || 1100, detune: det, sus: 0.85 })));
+      }
+      if (last && s > 0) return;
+      // bass
+      const hits = BASS[T.bass];
+      if (hits.includes(s) && (sec !== 'intro' || s % 8 === 0)) {
+        const deg = T.bass === 'walk' ? ({ 0: 0, 4: 4, 8: 7, 12: 4 })[s] : (T.bass === 'funk' && s === 10 ? 7 : 0);
+        const len = sd * ({ half: 7, pulse: 1.5, walk: 3.5, funk: 1.4 })[T.bass];
+        voice(out, { type: T.bassWave, freq: mtof(P(chord + deg, -2)), t: time, len, vol: T.bassWave === 'sine' ? 0.3 : 0.15, a: 0.005, r: 0.06, cutoff: 750, sus: 0.7 });
+      }
+      // drums
+      const kit = DRUMS[sec === 'intro' ? 'hats' : T.drums];
+      if (kit.k[s] === 'x' || (last && s === 0)) kick(out, time, 0.75);
+      if (sec !== 'outro' || s % 8 === 4) {
+        if (kit.s[s] !== '.') {
+          const v = kit.s[s] === 'g' ? 0.12 : 0.38;
+          hiss(out, time, 0.16, v, 'bandpass', 1900);
+          voice(out, { type: 'triangle', freq: 190, t: time, len: 0.04, vol: v * 0.5, r: 0.04 });
+        }
+      }
+      if (kit.o[s] === 'o') hiss(out, time, 0.18, 0.07, 'highpass', 7000);
+      else if (kit.h[s] === 'x') hiss(out, time, 0.035, sec === 'intro' ? 0.05 : 0.09, 'highpass', 7500);
+      // lead melody (and a quiet harmony a third below in the last section)
+      if (sec === 'a' || sec === 'b' || sec === 'c') {
+        const n = S.motifs[sec === 'b' ? 1 : 0][(bar % 2) * 16 + s];
+        if (n) {
+          const vol = LEAD_VOL[T.lead] || 0.06;
+          const len = n.len * sd * 0.92;
+          voice(out, { type: T.lead, freq: mtof(P(chord + n.deg, 1)), t: time, len, vol, a: 0.012, r: 0.12, cutoff: 2600, vib: n.len > 2 ? 9 : 0 });
+          if (sec === 'c') voice(out, { type: 'triangle', freq: mtof(P(chord + n.deg - 2, 1)), t: time, len, vol: 0.04, a: 0.02, r: 0.12, cutoff: 2000 });
+        }
+      }
+      // arpeggio: plucked chord tones in 8th notes
+      if (T.arp && (sec === 'b' || sec === 'c') && s % 2 === 0) {
+        const deg = [0, 2, 4, 7, 4, 2, 0, 2][s / 2];
+        voice(out, { type: 'triangle', freq: mtof(P(chord + deg, 2)), t: time, len: sd * 1.2, vol: 0.03, a: 0.004, r: 0.1, cutoff: 3200, sus: 0.3 });
+      }
+    }
+
+    // ---------- the transport ----------
+    const VOL_KEY = 'nogget-cd-volume';
+    let volume = 0.7;
+    try { const v = parseFloat(localStorage.getItem(VOL_KEY)); if (v >= 0 && v <= 1) volume = v; } catch (e) { /* private mode */ }
+    let muted = false;
+    const applyGain = () => { if (master) master.gain.setTargetAtTime(muted ? 0 : volume * volume, ctx.currentTime, 0.02); };
+    let disc = null, index = 0, song = null, bus = null, timer = null;
+    let step = 0, nextTime = 0, trackStart = 0, playing = false, pausedAt = 0;
+    const listeners = new Set();
+    const emit = () => listeners.forEach((fn) => fn());
+
+    function ensure() {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : volume * volume;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.ratio.value = 4;
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      levelBuf = new Uint8Array(analyser.fftSize);
+      master.connect(comp).connect(analyser).connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      return ctx;
+    }
+    function dropBus() {
+      if (!bus) return;
+      const old = bus;
+      bus = null;
+      try { old.gain.setTargetAtTime(0, ctx.currentTime, 0.03); } catch (e) { /* ignore */ }
+      setTimeout(() => old.disconnect(), 400);
+    }
+    function schedule() {
+      if (!bus || !playing || ctx.state !== 'running') return;
+      const T = disc.tracks[index];
+      while (nextTime < ctx.currentTime + 0.15) {
+        const bar = Math.floor(step / 16);
+        if (bar >= BARS) {
+          // the track is over: let the last chord ring, then go on to the next one
+          if (ctx.currentTime > nextTime + 1.6) {
+            if (index + 1 < disc.tracks.length) startTrack(index + 1);
+            else stop();
+          }
+          return;
+        }
+        try { playStep(bus, T, song, bar, step % 16, nextTime); } catch (e) { /* audio is optional */ }
+        step++;
+        nextTime += stepDur(T);
+      }
+    }
+    function startTrack(i) {
+      if (!disc || !ensure()) return;
+      dropBus();
+      index = (i + disc.tracks.length) % disc.tracks.length;
+      song = compose(disc.tracks[index]);
+      bus = ctx.createGain();
+      bus.connect(master);
+      step = 0;
+      nextTime = ctx.currentTime + 0.08;
+      trackStart = nextTime;
+      playing = true;
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!timer) timer = setInterval(schedule, 25);
+      schedule();
+      emit();
+    }
+    function play() {
+      if (!disc || !ensure()) return;
+      if (!bus) { startTrack(index); return; }
+      playing = true;
+      ctx.resume();
+      emit();
+    }
+    function pause() {
+      if (!playing || !ctx) return;
+      pausedAt = elapsed();
+      playing = false;
+      ctx.suspend();
+      emit();
+    }
+    function stop() {
+      playing = false;
+      dropBus();
+      song = null;
+      pausedAt = 0;
+      clearInterval(timer); timer = null;
+      emit();
+    }
+    function elapsed() {
+      if (!ctx || !bus) return 0;
+      if (!playing) return pausedAt;
+      return Math.max(0, Math.min(lengthOf(disc.tracks[index]), ctx.currentTime - trackStart));
+    }
+
+    return {
+      discs: () => DISCS,
+      disc: (id) => DISCS.find((d) => d.id === id),
+      load(id) { stop(); disc = DISCS.find((d) => d.id === id) || null; index = 0; emit(); },
+      unload() { stop(); disc = null; emit(); },
+      get current() { return disc; },
+      get index() { return index; },
+      get playing() { return playing; },
+      get started() { return !!bus; },
+      get volume() { return volume; },
+      setVolume(v) {
+        volume = Math.max(0, Math.min(1, v));
+        if (volume > 0) muted = false;
+        applyGain();
+        try { localStorage.setItem(VOL_KEY, String(volume)); } catch (e) { /* ignore */ }
+        emit();
+      },
+      get muted() { return muted; },
+      toggleMute() { muted = !muted; applyGain(); emit(); return muted; },
+      play, pause, stop,
+      toggle() { if (playing) pause(); else play(); },
+      track(i) { startTrack(i); },
+      next() { startTrack(index + 1); },
+      prev() { if (elapsed() > 3) startTrack(index); else startTrack(index - 1); },
+      elapsed,
+      length: lengthOf,
+      // how loud it is right now, 0..1 (for the speaker cones)
+      level() {
+        if (!analyser || !playing) return 0;
+        analyser.getByteTimeDomainData(levelBuf);
+        let sum = 0;
+        for (let i = 0; i < levelBuf.length; i++) { const v = (levelBuf[i] - 128) / 128; sum += v * v; }
+        return Math.min(1, Math.sqrt(sum / levelBuf.length) * 3);
+      },
+      on(fn) { listeners.add(fn); },
+      // start audio inside the click itself (some browsers only allow it there)
+      warm() { if (ensure() && ctx.state === 'suspended' && playing) ctx.resume(); },
+    };
+  })();
+
+  // =========================================================================
+  // The DVD/CD-ROM drive: click a disc on the desk and it goes into the tower.
+  // The CD Player window controls it, in the room and on the desktop.
+  // =========================================================================
+  const CDDrive = (function () {
+    const fly = $('#disc-fly');
+    const drive = $('#cd-drive');
+    const cones = $$('.spk-cone', scene);
+    const discEl = (id) => $(`.disc-btn[data-disc="${id}"]`, scene);
+    // where each disc sits on the desk (and how to stretch the flying disc to match it)
+    const HOME = { mix4: { x: 1348, y: 768, sx: 1.32, sy: 1.32 } };
+    const TRAY = { x: 1171, y: 301, sx: 1.3, sy: 0.4 };
+    let loaded = null;
+    let busy = false;
+    let flyAnim = null;
+
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    // skip the animation when nobody can see the room (desktop open, phones) or motion is reduced
+    const quick = () => isReduced() || zoomed || !osRoot.hidden || window.matchMedia('(max-width: 700px)').matches;
+    const at = (p, sx, sy) => ({ transform: `translate(${p.x}px, ${p.y}px) scale(${sx === undefined ? p.sx : sx}, ${sy === undefined ? p.sy : sy})` });
+    function setArt(id) {
+      const el = discEl(id), art = $('#disc-fly-art');
+      if (art) art.setAttribute('href', (el && el.dataset.art) || '#cd-base');
+    }
+    function move(frames, ms) {
+      if (flyAnim) flyAnim.cancel();
+      fly.classList.add('flying');
+      if (!fly.animate) return Promise.resolve();
+      flyAnim = fly.animate(frames, { duration: ms, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' });
+      return flyAnim.finished.catch(() => {});
+    }
+    function hideFly() {
+      fly.classList.remove('flying');
+      if (flyAnim) { flyAnim.cancel(); flyAnim = null; }
+    }
+    function tray(open) {
+      room.classList.toggle('tray-open', open);
+      Sound.play('tray');
+    }
+    // the arc between the desk and the tray: up and a little toward you
+    const midway = (home) => ({ x: (home.x + TRAY.x) / 2 + 40, y: (home.y + TRAY.y) / 2 + 30, sx: 1.2, sy: 1.2 });
+
+    async function insert(id) {
+      if (busy || !HOME[id]) return;
+      Music.warm();
+      if (loaded === id) { Player.show(); if (!Music.playing) Music.play(); return; }
+      busy = true;
+      try {
+        if (loaded) await takeOut();
+        const fast = quick();
+        const home = HOME[id];
+        tray(true);
+        if (!fast) await wait(480);
+        setArt(id);
+        discEl(id).classList.add('is-out');
+        if (!fast) {
+          await move([at(home), at(midway(home)), at(TRAY)], 820);
+          tray(false);
+          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 460);
+        } else {
+          tray(false);
+        }
+        hideFly();
+        loaded = id;
+        Music.load(id);
+        Player.show();
+        if (!fast) await wait(450); // spin up
+        Music.track(0);
+      } finally {
+        busy = false;
+      }
+    }
+    async function takeOut() {
+      const id = loaded;
+      Music.unload();
+      loaded = null;
+      Player.hide();
+      const fast = quick();
+      setArt(id);
+      tray(true);
+      if (!fast) {
+        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 460);
+        await wait(200);
+        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 760);
+      }
+      discEl(id).classList.remove('is-out');
+      hideFly();
+      tray(false);
+      if (!fast) await wait(300);
+    }
+    async function eject() {
+      if (busy || !loaded) return;
+      busy = true;
+      try { await takeOut(); } finally { busy = false; }
+    }
+    // the drive's own button: eject the disc, or open and close the empty tray
+    function pressDrive() {
+      if (busy) return;
+      if (loaded) eject();
+      else tray(!room.classList.contains('tray-open'));
+    }
+
+    // clicks and keys on the discs and the drive
+    const activate = (el, fn) => {
+      el.addEventListener('click', (e) => { e.preventDefault(); if (!suppressClick) fn(); });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    };
+    $$('.disc-btn', scene).forEach((el) => activate(el, () => insert(el.dataset.disc)));
+    if (drive) activate(drive, pressDrive);
+
+    // the speaker cones push in and out with the music
+    let pulsing = false;
+    function pulse() {
+      if (!Music.playing || isReduced()) {
+        cones.forEach((c) => { c.style.transform = ''; });
+        pulsing = false;
+        return;
+      }
+      const lv = Music.level();
+      cones.forEach((c, i) => { c.style.transform = `scale(${(1 + lv * (i ? 0.22 : 0.14)).toFixed(3)})`; });
+      requestAnimationFrame(pulse);
+    }
+    Music.on(() => {
+      room.classList.toggle('cd-playing', Music.playing);
+      if (Music.playing && !pulsing) { pulsing = true; requestAnimationFrame(pulse); }
+    });
+    // turning the computer off stops the drive
+    new MutationObserver(() => { if (room.dataset.screen === 'off') Music.pause(); })
+      .observe(room, { attributes: true, attributeFilter: ['data-screen'] });
+
+    return {
+      insert, eject,
+      current: () => (loaded ? Music.disc(loaded) : null),
+      discs: () => Music.discs().filter((d) => d.id !== loaded),
+    };
+  })();
+
+  // =========================================================================
+  // CD Player: a small window with play/pause, stop, previous/next, eject,
+  // a track list and a volume slider.
+  // =========================================================================
+  const Player = (function () {
+    const svg = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+    const G = {
+      prev: svg('<path d="M3 3h2v10H3zM14 3v10L6 8z" fill="#1c2a4a"/>'),
+      play: svg('<path d="M4 2.5v11L13.5 8z" fill="#1d7a2c"/>'),
+      pause: svg('<path d="M4 3h3v10H4zM9 3h3v10H9z" fill="#1c2a4a"/>'),
+      stop: svg('<rect x="3.5" y="3.5" width="9" height="9" fill="#1c2a4a"/>'),
+      next: svg('<path d="M11 3h2v10h-2zM2 3v10l8-5z" fill="#1c2a4a"/>'),
+      eject: svg('<path d="M8 2.5 13.5 9h-11zM2.5 11h11v2.5h-11z" fill="#1c2a4a"/>'),
+    };
+    const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+    const btn = (name, label, fn) => h('button', { type: 'button', class: 'xp-btn', 'aria-label': label, title: label, html: G[name], onclick: fn });
+
+    const num = h('span', { class: 'cdp-num' }, '--');
+    const state = h('span', { class: 'cdp-state' }, 'STOP');
+    const time = h('span', { class: 'cdp-time' }, '00:00');
+    const name = h('span', { class: 'cdp-name', 'aria-live': 'polite' }, '');
+    const discName = h('span', { class: 'cdp-disc' }, '');
+    const barFill = h('i');
+    const playBtn = btn('play', 'Play', () => Music.toggle());
+    const select = h('select', { id: 'cdp-track', onchange: () => Music.track(parseInt(select.value, 10)) });
+    const vol = h('input', { type: 'range', id: 'cdp-vol', min: '0', max: '100', step: '1', value: String(Math.round(Music.volume * 100)),
+      oninput: () => { Music.setVolume(vol.value / 100); vol.setAttribute('aria-valuetext', vol.value + '%'); } });
+    const collapseBtn = h('button', { type: 'button', 'aria-label': 'Minimize', 'aria-expanded': 'true', html: '<svg viewBox="0 0 12 12"><rect x="2" y="8" width="6" height="2" fill="#fff"/></svg>',
+      onclick: () => { const c = el.classList.toggle('collapsed'); collapseBtn.setAttribute('aria-expanded', String(!c)); } });
+    const closeBtn = h('button', { type: 'button', class: 'close', 'aria-label': 'Eject the disc and close', title: 'Eject and close', html: '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2"/></svg>',
+      onclick: () => CDDrive.eject() });
+    const el = h('section', { class: 'cdp', hidden: true, 'aria-label': 'CD Player' },
+      h('div', { class: 'titlebar' }, h('span', { class: 't-icon', html: ICON.cd }), h('span', { class: 't-title' }, 'CD Player'), collapseBtn, closeBtn),
+      h('div', { class: 'cdp-body' },
+        h('div', { class: 'cdp-lcd' }, num, state, time, name, discName, h('span', { class: 'cdp-bar' }, barFill)),
+        h('div', { class: 'cdp-btns' },
+          btn('prev', 'Previous track', () => Music.prev()), playBtn,
+          btn('stop', 'Stop', () => Music.stop()),
+          btn('next', 'Next track', () => Music.next()),
+          btn('eject', 'Eject', () => CDDrive.eject())),
+        h('label', { class: 'cdp-row' }, 'Track', select),
+        h('label', { class: 'cdp-row' }, 'Volume', vol)));
+    $('svg', el).style.cssText = 'width:16px;height:16px';
+    document.body.append(el);
+
+    // drag the title bar to move the player anywhere on screen
+    const bar = $('.titlebar', el);
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      bar.setPointerCapture(e.pointerId);
+      const moveTo = (ev) => {
+        const x = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, ev.clientX - dx));
+        const y = Math.max(0, Math.min(window.innerHeight - 24, ev.clientY - dy));
+        el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
+      };
+      const up = () => { bar.removeEventListener('pointermove', moveTo); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+      bar.addEventListener('pointermove', moveTo);
+      bar.addEventListener('pointerup', up);
+      bar.addEventListener('pointercancel', up);
+    });
+
+    let shownDisc = null;
+    let ticker = null;
+    function paint() {
+      const disc = Music.current;
+      if (!disc) return;
+      if (shownDisc !== disc) {
+        shownDisc = disc;
+        select.replaceChildren(...disc.tracks.map((t, i) => h('option', { value: String(i) }, `${String(i + 1).padStart(2, '0')}. ${t.title} (${fmt(Music.length(t))})`)));
+        discName.textContent = `${disc.kind} · ${disc.label}`;
+      }
+      const t = disc.tracks[Music.index];
+      const pos = Music.elapsed();
+      num.textContent = String(Music.index + 1).padStart(2, '0');
+      time.textContent = fmt(pos);
+      state.textContent = Music.muted ? 'MUTE' : Music.playing ? 'PLAY' : Music.started ? 'PAUSE' : 'STOP';
+      if (document.activeElement !== vol) vol.value = String(Math.round(Music.volume * 100));
+      if (name.textContent !== t.title) name.textContent = t.title;
+      if (select.value !== String(Music.index)) select.value = String(Music.index);
+      barFill.style.width = `${Math.min(100, (pos / Music.length(t)) * 100).toFixed(1)}%`;
+      playBtn.innerHTML = Music.playing ? G.pause : G.play;
+      playBtn.setAttribute('aria-label', Music.playing ? 'Pause' : 'Play');
+      playBtn.title = Music.playing ? 'Pause' : 'Play';
+    }
+    Music.on(() => {
+      paint();
+      clearInterval(ticker);
+      if (Music.playing) ticker = setInterval(paint, 250);
+    });
+    return {
+      show() { el.hidden = false; paint(); },
+      hide() { el.hidden = true; clearInterval(ticker); shownDisc = null; },
+    };
+  })();
+
+  // =========================================================================
+  // The speaker on the desk: click it to mute, turn its VOL knob for volume
+  // =========================================================================
+  (function () {
+    const speaker = $('#speaker');
+    const knob = $('#spk-knob');
+    if (!speaker || !knob) return;
+    const pointer = $('.spk-pointer', knob);
+    function paint() {
+      const v = Math.round(Music.volume * 100);
+      pointer.style.transform = `rotate(${(-135 + Music.volume * 270).toFixed(0)}deg)`;
+      knob.setAttribute('aria-valuenow', String(v));
+      knob.setAttribute('aria-valuetext', Music.muted ? `${v}%, muted` : `${v}%`);
+      speaker.setAttribute('aria-pressed', String(Music.muted));
+      room.classList.toggle('music-muted', Music.muted);
+    }
+    const nudge = (d) => { Music.setVolume(Math.round((Music.volume + d) * 20) / 20); };
+    Music.on(paint);
+    paint();
+
+    const mute = () => { Sound.play('click'); Music.toggleMute(); };
+    speaker.addEventListener('click', (e) => { if (!suppressClick) { e.preventDefault(); mute(); } });
+    speaker.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mute(); } });
+
+    // knob: drag up/down, scroll, arrow keys, or click to step up (wraps back to quiet)
+    let drag = null;
+    knob.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      drag = { y: e.clientY, v: Music.volume, moved: false };
+      knob.setPointerCapture(e.pointerId);
+    });
+    knob.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dy = drag.y - e.clientY;
+      if (Math.abs(dy) > 3) drag.moved = true;
+      if (drag.moved) Music.setVolume(drag.v + dy / 120);
+    });
+    const endKnob = (e) => {
+      if (drag && !drag.moved && e.type === 'pointerup') Music.setVolume(Music.volume >= 0.99 ? 0.2 : Math.min(1, Math.round((Music.volume + 0.2) * 5) / 5));
+      drag = null;
+    };
+    knob.addEventListener('pointerup', endKnob);
+    knob.addEventListener('pointercancel', endKnob);
+    knob.addEventListener('click', (e) => e.stopPropagation());
+    knob.addEventListener('wheel', (e) => { e.preventDefault(); nudge(e.deltaY < 0 ? 0.05 : -0.05); }, { passive: false });
+    knob.addEventListener('keydown', (e) => {
+      const step = { ArrowUp: 0.05, ArrowRight: 0.05, ArrowDown: -0.05, ArrowLeft: -0.05, PageUp: 0.2, PageDown: -0.2 }[e.key];
+      if (step) { e.preventDefault(); nudge(step); }
+      else if (e.key === 'Home') { e.preventDefault(); Music.setVolume(0); }
+      else if (e.key === 'End') { e.preventDefault(); Music.setVolume(1); }
+      else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); mute(); }
+    });
+  })();
+
+  OS.hooks.cd = {
+    current: CDDrive.current,
+    discs: CDDrive.discs,
+    insert: CDDrive.insert,
+    eject: CDDrive.eject,
+    playTrack: (i) => { Music.warm(); Player.show(); Music.track(i); },
+    toggle: () => { Player.show(); Music.toggle(); },
+    length: (t) => { const s = Math.round(Music.length(t)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; },
+  };
 
   // =========================================================================
   // Phones: the room is just a backdrop, so open straight to the desktop.

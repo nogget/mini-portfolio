@@ -29,6 +29,10 @@ professional portfolio directly.
 - Draggable desktop windows
 - Startup, login, and shutdown sequences
 - Interactive project demonstrations
+- A working DVD/CD-ROM drive: put a disc from the desk into the tower and play
+  original music (composed in code, played live with Web Audio) with play, pause,
+  track selection and volume
+- Colored light from the aquarium, CRT, lava lamp and window falling on the room
 - Hidden Easter eggs
 - Mobile and reduced-motion support
 
