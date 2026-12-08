@@ -129,25 +129,6 @@ for k in range(8):
     frames.append(im)
 save(frames, 'sparkle.gif', 110)
 
-# ---------- little beige PC whose screen flickers ----------
-frames = []
-screens = [(40, 110, 220), (60, 160, 255), (40, 110, 220), (255, 255, 255)]
-for k in range(8):
-    im = Image.new('RGB', (36, 34), TRANSP)
-    d = ImageDraw.Draw(im)
-    d.rectangle((4, 1, 31, 22), fill=(233, 226, 205), outline=(110, 104, 80))
-    d.rectangle((8, 4, 27, 18), fill=screens[k % 4] if k < 4 else (40, 110, 220))
-    if k >= 4:
-        d.rectangle((10, 6, 10 + (k - 3) * 4, 7), fill=(255, 255, 255))
-        d.rectangle((10, 10, 12 + (k - 4) * 3, 11), fill=(255, 255, 255))
-    d.rectangle((14, 23, 21, 25), fill=(190, 180, 150))
-    d.rectangle((2, 26, 33, 32), fill=(233, 226, 205), outline=(110, 104, 80))
-    for x in range(5, 31, 4):
-        d.line((x, 29, x + 2, 29), fill=(150, 140, 110))
-    d.point((29, 20), fill=(60, 220, 100) if k % 2 else (20, 80, 40))
-    frames.append(im)
-save(frames, 'computer.gif', 220)
-
 # ---------- "WELCOME!" with a rainbow wave ----------
 frames = []
 word = 'WELCOME!'

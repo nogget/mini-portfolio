@@ -1,5 +1,5 @@
 The GIFs in this folder (globe.gif, mail.gif, new.gif, cd.gif, sparkle.gif,
-computer.gif, welcome.gif, hornet.gif) are
+welcome.gif, hornet.gif) are
 original pixel art drawn by make_gifs.py in this folder. No third-party images,
 clip art or fonts other than Pillow's built-in default bitmap font were used.
 

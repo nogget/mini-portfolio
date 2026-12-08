@@ -636,7 +636,25 @@ const CONFIG = {
     const TRAY = {
       volume: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="#f2f2f2" stroke="#3a4a6a" stroke-width=".8"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.6 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>',
       network: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="7" y="7" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="2.2" y="3.2" width="5.6" height="3.6" fill="#2f78e0"/><rect x="8.2" y="8.2" width="5.6" height="3.6" fill="#2f78e0"/></svg>',
+      messenger: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5" r="2.6" fill="#ffd34d" stroke="#7a5a00" stroke-width=".7"/><path d="M1.5 14c0-3.4 2-5 4.5-5s4.5 1.6 4.5 5z" fill="#3cb043" stroke="#1c5a1c" stroke-width=".7"/><path d="M9.5 1.5h5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2.6l-1.6 1.4V6.5H9.5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z" fill="#fff" stroke="#22427a" stroke-width=".6"/><circle cx="10.8" cy="4" r=".6" fill="#22427a"/><circle cx="12" cy="4" r=".6" fill="#22427a"/><circle cx="13.2" cy="4" r=".6" fill="#22427a"/></svg>',
     };
+    // instant messenger lives in the tray, next to the clock, like the old messengers did
+    const imTrayBtn = h('button', { type: 'button', class: 'tray-ic', title: 'Instant Message: nogget01 is online', 'aria-label': 'Instant Message (nogget01 is online)', html: TRAY.messenger });
+    imTrayBtn.addEventListener('click', () => { hideImToast(); openIM(); });
+    // the little "has just signed in" popup that slides up from the tray
+    const imToast = h('button', { type: 'button', class: 'im-toast', hidden: true, 'aria-live': 'polite' });
+    let imToastTimer = null;
+    function hideImToast() { imToast.hidden = true; clearTimeout(imToastTimer); }
+    function showImToast() {
+      imToast.textContent = '';
+      imToast.append(h('span', { class: 'im-toast-head' }, h('span', { html: TRAY.messenger }), 'Instant Message'),
+        h('span', { class: 'im-toast-body' }, h('b', null, 'nogget01'), ' has just signed in.'), h('span', { class: 'im-toast-hint' }, 'Click here to say hi'));
+      imToast.hidden = false;
+      Sound.play('imIn');
+      clearTimeout(imToastTimer);
+      imToastTimer = setTimeout(hideImToast, 4800);
+    }
+    imToast.addEventListener('click', () => { hideImToast(); openIM(); });
     // the speaker in the tray mutes and unmutes the sound effects
     const volumeBtn = h('button', { type: 'button', class: 'tray-ic' });
     function paintVolume() {
@@ -654,11 +672,12 @@ const CONFIG = {
       h('div', { class: 'tray' },
         h('a', { href: '#recruiter', class: 'tray-plain', title: 'Plain HTML version of this portfolio' }, icon('star'), h('span', { class: 'tray-label keep' }, 'Plain portfolio')),
         h('button', { type: 'button', title: 'Back to the room', onclick: () => leave() }, icon('room'), h('span', { class: 'tray-label' }, 'Room')),
+        imTrayBtn,
         volumeBtn,
         h('span', { class: 'tray-ic', title: 'Local Area Connection: connected (probably)', html: TRAY.network }),
         clock));
 
-    desktop.append(iconsBox, winLayer, helper, startMenu, taskbar);
+    desktop.append(iconsBox, winLayer, helper, imToast, startMenu, taskbar);
 
     function tick() {
       const now = new Date();
@@ -685,6 +704,7 @@ const CONFIG = {
         firstDesktop = false;
         Sound.play('startup');
         later(openWelcome, isReduced() ? 0 : 1100);
+        later(showImToast, 4000);
         later(() => Helper.show('intro'), 9000);
       }
       const firstIcon = $('.icon', iconsBox);
@@ -700,7 +720,6 @@ const CONFIG = {
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
       { id: 'mines', label: 'Minesweeper', icon: 'mine', open: () => openMines() },
-      { id: 'im', label: 'Instant Message', icon: 'im', open: () => openIM() },
       { id: 'calc', label: 'Calculator', icon: 'calc', open: () => openCalc() },
       { id: 'recycle', label: 'Recycle Bin', icon: 'bin', open: () => openRecycle() },
       { id: 'recruiter', label: 'Plain Portfolio', icon: 'star', href: '#recruiter' },
@@ -2071,7 +2090,7 @@ const CONFIG = {
       smItem('mine', 'Games \u25B8 Minesweeper', null, openMines),
       smItem('notepad', 'Accessories \u25B8 Notepad', null, openWelcome),
       smItem('calc', 'Accessories \u25B8 Calculator', null, openCalc),
-      smItem('im', 'Instant Message', null, openIM),
+      smItem('im', 'Programs ▸ Instant Message', null, openIM),
       smItem('cmd', 'Accessories \u25B8 Command Prompt', null, openCmd),
       smItem('help', 'Nugget the helper', null, () => Helper.show('intro')),
       h('div', { class: 'sm-sep' }),
