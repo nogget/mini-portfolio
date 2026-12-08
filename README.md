@@ -57,7 +57,7 @@ Open http://localhost:8000 in your browser.
 ## Featured Projects
 
 - [Cougar Electric Mobile App](https://github.com/Hameazy/Cougar-Electric-Mobile-App)
-- [CSC146 Group 13 Project](https://github.com/CSUS146-SP26/146_Group_13)
+- PairPlay, CSC 146 team project: [live demo](https://nogget.github.io/mini-portfolio/demos/pairplay/) · [source and README](code/pairplay/) (a public copy, since the class repo is private)
 - [Mister Davis Green Online Game](https://github.com/loyrZ/MisterDavisGreen-OnlineGame)
 
 ## Contact

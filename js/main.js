@@ -26,6 +26,9 @@ const CONFIG = {
   teamRepo: 'https://github.com/Hameazy/Cougar-Electric-Mobile-App',
   mapPR: 'https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/19',
   formsPR: 'https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/27',
+  pairplayDemo: 'demos/pairplay/',
+  pairplayCode: 'https://github.com/nogget/mini-portfolio/tree/main/code/pairplay',
+  pairplayZip: 'downloads/pairplay-source.zip',
 };
 
 (function () {
@@ -1051,6 +1054,11 @@ const CONFIG = {
             { label: 'Open Cougar Electric', run: openCougar },
             { label: 'Read the case study', run: () => openBrowser(CONFIG.caseStudy) },
           ] },
+          { title: 'PairPlay', items: [
+            { label: 'Run the PairPlay demo', run: () => openBrowser(CONFIG.pairplayDemo) },
+            { label: 'PairPlay source code', run: () => window.open(CONFIG.pairplayCode, '_blank', 'noopener') },
+            { label: 'Download source (.zip)', run: () => { location.href = CONFIG.pairplayZip; } },
+          ] },
           OTHER_PLACES(),
         ],
         files: [{ label: 'Cougar Electric', icon: 'projects', note: 'featured', open: openCougar }].concat(cards),
@@ -1267,8 +1275,8 @@ const CONFIG = {
           window.open('https://duckduckgo.com/?q=' + encodeURIComponent(v), '_blank', 'noopener');
         };
         const channels = [
-          ['Projects', [['Cougar Electric', CONFIG.caseStudy], ['Map demo', CONFIG.caseStudy + '#demo'], ['Forms', CONFIG.caseStudy + '#form-demo']]],
-          ['Code', [['My GitHub', CONFIG.github, 1], ['Team repo', CONFIG.teamRepo, 1], ['PR #19', CONFIG.mapPR, 1], ['PR #27', CONFIG.formsPR, 1]]],
+          ['Projects', [['Cougar Electric', CONFIG.caseStudy], ['Map demo', CONFIG.caseStudy + '#demo'], ['Forms', CONFIG.caseStudy + '#form-demo'], ['PairPlay demo', CONFIG.pairplayDemo]]],
+          ['Code', [['My GitHub', CONFIG.github, 1], ['Team repo', CONFIG.teamRepo, 1], ['PairPlay code', CONFIG.pairplayCode, 1], ['PR #19', CONFIG.mapPR, 1], ['PR #27', CONFIG.formsPR, 1]]],
           ['People', [['LinkedIn', CONFIG.linkedin, 1], ['Plain portfolio', '#recruiter', 1]]],
         ];
         const dir = h('div', { class: 'portal-dir' }, ...channels.map(([name, items]) =>
