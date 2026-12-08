@@ -17,13 +17,11 @@ const CONFIG = {
   username: 'aya',
   password: 'nogget', // shown on the sticky note on the monitor (change it here, the note updates itself)
 
-  // TODO before publishing: put your real email here AND in index.html
-  // (search both files for [YOUR_EMAIL]).
-  email: '[YOUR_EMAIL]',
+  // also written into index.html (mailto links) so it works without JavaScript
+  email: 'xnogget@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aya-amboy-0a3a15400/',
 
   github: 'https://github.com/nogget',
-  siteRepo: 'https://github.com/nogget/nogget.github.io',
   caseStudy: 'projects/cougar-electric.html',
   teamRepo: 'https://github.com/Hameazy/Cougar-Electric-Mobile-App',
   mapPR: 'https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/19',
@@ -801,7 +799,6 @@ const CONFIG = {
           const focus = $$('#intro .focus-list li').map((li) => '  - ' + li.textContent);
           const pre = h('div', { class: 'notepad' });
           pre.append(
-            `Hi! I'm ${CONFIG.name}.\n\n`,
             (headline ? headline.textContent.trim() : '') + '\n\n',
             'What I focus on:\n' + focus.join('\n') + '\n\n',
             'Start here:\n',
@@ -1004,7 +1001,6 @@ const CONFIG = {
         ['GitHub', CONFIG.github],
         ['LinkedIn', CONFIG.linkedin],
         ['Team repo', CONFIG.teamRepo],
-        ['This site\u2019s source', CONFIG.siteRepo],
       ];
       favs.forEach(([label, href]) => {
         const ext = href.startsWith('http');

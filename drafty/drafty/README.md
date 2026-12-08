@@ -64,21 +64,20 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Opening `index.html` directly also works; only the in-desktop browser behaves a little differently on `file://`.
 
-## Before publishing: replace the placeholders
+## Before publishing
 
-The email address is a placeholder on purpose: `[YOUR_EMAIL]`. Change it in **both** places:
+The contact email lives in **two** places. If it changes, update both:
 
 1. `js/main.js`, the `CONFIG` object at the top (`email`).
-2. `index.html`, which has the same value so the page works without JavaScript.
+2. `index.html`, the `mailto:` links, so the page works without JavaScript.
 
-From Git Bash, in the repo folder:
+Check for anything left to fill in:
 
 ```bash
-grep -rl "\[YOUR_EMAIL\]" . | xargs sed -i 's/\[YOUR_EMAIL\]/your.real@email.com/g'
-grep -rn "YOUR_EMAIL\|PLACEHOLDER" .
+grep -rn "PLACEHOLDER" .
 ```
 
-The second command should only list the `[PLACEHOLDER: screenshot]` boxes on the case study page. To fill those, save the screenshots under `assets/cougar/` with the file names shown in each box, then replace each `<div class="shot-ph">...</div>` with an `<img>` (the comment above them in `projects/cougar-electric.html` has the exact line).
+It should only list the `[PLACEHOLDER: screenshot]` boxes on the case study page. To fill those, save the screenshots under `assets/cougar/` with the file names shown in each box, then replace each `<div class="shot-ph">...</div>` with an `<img>` (the comment above them in `projects/cougar-electric.html` has the exact line).
 
 The login password (shown on the sticky note) is `CONFIG.password` in `js/main.js`. If you change it, the sticky note in the room updates automatically.
 
