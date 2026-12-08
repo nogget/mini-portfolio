@@ -799,6 +799,7 @@ const CONFIG = {
           const focus = $$('#intro .focus-list li').map((li) => '  - ' + li.textContent);
           const pre = h('div', { class: 'notepad' });
           pre.append(
+            `Hi! I'm ${CONFIG.name}.\n\n`,
             (headline ? headline.textContent.trim() : '') + '\n\n',
             'What I focus on:\n' + focus.join('\n') + '\n\n',
             'Start here:\n',
@@ -1165,7 +1166,7 @@ const CONFIG = {
           { label: 'Program Files', icon: 'folder', open: openAddRemove },
           { label: 'WINDOWS', icon: 'folder', open: () => dialog('C:\\WINDOWS', 'warn', 'These files are hidden.\n\nThis folder contains files that keep your system working properly. You should not modify its contents.\n\n(It\u2019s a portfolio. There\u2019s nothing in here, I promise.)') },
           { label: 'AUTOEXEC.BAT', icon: 'notepad', open: () => notepadText('autoexec', 'AUTOEXEC.BAT',
-            '@ECHO OFF\nREM runs every time this portfolio boots\nSET NAME=Ayanne\nSET SCHOOL=Sacramento State\nSET MAJOR=Computer Science\nSET GRAD=Spring 2027\nSET FOCUS=frontend;security;ui_design\nPATH C:\\PROJECTS\\COUGAR;C:\\COFFEE\nWIN') },
+            '@ECHO OFF\nREM runs every time this portfolio boots\nSET NAME=Ayanne\nSET SCHOOL=Sacramento State\nSET MAJOR=Computer Science\nSET GRAD=Spring 2027\nSET FOCUS=software;web_mobile;security;it;anything_computer\nPATH C:\\PROJECTS\\COUGAR;C:\\COFFEE\nWIN') },
         ],
       });
     }
@@ -1254,7 +1255,7 @@ const CONFIG = {
               h('dt', null, 'Registered to:'),
               h('dd', null, `${CONFIG.name} (${CONFIG.userName})`, h('br'), 'Computer Science, Sacramento State', h('br'), 'Expected graduation: Spring 2027'),
               h('dt', null, 'Computer:'),
-              h('dd', null, 'Front-end: React Native, TypeScript', h('br'), 'Heading toward: cybersecurity, UI design', h('br'), 'Pentium-ish III, 733 MHz', h('br'), '128 MB of RAM, 1 iced coffee'))),
+              h('dd', null, 'Front-end: React Native, TypeScript', h('br'), 'Open to: software, security, IT, and more', h('br'), 'Pentium-ish III, 733 MHz', h('br'), '128 MB of RAM, 1 iced coffee'))),
           h('div', { class: 'dialog-actions right' },
             h('button', { type: 'button', class: 'xp-btn', onclick: () => WM.close(id) }, 'OK'),
             h('button', { type: 'button', class: 'xp-btn', onclick: () => WM.close(id) }, 'Cancel'))),
@@ -1396,7 +1397,7 @@ const CONFIG = {
       const open = (url) => { window.open(url, '_blank', 'noopener'); return true; };
       const table = {
         'help': () => dialog('Run: help', 'info', 'Some things you can type here:\n\nwhoami, resume, projects, cougar, github, linkedin, email, winmine, notepad, iexplore, control, cmd, defrag\n\nThere are a few secret ones too.'),
-        'whoami': () => dialog('whoami', 'info', `${CONFIG.username}\n\n${CONFIG.name}: Computer Science student at Sacramento State (Spring 2027). I build front-end features for mobile and web apps and I'm heading toward cybersecurity and UI design.`),
+        'whoami': () => dialog('whoami', 'info', `${CONFIG.username}\n\n${CONFIG.name}: Computer Science student at Sacramento State (Spring 2027). I build front-end features for mobile and web apps and I'm open to internships and new-grad roles in any computer-related field.`),
         'resume': openResume, 'winword': openResume, 'wordpad': openResume,
         'projects': openProjects,
         'cougar': () => openBrowser(CONFIG.caseStudy), 'casestudy': () => openBrowser(CONFIG.caseStudy), 'case study': () => openBrowser(CONFIG.caseStudy),
@@ -1438,7 +1439,7 @@ const CONFIG = {
       return false;
     }
     function hireMe() {
-      dialog('sudo hire aya', 'info', 'Permission granted.\n\nNext step: send me an email. I\u2019m looking for internships and new-grad roles in security or front-end / UI.', [
+      dialog('sudo hire aya', 'info', 'Permission granted.\n\nNext step: send me an email. I\u2019m looking for internships and new-grad roles in any computer-related field: software, web and mobile, security, IT, and more.', [
         { label: 'Email her', run: openContact }, { label: 'Read the case study first', run: () => openBrowser(CONFIG.caseStudy) },
       ]);
     }
