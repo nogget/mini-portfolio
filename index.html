@@ -37,8 +37,9 @@
           <stop offset="1" stop-color="#2e1f18"/>
         </linearGradient>
         <linearGradient id="g-beige" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e9e2cd"/>
-          <stop offset="1" stop-color="#bdb497"/>
+          <stop offset="0" stop-color="#ece3c6"/>
+          <stop offset="0.55" stop-color="#d6cba8"/>
+          <stop offset="1" stop-color="#b2a682"/>
         </linearGradient>
         <linearGradient id="g-beige-dark" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#c9c0a3"/>
@@ -111,6 +112,85 @@
         </radialGradient>
         <clipPath id="clip-tank"><rect x="226" y="424" width="128" height="72"/></clipPath>
       <linearGradient id="g-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset="0.35" stop-color="#9ae8ff"/><stop offset="0.7" stop-color="#d8ffa0"/><stop offset="1" stop-color="#c8a0ff"/></linearGradient>
+        <!-- ===== realism pass: textures, glass, light ===== -->
+        <!-- aged ABS plastic: fine speckle on top of the shape's own fill -->
+        <filter id="f-plastic" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="4" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.24  0.7 0 0 0 -0.34" result="speck"/>
+          <feComposite in="speck" in2="SourceAlpha" operator="in" result="s2"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+        </filter>
+        <!-- wood grain: long horizontal streaks -->
+        <filter id="f-wood" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.11" numOctaves="4" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.05  0 0 0 0 0.02  1.6 0 0 0 -0.62"/>
+        </filter>
+        <filter id="f-wood-hi" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.002 0.06" numOctaves="3" seed="27"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.75  0 0 0 0 0.52  0 0 0 0 0.34  1.4 0 0 0 -0.72"/>
+        </filter>
+        <!-- soft shadows -->
+        <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+        <filter id="f-soft-sm" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="f-paper" x="-10%" y="-10%" width="125%" height="130%">
+          <feDropShadow dx="3" dy="5" stdDeviation="3.5" flood-color="#02030a" flood-opacity="0.55"/>
+        </filter>
+        <!-- LED bloom: the light itself plus a blurred halo of the same colour -->
+        <filter id="f-led" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <!-- curved CRT glass -->
+        <radialGradient id="g-crt-vignette" cx="0.5" cy="0.5" r="0.72">
+          <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+          <stop offset="0.88" stop-color="#000" stop-opacity="0.38"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+        </radialGradient>
+        <radialGradient id="g-crt-bulge" cx="0.34" cy="0.26" r="0.5">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="g-recess" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity="0.55"/>
+          <stop offset="0.12" stop-color="#000" stop-opacity="0"/>
+          <stop offset="0.9" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0.25"/>
+        </linearGradient>
+        <!-- plastic edges: light from the screen on the left, falling off to the right -->
+        <linearGradient id="g-edge-l" x1="0" y1="0" x2="1" y2="0">
+          <stop class="glow-stop" offset="0" stop-opacity="0.45"/>
+          <stop class="glow-stop" offset="1" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-edge-shade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
+        </linearGradient>
+        <linearGradient id="g-lava-spill" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff6fa3" stop-opacity="0.42"/>
+          <stop offset="1" stop-color="#ff6fa3" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-moon-spill" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9cc4ff" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#9cc4ff" stop-opacity="0"/>
+        </linearGradient>
+        <!-- fabric folds for the curtains -->
+        <linearGradient id="g-folds" x1="0" y1="0" x2="0.16" y2="0" spreadMethod="repeat">
+          <stop offset="0" stop-color="#000" stop-opacity="0.38"/>
+          <stop offset="0.35" stop-color="#fff" stop-opacity="0.10"/>
+          <stop offset="0.6" stop-color="#fff" stop-opacity="0.02"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.38"/>
+        </linearGradient>
+        <linearGradient id="g-hem" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.8" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.45"/>
+        </linearGradient>
+        <linearGradient id="g-cable" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a4538"/><stop offset="1" stop-color="#1e1b15"/>
+        </linearGradient>
+        <radialGradient id="g-hood-light" cx="0.5" cy="0" r="1">
+          <stop offset="0" stop-color="#d8f4ff" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#d8f4ff" stop-opacity="0"/>
+        </radialGradient>
         </defs>
 
       <!-- BACK LAYER: wall, window, posters, shelf -->
@@ -179,11 +259,22 @@
           <path d="M1400 70 h90 v420 h-70 c-40 -160 -10 -300 -20 -420 z" fill="#5b2a4f"/>
           <path d="M1070 70 c10 140 0 280 10 420" stroke="#47203e" stroke-width="6" fill="none"/>
           <path d="M1470 70 c-10 140 0 280 -10 420" stroke="#47203e" stroke-width="6" fill="none"/>
+          <!-- fabric folds, hem shadow, moonlight catching the inner edges -->
+          <path d="M1050 70 h90 c-10 120 20 260 -20 420 h-70 z" fill="url(#g-folds)"/>
+          <path d="M1400 70 h90 v420 h-70 c-40 -160 -10 -300 -20 -420 z" fill="url(#g-folds)"/>
+          <path d="M1050 70 h90 c-10 120 20 260 -20 420 h-70 z" fill="url(#g-hem)"/>
+          <path d="M1400 70 h90 v420 h-70 c-40 -160 -10 -300 -20 -420 z" fill="url(#g-hem)"/>
+          <path d="M1140 72 c-10 120 20 260 -20 418" fill="none" stroke="#b9cfff" stroke-opacity="0.28" stroke-width="3"/>
+          <path d="M1400 72 c10 120 -10 260 20 418" fill="none" stroke="#b9cfff" stroke-opacity="0.28" stroke-width="3"/>
+          <!-- moonlight spilling onto the wall below the sill -->
+          <path d="M1076 474 L1464 474 L1380 700 L980 700 Z" fill="url(#g-moon-spill)" opacity="0.7" filter="url(#f-soft)"/>
           <rect x="1030" y="60" width="480" height="12" rx="6" fill="#8a7a5c"/>
+          <rect x="1030" y="60" width="480" height="4" rx="2" fill="#fff" opacity="0.18"/>
+          <rect x="1030" y="70" width="480" height="5" fill="#000" opacity="0.3" filter="url(#f-soft-sm)"/>
         </g>
 
         <!-- poster 1: pixel star (original art) -->
-        <g id="poster-star" transform="rotate(-3 220 245)">
+        <g id="poster-star" filter="url(#f-paper)" transform="rotate(-3 220 245)">
           <rect x="100" y="90" width="240" height="320" fill="#1f5fd6"/>
           <rect x="100" y="90" width="240" height="320" fill="none" stroke="#e8e1cf" stroke-width="8"/>
           <g fill="#ffffff">
@@ -202,7 +293,7 @@
         </g>
 
         <!-- Sac State felt pennant, green and gold -->
-        <g id="pennant" transform="rotate(-5 470 230)">
+        <g id="pennant" filter="url(#f-paper)" transform="rotate(-5 470 230)">
           <path d="M372 166 l-10 6 M372 190 l-10 4 M372 214 l-10 2 M372 238 l-10 0 M372 262 l-10 -2 M372 286 l-10 -4" stroke="#c4b581" stroke-width="3" stroke-linecap="round"/>
           <rect x="372" y="160" width="20" height="134" fill="#c4b581"/>
           <path d="M392 160 L585 227 L392 294 Z" fill="#043927"/>
@@ -223,7 +314,7 @@
         </g>
 
         <!-- wall sticky notes -->
-        <g id="wall-notes" font-family="'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive">
+        <g id="wall-notes" filter="url(#f-paper)" font-family="'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive">
           <g transform="rotate(-6 1000 150)">
             <rect x="950" y="110" width="96" height="88" fill="#fff38a"/>
             <text x="958" y="138" font-size="14" fill="#333">demo fri!!</text>
@@ -245,8 +336,12 @@
         </g>
 
         <!-- shelf with CDs and a plant -->
+        <!-- shelf shadow on the wall -->
+        <rect x="76" y="512" width="436" height="22" fill="#02030a" opacity="0.55" filter="url(#f-soft-sm)"/>
         <g id="shelf">
           <rect x="70" y="500" width="440" height="14" fill="#6b4a36"/>
+          <rect x="70" y="500" width="440" height="14" filter="url(#f-wood)"/>
+          <rect x="70" y="500" width="440" height="2" fill="#a07a5c" opacity="0.6"/>
           <rect x="80" y="514" width="10" height="26" fill="#4a3226"/><rect x="490" y="514" width="10" height="26" fill="#4a3226"/>
           <!-- CDs on the shelf: a stack of jewel cases (spines out), and one case
                standing face-out with its disc leaning against it -->
@@ -317,6 +412,13 @@
             <rect x="380" y="456" width="54" height="44" rx="4" fill="#c46a3c"/>
             <path d="M407 456 c-4 -30 -24 -44 -30 -60 c18 6 26 24 30 40 c2 -22 14 -40 26 -48 c-4 20 -10 40 -18 58 z" fill="#4caf6a"/>
           </g>
+          <!-- aquarium hood light: lights the water, the shelf and the wall above -->
+          <rect x="226" y="424" width="128" height="72" fill="url(#g-hood-light)" style="mix-blend-mode:screen"/>
+          <rect x="218" y="408" width="144" height="10" rx="3" fill="#1c2636"/>
+          <rect x="226" y="416" width="128" height="3" fill="#e6f8ff" filter="url(#f-led)"/>
+          <ellipse cx="290" cy="503" rx="96" ry="7" fill="#6fd3ff" opacity="0.35" style="mix-blend-mode:screen" filter="url(#f-soft-sm)"/>
+          <rect x="224" y="418" width="132" height="80" fill="none" stroke="#bfe9ff" stroke-opacity="0.25" stroke-width="1"/>
+          <path d="M228 426 L234 494" stroke="#fff" stroke-opacity="0.25" stroke-width="3"/>
           <!-- desk globe: the ball is an animated GIF (original art, assets/gif/LICENSE.txt) -->
           <g id="desk-globe">
             <path d="M448 470 a26 26 0 0 0 46 10" fill="none" stroke="#c9a54a" stroke-width="3"/>
@@ -327,7 +429,7 @@
         </g>
 
         <!-- wall calendar, still on December 2001 -->
-        <g id="calendar" transform="rotate(2 498 360)" font-family="ui-monospace, Consolas, monospace">
+        <g id="calendar" filter="url(#f-paper)" transform="rotate(2 498 360)" font-family="ui-monospace, Consolas, monospace">
           <circle cx="498" cy="300" r="3" fill="#888"/>
           <rect x="450" y="304" width="96" height="44" fill="#2f6fe0"/>
           <rect x="450" y="304" width="96" height="44" fill="url(#g-glass)"/>
@@ -366,6 +468,30 @@
         <rect x="-300" y="690" width="2200" height="40" fill="#5b3d2e"/>
         <rect x="-300" y="726" width="2200" height="700" fill="url(#g-desk)"/>
         <rect x="-300" y="724" width="2200" height="4" fill="#7a553f" opacity="0.6"/>
+        <rect x="-300" y="690" width="2200" height="36" filter="url(#f-wood)"/>
+        <rect x="-300" y="690" width="2200" height="36" filter="url(#f-wood-hi)"/>
+        <rect x="-300" y="726" width="2200" height="400" filter="url(#f-wood)" opacity="0.8"/>
+        <rect x="-300" y="690" width="2200" height="2" fill="#c08f6a" opacity="0.45"/>
+        <!-- window light falling across the back of the desk -->
+        <path d="M980 690 L1520 690 L1600 730 L1060 730 Z" fill="#9cc4ff" opacity="0.10"/>
+        <!-- cables: monitor (VGA + power) and speaker, drooping behind everything -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M1010 640 C 1040 712 1060 716 1100 700" stroke="url(#g-cable)" stroke-width="7"/>
+          <path d="M1020 630 C 1052 706 1072 708 1110 692" stroke="#16140f" stroke-width="5"/>
+          <path d="M1010 640 C 1040 712 1060 716 1100 700" stroke="#fff" stroke-opacity="0.12" stroke-width="1.5"/>
+          <path d="M540 712 C 580 724 640 722 700 714" stroke="#22201a" stroke-width="3.5"/>
+          <path d="M1300 700 C 1320 714 1340 712 1356 706" stroke="#16140f" stroke-width="4"/>
+        </g>
+        <!-- the tower throws a shadow onto the wall away from the screen -->
+        <path d="M1300 250 L1350 262 L1350 730 L1300 732 Z" fill="#02030a" opacity="0.45" filter="url(#f-soft)"/>
+        <!-- contact shadows where things sit on the desk -->
+        <g fill="#02030a" filter="url(#f-soft-sm)">
+          <ellipse cx="800" cy="724" rx="180" ry="9" opacity="0.6"/>
+          <ellipse cx="1189" cy="734" rx="128" ry="8" opacity="0.7"/>
+          <ellipse cx="510" cy="722" rx="46" ry="6" opacity="0.6"/>
+          <ellipse cx="1396" cy="718" rx="56" ry="7" opacity="0.5"/>
+        </g>
+
 
         <!-- lava lamp: a soft pink glow, much dimmer than the monitor -->
         <g transform="translate(1066 0)">
@@ -409,7 +535,7 @@
 
         <!-- PC tower: a full-height beige case, as tall as the monitor -->
         <g id="tower">
-          <rect x="1076" y="240" width="226" height="492" rx="10" fill="url(#g-beige)"/>
+          <rect x="1076" y="240" width="226" height="492" rx="10" fill="url(#g-beige)" filter="url(#f-plastic)"/>
           <rect x="1076" y="240" width="226" height="492" rx="10" fill="none" stroke="#8f876c" stroke-width="2"/>
           <rect x="1080" y="244" width="218" height="6" rx="3" fill="#fffaea" opacity="0.5"/>
           <!-- CD-ROM drive with its tray, button and busy light -->
@@ -446,12 +572,6 @@
           <path d="M1263 433 q7 7 14 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
           <!-- holographic star -->
           <path d="M1258 566 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="url(#g-holo)" stroke="#a080ff" stroke-width="0.8"/>
-          <!-- 56K modem sticker, peeling corner -->
-          <g transform="rotate(6 1195 576)">
-            <rect x="1170" y="564" width="50" height="22" rx="2" fill="#111"/>
-            <text x="1195" y="579" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="10" fill="#5cff7a">56K!</text>
-            <path d="M1220 586 l-8 0 l8 -8z" fill="#ddd"/>
-          </g>
           <!-- bubble tea sticker (nogget.github.io flavor picker) -->
           <g transform="rotate(-6 1120 574)">
             <path d="M1108 562 h24 l-3 28 h-18 z" fill="#f3d9b8" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
@@ -482,6 +602,15 @@
             <line x1="1110" y1="676" x2="1268" y2="676"/><line x1="1110" y1="690" x2="1268" y2="690"/>
           </g>
           <rect x="1086" y="724" width="30" height="8" rx="2" fill="#6d6650"/><rect x="1262" y="724" width="30" height="8" rx="2" fill="#6d6650"/>
+          <!-- light and shade on the case -->
+          <rect class="glow" x="1076" y="240" width="70" height="492" rx="10" fill="url(#g-edge-l)"/>
+          <rect class="lava-glow" x="1232" y="300" width="70" height="432" rx="10" fill="url(#g-lava-spill)"/>
+          <rect x="1076" y="240" width="226" height="492" rx="10" fill="url(#g-edge-shade)" opacity="0.6"/>
+          <path d="M1088 241 H1290" stroke="#cfe0ff" stroke-opacity="0.35" stroke-width="2"/>
+          <path d="M1078 252 V720" stroke="#fffaea" stroke-opacity="0.45" stroke-width="2"/>
+          <!-- case screws and seam -->
+          <g fill="#a39b80" stroke="#7d765e" stroke-width="0.8"><circle cx="1088" cy="256" r="3"/><circle cx="1290" cy="256" r="3"/><circle cx="1088" cy="712" r="3"/><circle cx="1290" cy="712" r="3"/></g>
+          <path d="M1084 600 H1294" stroke="#8f876c" stroke-opacity="0.5" stroke-width="1"/>
           <!-- 56K modem on top, lights blinking -->
           <g id="modem">
             <path d="M1104 240 L1110 214 H1268 L1274 240 Z" fill="url(#g-beige-dark)" stroke="#8f876c" stroke-width="1.5"/>
@@ -498,53 +627,94 @@
 
         <!-- beige computer speaker -->
         <g id="speaker">
-          <rect x="474" y="588" width="72" height="132" rx="8" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
+          <rect x="474" y="588" width="72" height="132" rx="8" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2" filter="url(#f-plastic)"/>
           <circle cx="510" cy="630" r="22" fill="#4a4436"/><circle cx="510" cy="630" r="9" fill="#2c281f"/>
           <circle cx="510" cy="680" r="13" fill="#4a4436"/><circle cx="510" cy="680" r="5" fill="#2c281f"/>
           <circle cx="532" cy="708" r="3" class="power-led" fill="#3ddc6a"/>
           <rect x="488" y="704" width="22" height="6" rx="3" fill="#b7ae92"/>
         </g>
 
+        <!-- speaker details and screen spill -->
+        <g id="speaker-detail">
+          <circle cx="490" cy="598" r="5" fill="#d9d1bb" stroke="#7d765e"/><path d="M490 598 l3 -4" stroke="#4a4436" stroke-width="1.2"/>
+          <text x="500" y="601" font-family="system-ui, sans-serif" font-size="5" fill="#7d765e">VOL</text>
+          <rect class="glow" x="510" y="588" width="36" height="132" rx="8" fill="url(#g-edge-l)" transform="rotate(180 528 654)"/>
+          <circle cx="510" cy="630" r="22" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="3"/>
+        </g>
+
         <!-- MONITOR (clickable) -->
         <a id="monitor-link" href="#recruiter" aria-label="Turn on the computer. Opens the interactive desktop. Without JavaScript this goes to the plain portfolio.">
           <g id="monitor" class="monitor">
             <!-- back of the CRT -->
-            <path d="M610 250 L990 250 L1030 300 L1030 640 L570 640 L570 300 z" fill="url(#g-beige-dark)"/>
+            <path d="M610 250 L990 250 L1030 300 L1030 640 L570 640 L570 300 z" fill="url(#g-beige-dark)" filter="url(#f-plastic)"/>
             <!-- stand -->
             <path d="M700 690 h200 l30 30 h-260 z" fill="url(#g-beige-dark)"/>
             <rect x="740" y="660" width="120" height="34" fill="#b7ae92"/>
             <!-- front bezel -->
-            <rect x="560" y="236" width="480" height="440" rx="22" fill="url(#g-beige)"/>
+            <rect x="560" y="236" width="480" height="440" rx="22" fill="url(#g-beige)" filter="url(#f-plastic)"/>
             <rect x="560" y="236" width="480" height="440" rx="22" fill="none" stroke="#8f876c" stroke-width="2"/>
             <rect x="592" y="264" width="416" height="320" rx="30" fill="#2a2a2a"/>
+            <rect x="592" y="264" width="416" height="320" rx="30" fill="url(#g-recess)"/>
+            <rect x="589" y="261" width="422" height="326" rx="32" fill="none" stroke="#8f876c" stroke-width="2"/>
+            <rect x="587" y="259" width="426" height="330" rx="33" fill="none" stroke="#fffaea" stroke-opacity="0.35" stroke-width="1"/>
             <!-- screen -->
             <g id="crt" clip-path="url(#clip-screen)">
               <rect id="crt-screen" x="612" y="282" width="376" height="282" fill="url(#g-screen)"/>
-              <!-- standby: prompt text -->
-              <g class="scr scr-standby" font-family="ui-monospace, Consolas, monospace" fill="#bfe1ff">
-                <text x="640" y="330" font-size="16">NOGGET BIOS v1.0</text>
-                <text x="640" y="360" font-size="16">C:\&gt; click to log in</text>
-                <rect class="cursor" x="640" y="372" width="12" height="18" fill="#bfe1ff"/>
-              </g>
-              <!-- desktop: mini wallpaper -->
-              <g class="scr scr-desktop">
+              <!-- the Windows desktop, shown on standby and while logged in -->
+              <g class="scr scr-standby scr-desktop">
                 <rect x="612" y="282" width="376" height="282" fill="url(#g-sky-mini)"/>
+                <ellipse cx="700" cy="312" rx="40" ry="10" fill="#fff" opacity="0.5"/><ellipse cx="900" cy="330" rx="54" ry="12" fill="#fff" opacity="0.45"/>
                 <ellipse cx="760" cy="600" rx="300" ry="110" fill="#3fa63a"/>
                 <ellipse cx="960" cy="610" rx="220" ry="90" fill="#2f8f2f"/>
+                <g font-family="Tahoma, Verdana, sans-serif" font-size="6.5" fill="#fff" style="paint-order:stroke" stroke="#0b2a6b" stroke-width="1.6">
+                  <g><path d="M626 298 h7 l2 2 h9 v12 h-18z" fill="#f2c94c" stroke="#b8902a" stroke-width="0.8"/><text x="635" y="321" text-anchor="middle">My Docs</text></g>
+                  <g><rect x="627" y="336" width="16" height="11" rx="1" fill="#d9d1bb" stroke="#7d765e" stroke-width="0.7"/><rect x="629" y="339" width="12" height="7" fill="#2a6ee0"/><rect x="631" y="348" width="8" height="3" fill="#b7ae92"/><text x="635" y="361" text-anchor="middle">My Comp...</text></g>
+                  <g><circle cx="635" cy="384" r="8" fill="#2a8ff0" stroke="#145cb0" stroke-width="0.8"/><path d="M627 384 h16 M635 376 v16" stroke="#9fe0ff" stroke-width="1"/><ellipse cx="635" cy="384" rx="4" ry="8" fill="none" stroke="#9fe0ff" stroke-width="0.8"/><text x="635" y="401" text-anchor="middle">Internet</text></g>
+                  <g><path d="M626 418 h7 l2 2 h9 v12 h-18z" fill="#f2c94c" stroke="#b8902a" stroke-width="0.8"/><path d="M632 426 l3 -3 l3 3" stroke="#3a6fd8" stroke-width="1.4" fill="none"/><text x="635" y="441" text-anchor="middle">Projects</text></g>
+                  <g><path d="M671 296 h10 l4 4 v13 h-14z" fill="#fff" stroke="#6b7fa8" stroke-width="0.8"/><path d="M673 301 h8 M673 306 h8 M673 307 h6" stroke="#3a6fd8" stroke-width="0.8"/><text x="679" y="321" text-anchor="middle">Resume</text></g>
+                  <g><rect x="670" y="339" width="18" height="12" fill="#fff" stroke="#6b7fa8" stroke-width="0.8"/><path d="M670 339 l9 7 l9 -7" fill="none" stroke="#6b7fa8" stroke-width="0.8"/><text x="679" y="361" text-anchor="middle">Contact</text></g>
+                  <g><rect x="671" y="376" width="14" height="17" rx="1" fill="#c9c0a3" stroke="#7d765e" stroke-width="0.7"/><rect x="673" y="378" width="10" height="4" fill="#cfe8cf"/><text x="679" y="401" text-anchor="middle">Calc</text></g>
+                  <g><path d="M673 418 h12 l-1.5 15 h-9z" fill="#d7dde8" stroke="#6b7fa8" stroke-width="0.8"/><rect x="671" y="416" width="16" height="2" fill="#aab4c8"/><text x="679" y="441" text-anchor="middle">Recycle</text></g>
+                </g>
+                <!-- taskbar -->
                 <rect x="612" y="546" width="376" height="18" fill="#2457c5"/>
-                <rect x="612" y="546" width="54" height="18" fill="#3c9a3c"/>
-                <g fill="#ffffff" opacity="0.9"><rect x="626" y="300" width="18" height="16" rx="2"/><rect x="626" y="330" width="18" height="16" rx="2"/><rect x="626" y="360" width="18" height="16" rx="2"/></g>
+                <rect x="612" y="546" width="376" height="2" fill="#6f9cf0"/>
+                <rect x="612" y="546" width="54" height="18" rx="0" fill="#3c9a3c"/>
+                <text x="639" y="559" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="9" font-style="italic" font-weight="700" fill="#fff">start</text>
+                <rect x="930" y="546" width="58" height="18" fill="#1592e6"/>
+                <text x="975" y="559" text-anchor="end" font-family="Tahoma, sans-serif" font-size="7.5" fill="#fff">7:06 PM</text>
+              </g>
+              <!-- standby only: a welcome balloon pointing at the screen -->
+              <g class="scr scr-standby">
+                <rect x="800" y="470" width="150" height="40" rx="6" fill="#ffffe1" stroke="#555" stroke-width="0.8"/>
+                <path d="M920 510 l8 12 l4 -12" fill="#ffffe1" stroke="#555" stroke-width="0.8"/>
+                <path d="M921 509.5 h10" stroke="#ffffe1" stroke-width="2"/>
+                <text x="810" y="486" font-family="Tahoma, sans-serif" font-size="9" font-weight="700" fill="#000">Welcome back!</text>
+                <text x="810" y="500" font-family="Tahoma, sans-serif" font-size="8.5" fill="#000">Click here to log in.</text>
               </g>
               <rect x="612" y="282" width="376" height="282" fill="url(#p-scan)" class="scanlines"/>
               <rect x="612" y="282" width="376" height="282" fill="url(#g-glass)"/>
+              <rect x="612" y="282" width="376" height="282" fill="url(#g-crt-vignette)"/>
+              <rect x="612" y="282" width="376" height="282" fill="url(#g-crt-bulge)"/>
+              <!-- faint reflection of the bedroom window curving across the glass -->
+              <path d="M622 300 C 640 290 700 286 760 288" fill="none" stroke="#fff" stroke-opacity="0.10" stroke-width="6" stroke-linecap="round" filter="url(#f-soft-sm)"/>
             </g>
             <!-- bezel details -->
             <rect x="590" y="620" width="110" height="10" rx="5" fill="#b7ae92"/>
             <circle cx="990" cy="630" r="9" fill="#d9d1bb" stroke="#8f876c" stroke-width="2"/>
             <circle cx="960" cy="630" r="4" class="power-led" fill="#3ddc6a"/>
             <text x="800" y="634" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#8f876c" letter-spacing="3">NOGGET</text>
+            <!-- on-screen-display buttons and degauss -->
+            <g font-family="system-ui, sans-serif" font-size="5" fill="#7d765e" text-anchor="middle">
+              <rect x="864" y="624" width="14" height="8" rx="2" fill="#d9d1bb" stroke="#8f876c"/><text x="871" y="640">&#9664;</text>
+              <rect x="884" y="624" width="14" height="8" rx="2" fill="#d9d1bb" stroke="#8f876c"/><text x="891" y="640">&#9654;</text>
+              <rect x="904" y="624" width="18" height="8" rx="2" fill="#d9d1bb" stroke="#8f876c"/><text x="913" y="640">MENU</text>
+              <rect x="928" y="624" width="18" height="8" rx="2" fill="#d9d1bb" stroke="#8f876c"/><text x="937" y="640">DEGAUSS</text>
+            </g>
+            <g fill="#8f876c" opacity="0.6"><rect x="600" y="648" width="60" height="2" rx="1"/><rect x="600" y="654" width="60" height="2" rx="1"/><rect x="600" y="660" width="60" height="2" rx="1"/></g>
+            <rect x="562" y="238" width="476" height="6" rx="3" fill="#fffaea" opacity="0.35"/>
             <!-- password sticky note on the bezel -->
-            <g id="sticky-pw" transform="rotate(7 1000 560)" font-family="'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive">
+            <g id="sticky-pw" filter="url(#f-paper)" transform="rotate(7 1000 560)" font-family="'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive">
               <rect x="958" y="520" width="98" height="90" fill="#fff38a"/>
               <rect x="958" y="520" width="98" height="14" fill="#f2e26a"/>
               <text x="966" y="556" font-size="13" fill="#333">password:</text>
@@ -961,7 +1131,7 @@
           <path d="M1124 800 C 1126 776 1142 760 1150 732" fill="none" stroke="#6d6650" stroke-width="3" stroke-linecap="round"/>
           <!-- a two-button ball mouse -->
           <ellipse cx="1124" cy="842" rx="26" ry="6" fill="#000" opacity="0.4"/>
-          <path d="M1103 812 C 1103 796 1145 796 1145 812 L 1148 832 C 1148 848 1100 848 1100 832 Z" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2"/>
+          <path d="M1103 812 C 1103 796 1145 796 1145 812 L 1148 832 C 1148 848 1100 848 1100 832 Z" fill="url(#g-beige)" stroke="#8f876c" stroke-width="2" filter="url(#f-plastic)"/>
           <path d="M1102 818 C 1112 821 1136 821 1146 818" fill="none" stroke="#8f876c" stroke-width="1.5"/>
           <path d="M1124 800 L1124 820" stroke="#8f876c" stroke-width="1.5"/>
           <path d="M1108 806 C 1110 802 1116 800 1120 800" fill="none" stroke="#fffaea" stroke-width="1.5" opacity="0.8"/>
@@ -1016,7 +1186,7 @@
     </svg>
 
     <div class="nameplate" id="nameplate">
-      <h1 class="np-kicker">Portfolio<span class="visually-hidden"> of Ayanne</span></h1>
+      <h1 class="np-kicker">Aya&rsquo;s Portfolio</h1>
       <p class="np-line">Computer Science student at <strong>Sacramento State</strong> (graduating Spring 2027). I build front-end features for mobile and web apps, and I'm open to roles across <strong>software</strong>, <strong>web and mobile</strong>, <strong>security</strong>, <strong>IT</strong>, and beyond.</p>
       <ul class="np-links">
         <li><a href="https://github.com/nogget">GitHub</a></li>
