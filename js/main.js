@@ -1209,11 +1209,11 @@ const CONFIG = {
         fav, view, status);
 
       function absolute(url) {
-        if (url === START_PAGE) return START_PAGE;
+        if (url === START_PAGE || /^(https?:\/\/)?(www\.)?nogget\.net\/?$/i.test(url)) return START_PAGE;
         try { return new URL(url, location.href).href; } catch (e) { return url; }
       }
       function isInternal(url) {
-        if (url === START_PAGE) return true;
+        if (absolute(url) === START_PAGE) return true;
         try {
           const u = new URL(url, location.href);
           return u.origin === location.origin || (location.protocol === 'file:' && u.protocol === 'file:');
@@ -1221,7 +1221,8 @@ const CONFIG = {
       }
       function render(url) {
         view.textContent = '';
-        address.value = url === START_PAGE ? 'about:home' : absolute(url);
+        if (absolute(url) === START_PAGE) url = START_PAGE;
+        address.value = url === START_PAGE ? 'http://www.nogget.net/' : absolute(url);
         backBtn.disabled = index <= 0;
         fwdBtn.disabled = index >= history.length - 1;
         if (url === START_PAGE) { view.append(startPage()); status.textContent = 'Done'; return; }
@@ -1253,25 +1254,46 @@ const CONFIG = {
         render(url);
       }
       function startPage() {
-        const ul = h('ul');
-        [
-          ['Cougar Electric case study (featured)', CONFIG.caseStudy, false],
-          ['Interactive map and form demo', CONFIG.caseStudy + '#demo', false],
-          ['My GitHub', CONFIG.github, true],
-          ['Cougar Electric team repo', CONFIG.teamRepo, true],
-          ['PR #19: nearby technician map', CONFIG.mapPR, true],
-          ['PR #27: estimate and work forms', CONFIG.formsPR, true],
-          ['LinkedIn', CONFIG.linkedin, true],
-        ].forEach(([label, href, ext]) => {
+        // an original late-90s web portal, the kind every family PC opened to
+        const link = (label, href, ext) => {
           const a = h('a', { href, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
           if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
-          ul.append(h('li', null, a, ext ? h('span', { class: 'ext-note' }, ' (new tab)') : null));
-        });
-        return h('div', { class: 'start-page' },
-          h('h2', null, `${CONFIG.name}'s home page`),
-          h('p', null, ($('#intro .headline') || { textContent: '' }).textContent.trim()),
-          ul,
-          h('p', { class: 'ext-note' }, 'Prefer a normal page? ', h('a', { href: '#recruiter' }, 'Open the plain portfolio'), '.'));
+          return a;
+        };
+        const q = h('input', { type: 'text', 'aria-label': 'Search the Web', size: 28 });
+        const search = (e) => {
+          e.preventDefault();
+          const v = q.value.trim(); if (!v) return;
+          window.open('https://duckduckgo.com/?q=' + encodeURIComponent(v), '_blank', 'noopener');
+        };
+        const channels = [
+          ['Projects', [['Cougar Electric', CONFIG.caseStudy], ['Map demo', CONFIG.caseStudy + '#demo'], ['Forms', CONFIG.caseStudy + '#form-demo']]],
+          ['Code', [['My GitHub', CONFIG.github, 1], ['Team repo', CONFIG.teamRepo, 1], ['PR #19', CONFIG.mapPR, 1], ['PR #27', CONFIG.formsPR, 1]]],
+          ['People', [['LinkedIn', CONFIG.linkedin, 1], ['Plain portfolio', '#recruiter', 1]]],
+        ];
+        const dir = h('div', { class: 'portal-dir' }, ...channels.map(([name, items]) =>
+          h('div', null, h('b', null, name), h('br'),
+            ...items.flatMap(([l, href, ext], i) => [i ? ', ' : null, ext && href.startsWith('#') ? h('a', { href }, l) : link(l, href, !!ext)]),
+            '...')));
+        const hits = String(4000 + Math.floor((Date.now() / 3.6e6) % 5000)).padStart(6, '0');
+        return h('div', { class: 'portal' },
+          h('div', { class: 'portal-top' },
+            h('div', { class: 'portal-logo' }, 'nogget', h('span', null, '.net')),
+            h('div', { class: 'portal-tabs' }, link('My Start', START_PAGE), ' | ', link('Case Study', CONFIG.caseStudy), ' | ', h('a', { href: '#recruiter' }, 'Portfolio'), ' | ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); openContact(); } }, 'Mail'))),
+          h('marquee', { class: 'portal-marquee', scrollamount: 3 }, '*** Welcome to the information superhighway! *** New this week: Cougar Electric case study *** Best viewed at 800x600 ***'),
+          h('form', { class: 'portal-search', onsubmit: search }, h('b', null, 'Search the Web: '), q, ' ', h('button', { type: 'submit' }, 'Search!')),
+          h('div', { class: 'portal-cols' },
+            h('div', { class: 'portal-main' },
+              dir,
+              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Featured Site'),
+                h('p', null, h('b', null, link('Cougar Electric', CONFIG.caseStudy)), ' \u2014 ', 'a field-service app that helps electricians find nearby jobs, fill out estimates and get customer sign-off. Read how it was built, see the bugs fixed, and try the map demo.'))),
+            h('div', { class: 'portal-side' },
+              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Weather'), h('p', null, 'Sacramento, CA', h('br'), '\u2600 72\u00b0F  Sunny')),
+              h('div', { class: 'portal-box' }, h('div', { class: 'portal-box-h' }, 'Cool Links'),
+                h('p', null, link('Case study', CONFIG.caseStudy), h('br'), link('GitHub', CONFIG.github, true), h('br'), link('LinkedIn', CONFIG.linkedin, true))))),
+          h('div', { class: 'portal-foot' },
+            h('span', { class: 'portal-counter' }, hits), ' visitors since 1998', h('br'),
+            '\u00a9 1998\u20132026 nogget.net \u00b7 This page is best viewed with Internet Explorer 5.0'));
       }
 
       backBtn.addEventListener('click', () => { if (index > 0) { index -= 1; render(history[index]); } });
