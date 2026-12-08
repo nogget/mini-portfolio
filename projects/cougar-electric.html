@@ -11,57 +11,77 @@
 <body class="page">
   <a class="visually-hidden" href="#main">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="../index.html#recruiter">Ayanne<span>.</span></a>
-      <nav class="topnav" aria-label="Case study sections">
+  <div class="pf cs" id="top">
+    <div class="pf-page">
+
+      <header class="pf-banner">
+        <div class="pf-banner-text">
+          <p class="pf-tagline"><img class="pf-gif" src="../assets/gif/globe.gif" width="20" height="20" alt=""> <a href="../index.html#recruiter">Ayanne's homepage</a> &raquo; Projects &raquo; Cougar Electric</p>
+          <h1 class="cs-title">Cougar Electric: the nearby technician map and the on-site work forms</h1>
+        </div>
+        <p class="pf-banner-role">Featured case study &middot; CSC 190 senior project</p>
+      </header>
+
+      <nav class="pf-menubar" aria-label="Site">
+        <a href="../index.html#recruiter">Home</a>
+        <a href="#overview">Overview</a>
         <a href="#problem">Problem</a>
         <a href="#architecture">Architecture</a>
         <a href="#verification">Verification</a>
         <a href="#evidence">Evidence</a>
-        <a href="#improve">Next</a>
-        <a href="../index.html#recruiter">All projects</a>
+        <a href="#improve">Next steps</a>
+        <a href="../index.html#projects">All projects</a>
       </nav>
-    </div>
-  </header>
 
-  <main id="main">
-    <article class="case">
-      <header class="case-head">
-        <div class="wrap read">
-          <p class="kicker">Featured case study &middot; CSC 190 senior project</p>
-          <h1>Cougar Electric: the nearby technician map and the on-site work forms</h1>
-          <p class="headline">Cougar Electric is an emergency electrician dispatch app our six-person team is building for a real client. A customer reports an electrical problem; an electrician gets matched, drives over, and documents the job. I built the screen where the customer sees nearby electricians on a map, and the four-step forms the electrician fills out on site.</p>
-          <ul class="links">
-            <li><a class="btn primary" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo on GitHub</a></li>
-            <li><a class="btn" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/19">PR #19: technician map (CE-34)</a></li>
-            <li><a class="btn" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/27">PR #27: work forms (CE-46)</a></li>
-          </ul>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Front-end developer on a 6-person team (Agile Avengers)</dd></div>
-            <div><dt>Stack</dt><dd>React Native, Expo SDK 58, Expo Router, TypeScript, Firebase, Leaflet, react-native-maps</dd></div>
-            <div><dt>Timeline</dt><dd>Fall 2026 (CSC 190), continues in CSC 191, client delivery May 2027</dd></div>
-            <div><dt>My tests</dt><dd>35 unit tests with <code>node --test</code> (23 map, 12 forms)</dd></div>
-          </dl>
-          <nav class="toc" aria-label="On this page">
-            <strong>On this page</strong>
-            <ol>
-              <li><a href="#problem">Problem, and what I built vs. what was provided</a></li>
-              <li><a href="#architecture">Architecture and tradeoffs</a></li>
-              <li><a href="#verification">Verification and debugging</a></li>
-              <li><a href="#evidence">Evidence: screenshots, diagram, code, test output, demo</a></li>
-              <li><a href="#improve">What I'd improve next</a></li>
-            </ol>
+      <div class="pf-layout">
+        <aside class="pf-sidebar">
+          <nav class="pf-box" aria-labelledby="cs-nav-title">
+            <h2 class="pf-box-title" id="cs-nav-title">On this page</h2>
+            <ul class="pf-navlist">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#problem">1. Problem, and who built what</a></li>
+              <li><a href="#architecture">2. Architecture and tradeoffs</a></li>
+              <li><a href="#verification">3. Verification and debugging</a></li>
+              <li><a href="#evidence">4. Evidence</a></li>
+              <li><a href="#demo">4a. Try the demo</a> <img class="pf-gif" src="../assets/gif/new.gif" width="36" height="16" alt=""></li>
+              <li><a href="#improve">5. What I'd improve next</a></li>
+            </ul>
           </nav>
-        </div>
-      </header>
+          <section class="pf-box" aria-labelledby="cs-links-title">
+            <h2 class="pf-box-title" id="cs-links-title">Links</h2>
+            <ul class="pf-navlist">
+              <li><a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo on GitHub</a></li>
+              <li><a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/19">PR #19: technician map</a></li>
+              <li><a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/27">PR #27: work forms</a></li>
+              <li><a href="../index.html#recruiter">Back to the portfolio</a></li>
+            </ul>
+          </section>
+        </aside>
 
-      <div class="case-body">
+        <main id="main" class="pf-main">
+          <section class="pf-panel" id="overview" aria-labelledby="h-overview">
+            <h2 class="pf-panel-title" id="h-overview">Overview</h2>
+            <div class="pf-panel-body">
+              <p class="headline">Cougar Electric is an emergency electrician dispatch app our six-person team is building for a real client. A customer reports an electrical problem; an electrician gets matched, drives over, and documents the job. I built the screen where the customer sees nearby electricians on a map, and the four-step forms the electrician fills out on site.</p>
+              <table class="pf-facts">
+                <tr><th scope="row">My role</th><td>Front-end developer on a 6-person team (Agile Avengers)</td></tr>
+                <tr><th scope="row">Stack</th><td>React Native, Expo SDK 58, Expo Router, TypeScript, Firebase, Leaflet, react-native-maps</td></tr>
+                <tr><th scope="row">Timeline</th><td>Fall 2026 (CSC 190), continues in CSC 191, client delivery May 2027</td></tr>
+                <tr><th scope="row">My tests</th><td>35 unit tests with <code>node --test</code> (23 map, 12 forms)</td></tr>
+              </table>
+              <p class="pf-buttons">
+                <a class="pf-btn pf-btn-default" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo on GitHub</a>
+                <a class="pf-btn" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/19">PR #19: technician map (CE-34)</a>
+                <a class="pf-btn" href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/pull/27">PR #27: work forms (CE-46)</a>
+              </p>
+            </div>
+          </section>
+
 
         <!-- 1. PROBLEM -->
-        <section class="section" id="problem" aria-labelledby="h-problem">
-          <div class="wrap read">
-            <h2 id="h-problem"><span class="num">01</span>Problem, and what I built vs. what was provided</h2>
+          <section class="pf-panel" id="problem" aria-labelledby="h-problem">
+            <h2 class="pf-panel-title" id="h-problem"><span class="num">01.</span> Problem, and what I built vs. what was provided</h2>
+            <div class="pf-panel-body">
             <p>When your power goes out or a breaker keeps tripping, you don't want to scroll a list of company names. You want to know <em>who can get here, and how soon</em>. Our client, Cougar Electric Inc., asked for an app where customers report a problem and get matched with an available electrician, and a second app for the electricians themselves.</p>
             <p>I owned two Jira stories that sit at the two ends of that flow:</p>
             <ul>
@@ -94,13 +114,13 @@
               </table>
             </div>
             <p class="muted">Line counts for honesty: the CE-34 commit is about 5,700 added lines, but 661 of them are a copied Leaflet stylesheet and about 50 are the lockfile, so roughly 5,000 lines are code I wrote. CE-46 is about 2,460 lines.</p>
-          </div>
-        </section>
+            </div>
+          </section>
 
         <!-- 2. ARCHITECTURE -->
-        <section class="section" id="architecture" aria-labelledby="h-arch">
-          <div class="wrap read">
-            <h2 id="h-arch"><span class="num">02</span>Architecture and tradeoffs</h2>
+          <section class="pf-panel" id="architecture" aria-labelledby="h-arch">
+            <h2 class="pf-panel-title" id="h-arch"><span class="num">02.</span> Architecture and tradeoffs</h2>
+            <div class="pf-panel-body">
             <p>The map screen is split into three layers: the page (state and layout), a <strong>map component that has two implementations</strong>, and plain TypeScript helpers with no React in them (clustering, routing, filters, drive estimates). The helpers are the part I test, because they work the same everywhere.</p>
 
             <figure class="diagram" id="diagram">
@@ -188,13 +208,13 @@
 
             <h3>Tradeoff 5 (CE-46): save on the phone first</h3>
             <p>Right now the Firestore rules don't let technicians write to service requests, and job sites often have no signal. So the work forms save a draft to the phone (AsyncStorage) 600 ms after every change, keyed by job ID. The risk with local data is that it can be old or broken, so on load every field is checked again (<code>readSavedDraft</code>) instead of being trusted. Syncing to the dispatcher is planned for CSC 191. A job can only be marked complete when nothing is missing: estimate approved, labor logged and the timer stopped, the two required safety checks, a before and an after photo, the customer's name, and a signature with at least 6 points (so one accidental tap doesn't count).</p>
-          </div>
-        </section>
+            </div>
+          </section>
 
         <!-- 3. VERIFICATION -->
-        <section class="section" id="verification" aria-labelledby="h-verify">
-          <div class="wrap read">
-            <h2 id="h-verify"><span class="num">03</span>Verification and debugging</h2>
+          <section class="pf-panel" id="verification" aria-labelledby="h-verify">
+            <h2 class="pf-panel-title" id="h-verify"><span class="num">03.</span> Verification and debugging</h2>
+            <div class="pf-panel-body">
             <p>I kept the risky logic in plain functions so I could test it with Node's built-in test runner, no extra framework. The tests cover the parts that fail quietly: reading routing answers (including broken and empty ones), drive time math and text, filters combining correctly, address search parsing, and in CE-46, money totals with tax, input parsing, labor limits, signature rules, and reading a corrupted saved draft. For the screens themselves I tested by hand in the browser and in Expo Go, with demo electricians turned on (<code>EXPO_PUBLIC_DEMO_TECHNICIANS=true</code>) so there was always data to look at.</p>
 
             <p>The hard part of CE-34 wasn't one bug, it was three problems stacked on top of each other: getting a map to work on two platforms, keeping our dependencies in sync, and making the technician markers behave.</p>
@@ -226,13 +246,13 @@
                 <dt>Fighting</dt><dd>When the map moved itself (zoom-to-fit, fly to the selected electrician, the + and - buttons), Leaflet fired the same <code>moveend</code> event as a real drag, so the screen thought the customer had panned and reacted to its own movement. Fix: before any self-move, set a 1 second ignore window (<code>SELF_MOVE_GRACE_MS</code>), and only report moves after it.</dd>
               </dl>
             </div>
-          </div>
-        </section>
+            </div>
+          </section>
 
         <!-- 4. EVIDENCE -->
-        <section class="section" id="evidence" aria-labelledby="h-evidence">
-          <div class="wrap read">
-            <h2 id="h-evidence"><span class="num">04</span>Evidence: screenshots, diagram, code, test output, and a demo</h2>
+          <section class="pf-panel" id="evidence" aria-labelledby="h-evidence">
+            <h2 class="pf-panel-title" id="h-evidence"><span class="num">04.</span> Evidence: screenshots, diagram, code, test output, and a demo</h2>
+            <div class="pf-panel-body">
             <p>The architecture diagram is <a href="#diagram">Figure 1</a> above. Below are screenshots of the real app, short code excerpts copied from my commits, real test runs, and a small working re-creation.</p>
 
             <h3 id="screenshots">Screenshots</h3>
@@ -366,7 +386,7 @@ map.on(<span class="s">'moveend'</span>, () =&gt; {
             </figure>
             <p>One example of what a test pins down: 2 outlet replacements at $189 plus an $89.50 diagnostic fee is a $467.50 subtotal; at 7.75% tax that is $36.23, so $503.73 total. Rounding each line to cents first is what makes that come out right.</p>
 
-            <h3 id="demo">Try it: the map and the estimate form</h3>
+            <h3 id="demo">Try it: the map and the estimate form <img class="pf-gif" src="../assets/gif/sparkle.gif" width="24" height="24" alt=""></h3>
             <p>The real app needs our team's Firebase project, so it can't run on this page. Below is a small browser re-creation I made for this portfolio. It uses the same demo electricians, the same clustering math (46 px, off at zoom 16, selected pin kept separate), the same drive estimate formula, and the same money math, ported to plain JavaScript. The street map is replaced by a simple grid.</p>
 
             <div class="demo" id="map-demo" aria-labelledby="map-demo-title">
@@ -414,13 +434,13 @@ map.on(<span class="s">'moveend'</span>, () =&gt; {
                 <div class="missing" id="missing" aria-live="polite"></div>
               </div>
             </div>
-          </div>
-        </section>
+            </div>
+          </section>
 
         <!-- 5. NEXT -->
-        <section class="section" id="improve" aria-labelledby="h-next">
-          <div class="wrap read">
-            <h2 id="h-next"><span class="num">05</span>What I'd improve next</h2>
+          <section class="pf-panel" id="improve" aria-labelledby="h-next">
+            <h2 class="pf-panel-title" id="h-next"><span class="num">05.</span> What I'd improve next</h2>
+            <div class="pf-panel-body">
             <ol>
               <li><strong>Bring the map tests back and run them on every PR.</strong> My CE-34 tests lived in a root <code>tests/</code> folder. When the repo was split into <code>apps/customer</code> and <code>apps/technician</code> (CE-41), that folder was dropped, and the customer app has no <code>test</code> script now. I want to move them into <code>apps/customer</code> and add a GitHub Actions workflow that runs <code>node --test</code> for both apps, so this can't silently happen again.</li>
               <li><strong>Pin Expo versions the same way everywhere.</strong> The root <code>package.json</code> asks for <code>expo ~58.1.0</code> while <code>apps/customer</code> asks for <code>~58.0.21</code>. That is the same kind of drift that caused Bug 2. Running <code>npx expo install --check</code> in CI would catch it.</li>
@@ -429,18 +449,18 @@ map.on(<span class="s">'moveend'</span>, () =&gt; {
               <li><strong>Make "busy" real without leaking location.</strong> Add a status field customers can read but that doesn't expose where an off-duty technician is, then remove the demo-only busy state.</li>
               <li><strong>Lighter signature pad.</strong> It draws each stroke segment as a small View. It already skips tiny moves, but saving strokes as one SVG path would be cheaper on older phones and easier to store.</li>
             </ol>
-            <p><a href="../index.html#recruiter">&larr; Back to the portfolio</a> &middot; <a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo</a> &middot; <a href="#main" class="back-to-top">Back to top</a></p>
-          </div>
-        </section>
+            <p><a href="../index.html#recruiter">&larr; Back to the portfolio</a> &middot; <a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Team repo</a> &middot; <a href="#top">Back to top</a></p>
+            </div>
+          </section>
+        </main>
       </div>
-    </article>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap read">
-      <p>Written by Ayanne. Code excerpts are from the <a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Cougar Electric repo</a> and are linked to the exact commits. Last updated December 2026.</p>
+      <footer class="pf-footer">
+        <p>Written by Ayanne. Code excerpts are from the <a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App">Cougar Electric repo</a> and are linked to the exact commits. Last updated December 2026.</p>
+        <p><a href="#top">Back to top</a></p>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script src="../js/case-demo.js" defer></script>
 </body>

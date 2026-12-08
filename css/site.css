@@ -419,11 +419,17 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 .pf-figure figcaption { font-size: 11px; color: var(--pf-ink-soft); padding: 4px 3px 1px; line-height: 1.35; }
 /* small project pictures with a one-line tagline */
 .pf-thumb { width: min(140px, 30%); margin-bottom: 6px; }
-.pf-thumb img { display: block; width: 100%; height: auto; max-height: 110px; object-fit: contain; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow); }
+.pf-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 7; object-fit: cover; object-position: top left; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow); }
 .pf-thumb figcaption { font-style: italic; text-align: center; color: var(--pf-navy); }
-/* little animated gifs, the way sites used to have them */
-.pf-gif { image-rendering: pixelated; vertical-align: middle; }
-.pf-footer .pf-gif { margin-right: 6px; }
+/* little animated GIFs, the way sites used to have them (original art, see assets/gif/LICENSE.txt) */
+.pf-gif { image-rendering: pixelated; vertical-align: middle; margin-left: 4px; }
+.pf-gif-block { display: block; image-rendering: pixelated; }
+.pf-gif-right { float: right; margin: 0 0 6px 10px; image-rendering: pixelated; }
+.pf-hornets { text-align: center; font-size: 12px; font-weight: bold; color: #043927; }
+.pf-welcome-gif { margin: 0 0 6px !important; }
+.pf-more { clear: both; margin: 18px 0 0 !important; padding-top: 12px; border-top: 1px dashed var(--pf-shadow); text-align: center; }
+.pf-more img { vertical-align: middle; image-rendering: pixelated; }
+@media (prefers-reduced-motion: reduce) { .pf-gif, .pf-gif-block, .pf-gif-right, .pf-more img { display: none; } }
 .pf-facts { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--pf-shadow); margin-top: 6px; }
 .pf-facts th, .pf-facts td { border: 1px solid #c4c0b6; padding: 6px 9px; text-align: left; vertical-align: top; }
 .pf-facts th { width: 9.5rem; background: #e6e3dc; font-weight: bold; color: #2c2c2c; white-space: nowrap; }
@@ -462,6 +468,40 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 .pf .meta, .pf .card .meta, .pf .timeline .when { font-family: Tahoma, Verdana, sans-serif; letter-spacing: 0; }
 .pf .timeline ul { list-style: square; }
 .pf a.pf-btn, .pf a.pf-btn:visited, .pf a.pf-btn:hover { color: #000; text-decoration: none; }
+
+/* ---------- the case study page, dressed as the same classic website ---------- */
+.cs .pf-tagline { font-size: 12px; font-weight: normal; }
+.cs .pf-tagline a, .cs .pf-tagline a:visited { color: #fff; }
+.cs .cs-title { margin: 4px 0 0; font: bold 22px/1.25 Verdana, Tahoma, sans-serif; color: #fff; text-shadow: 1px 1px 0 #0c1f47; max-width: 40rem; }
+.cs .pf-panel-title .num { color: #ffd36b; margin-right: 2px; }
+.cs .pf-panel { scroll-margin-top: 8px; }
+.cs .pf-panel-body h3 { margin: 18px 0 6px; font: bold 14px/1.35 Verdana, Tahoma, sans-serif; color: var(--pf-navy); }
+.cs .pf-panel-body ul, .cs .pf-panel-body ol { padding-left: 22px; }
+.cs .pf-panel-body li { margin: 3px 0; }
+.cs .headline { font-size: 15px; max-width: none; }
+.cs .pf-facts { margin-bottom: 12px; }
+.cs .muted { color: var(--pf-ink-soft); font-size: 12px; }
+.cs table.boundary { font-size: 13px; border: 1px solid var(--pf-shadow); }
+.cs table.boundary th, .cs table.boundary td { border-color: #c4c0b6; }
+.cs table.boundary th { background: #e6e3dc; }
+.cs .table-scroll { border-radius: 0; }
+.cs .callout { border-radius: 0; background: #fff; border: 1px solid var(--pf-shadow); border-left: 4px solid var(--pf-blue); }
+.cs .callout.bug { border-left-color: #b3261e; }
+.cs .callout h3 { margin-top: 0; }
+.cs .diagram { border-radius: 0; border: 0; background: #fff; box-shadow: inset 1px 1px var(--pf-shadow), inset -1px -1px #fff; }
+.cs .diagram figcaption, .cs .shot figcaption { font-size: 11px; color: var(--pf-ink-soft); }
+.cs details.text-alt summary { color: var(--pf-link); }
+.cs figure.code figcaption {
+  border-radius: 0; font: bold 11px/1.4 Tahoma, Verdana, sans-serif; color: #fff;
+  background: linear-gradient(90deg, var(--pf-navy), var(--pf-blue) 60%, var(--pf-blue-soft));
+}
+.cs figure.code pre { border-radius: 0; font: 12px/1.5 "Lucida Console", Consolas, "Courier New", monospace; background: #000; color: #e6e6e6; box-shadow: inset 1px 1px var(--pf-dark); }
+.cs figure.code pre code { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+.cs .shot-ph { border-radius: 0; }
+.cs .shot img { border-radius: 0; }
+.cs .demo { border-radius: 0; border: 2px inset #c0c0c0; }
+.cs .form-demo { border-radius: 0; border: 1px solid var(--pf-shadow); }
+.cs .missing { border-radius: 0; }
 
 /* narrow screens: the sidebar stacks above the content */
 @media (max-width: 760px) {

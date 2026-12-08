@@ -1,0 +1,9 @@
+The GIFs in this folder (globe.gif, mail.gif, new.gif, cd.gif, sparkle.gif,
+computer.gif, welcome.gif, hornet.gif) are
+original pixel art drawn by make_gifs.py in this folder. No third-party images,
+clip art or fonts other than Pillow's built-in default bitmap font were used.
+
+They are released under CC0 1.0 (public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+To redraw them:  python make_gifs.py .
