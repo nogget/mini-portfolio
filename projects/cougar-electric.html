@@ -100,11 +100,11 @@
                 <tbody>
                   <tr>
                     <td><strong>CE-34 map</strong> (<a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/commit/5fdd48a">commit 5fdd48a</a>, 44 files): the full-screen map page, the phone map (<code>ServiceMap.tsx</code>), the browser map (<code>ServiceMap.web.tsx</code>), the shared props contract, pin clustering, the OSRM routing client, the drive-time fallback, filters and sorting, the bottom sheet, address search parsing, the GPS hook, labeled demo electricians, and two test files.</td>
-                    <td>Expo project setup and Firebase config (Hamza, Albert). Sign-in and accounts (Ahmad). The live <code>useNearbyTechnicians</code> hook and distance ranking from Firestore (Ayyub, CE-35). The customer dashboard the map opens from.</td>
+                    <td>Expo project setup and Firebase config, and sign-in and accounts (teammates). The live <code>useNearbyTechnicians</code> hook and distance ranking from Firestore (a teammate, CE-35). The customer dashboard the map opens from.</td>
                   </tr>
                   <tr>
                     <td><strong>CE-46 forms</strong> (<a href="https://github.com/Hameazy/Cougar-Electric-Mobile-App/commit/d7906c7">commit d7906c7</a>, 19 files): the 4-step flow (Estimate, Materials &amp; Labor, Photos, Sign-off), the signature pad, the price book, autosaving drafts, the validation that decides what is still missing, and 12 tests. I also added <code>.env.example</code> and fixed the start scripts so a fresh clone can run.</td>
-                    <td>The technician app shell and the monorepo split into <code>apps/customer</code> and <code>apps/technician</code> (Hamza, CE-41). The on-site job screen that opens my forms (Albert, CE-45).</td>
+                    <td>The technician app shell and the monorepo split into <code>apps/customer</code> and <code>apps/technician</code> (a teammate, CE-41). The on-site job screen that opens my forms (a teammate, CE-45).</td>
                   </tr>
                   <tr>
                     <td><strong>Earlier work:</strong> the photo/video attachment picker with file checks (CEI-12), customer Firestore security rules and the profile shape (CEI-35), sign-in error messages and lockout (CEI-7).</td>
@@ -256,32 +256,20 @@
             <p>The architecture diagram is <a href="#diagram">Figure 1</a> above. Below are screenshots of the real app, short code excerpts copied from my commits, real test runs, and a small working re-creation.</p>
 
             <h3 id="screenshots">Screenshots</h3>
-            <!-- To add a screenshot: save it at the path shown, then replace the whole <div class="shot-ph"> with
-                 <img src="../assets/cougar/FILE.png" alt="(describe what the screenshot shows)" loading="lazy"> -->
+            <!-- Real screenshots of the app. Teammates' names in the map demo data were replaced with
+                 "Electrician 1/2/3" for privacy. -->
             <div class="shots">
-              <figure class="shot">
-                <div class="shot-ph" role="img" aria-label="Screenshot placeholder: map screen on a phone">
-                  <strong>[PLACEHOLDER: screenshot]</strong>
-                  <span>Map screen on a phone in Expo Go: numbered cluster bubbles, one selected electrician with the road route drawn, and the bottom sheet with drive times.</span>
-                  <code>assets/cougar/map-phone.png</code>
-                </div>
-                <figcaption>Figure 2. CE-34 on iPhone/Android (react-native-maps).</figcaption>
+              <figure class="shot shot-phone">
+                <img src="../assets/cougar/home-phone.png" width="512" height="796" loading="lazy" alt="The customer app's home screen: the Cougar Electric logo, the headline Electrical Service When You Need It, a yellow Request Electrician Now button, a Schedule Service button, and six service tiles: residential, commercial, industrial, EV charger installation, electrical repairs and lighting solutions.">
+                <figcaption>Figure 2. The customer home screen. "Request electrician now" leads to the map.</figcaption>
               </figure>
-              <figure class="shot">
-                <div class="shot-ph" role="img" aria-label="Screenshot placeholder: the same map in a web browser">
-                  <strong>[PLACEHOLDER: screenshot]</strong>
-                  <span>The same screen in the browser (<code>npm run web</code>), drawn by Leaflet. Ideally the same demo data as Figure 2, so the two engines can be compared.</span>
-                  <code>assets/cougar/map-web.png</code>
-                </div>
-                <figcaption>Figure 3. CE-34 in the browser (ServiceMap.web.tsx).</figcaption>
+              <figure class="shot shot-wide">
+                <img src="../assets/cougar/map-web.png" width="1316" height="582" loading="lazy" alt="CE-34 in a web browser: a dark street map of Sacramento with 2 and 5 mile rings around the service address, three electrician pins, and a panel listing 3 electricians nearby with filter chips, a distance rail, and cards showing Electrician 1 at 3 minutes and 0.3 miles and Electrician 2 at 14 minutes and 6 miles.">
+                <figcaption>Figure 3. CE-34 in the browser (ServiceMap.web.tsx, Leaflet): distance rings, pins, filters, the distance rail and real drive times. Names changed for privacy.</figcaption>
               </figure>
-              <figure class="shot">
-                <div class="shot-ph" role="img" aria-label="Screenshot placeholder: estimate and sign-off steps of the work forms">
-                  <strong>[PLACEHOLDER: screenshot]</strong>
-                  <span>CE-46 work forms: the Estimate step with price-book items and the total, and the Sign-off step with the signature pad and the "still missing" list.</span>
-                  <code>assets/cougar/work-forms.png</code>
-                </div>
-                <figcaption>Figure 4. CE-46 in the technician app.</figcaption>
+              <figure class="shot shot-wide">
+                <img src="../assets/cougar/work-forms.png" width="1120" height="1806" loading="lazy" alt="CE-46 work forms. Left, the Estimate step: price-book chips, three line items with quantity steppers, and totals of $503.00 plus 7.75% tax for $541.98. Right, the Sign-off step: a Finish these first box listing missing labor, safety checks and photos, a job summary, and a signed customer signature pad.">
+                <figcaption>Figure 4. CE-46 in the technician app: the Estimate step and the Sign-off step with its "Finish these first" list.</figcaption>
               </figure>
             </div>
 

@@ -424,12 +424,11 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
 /* little animated GIFs, the way sites used to have them (original art, see assets/gif/LICENSE.txt) */
 .pf-gif { image-rendering: pixelated; vertical-align: middle; margin-left: 4px; }
 .pf-gif-block { display: block; image-rendering: pixelated; }
-.pf-gif-right { float: right; margin: 0 0 6px 10px; image-rendering: pixelated; }
 .pf-hornets { text-align: center; font-size: 12px; font-weight: bold; color: #043927; }
 .pf-welcome-gif { margin: 0 0 6px !important; }
 .pf-more { clear: both; margin: 18px 0 0 !important; padding-top: 12px; border-top: 1px dashed var(--pf-shadow); text-align: center; }
 .pf-more img { vertical-align: middle; image-rendering: pixelated; }
-@media (prefers-reduced-motion: reduce) { .pf-gif, .pf-gif-block, .pf-gif-right, .pf-more img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pf-gif, .pf-gif-block, .pf-more img { display: none; } }
 .pf-facts { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--pf-shadow); margin-top: 6px; }
 .pf-facts th, .pf-facts td { border: 1px solid #c4c0b6; padding: 6px 9px; text-align: left; vertical-align: top; }
 .pf-facts th { width: 9.5rem; background: #e6e3dc; font-weight: bold; color: #2c2c2c; white-space: nowrap; }
@@ -527,3 +526,11 @@ table.est td.n, table.est th.n { text-align: right; font-variant-numeric: tabula
   .pf-layout { grid-template-columns: 1fr; }
   .pf-banner, .pf-box-title, .pf-panel-title { background: none; color: #000; text-shadow: none; }
 }
+
+/* case study screenshots: the two tall shots side by side, the wide map underneath */
+.cs .shots { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+.cs .shot-phone { grid-column: 1; grid-row: 1; }
+.cs .shots .shot-wide:nth-child(3) { grid-column: 2; grid-row: 1; }
+.cs .shots .shot-wide:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+.cs .shot img { border: 1px solid var(--pf-shadow); background: #000; }
+@media (max-width: 760px) { .cs .shots { grid-template-columns: 1fr; } .cs .shots > * { grid-column: auto !important; grid-row: auto !important; } }
