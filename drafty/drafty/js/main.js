@@ -108,8 +108,53 @@ const CONFIG = {
     ram: '<svg viewBox="0 0 48 48"><rect x="4" y="16" width="40" height="16" rx="1" fill="#1f7a3a" stroke="#0d4a20" stroke-width="2"/><g fill="#111"><rect x="8" y="19" width="6" height="8"/><rect x="17" y="19" width="6" height="8"/><rect x="26" y="19" width="6" height="8"/><rect x="35" y="19" width="6" height="8"/></g><g fill="#f5c542"><rect x="7" y="32" width="2" height="4"/><rect x="11" y="32" width="2" height="4"/><rect x="15" y="32" width="2" height="4"/><rect x="19" y="32" width="2" height="4"/><rect x="27" y="32" width="2" height="4"/><rect x="31" y="32" width="2" height="4"/><rect x="35" y="32" width="2" height="4"/><rect x="39" y="32" width="2" height="4"/></g><circle cx="38" cy="12" r="8" fill="#ffd22e" stroke="#9a7a00" stroke-width="2"/><path d="M38 8v5M38 15.5v.5" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg>',
   };
 
-  // original avatar: a little steamed bun
-  const AVATAR = '<svg viewBox="0 0 100 100"><defs><linearGradient id="avbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="100" height="100" fill="url(#avbg)"/><circle cx="20" cy="22" r="3" fill="#fff" opacity=".8"/><circle cx="80" cy="18" r="2" fill="#fff" opacity=".8"/><path d="M14 72c0-26 16-40 36-40s36 14 36 40c0 8-8 12-36 12S14 80 14 72z" fill="#fff8ee" stroke="#e8d8c0" stroke-width="2"/><path d="M42 36c4 4 12 4 16 0" stroke="#e8d8c0" stroke-width="2" fill="none"/><circle cx="38" cy="62" r="3.5" fill="#2b2b2b"/><circle cx="62" cy="62" r="3.5" fill="#2b2b2b"/><path d="M45 68q5 5 10 0" stroke="#2b2b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="69" rx="5" ry="3" fill="#ff9fb8" opacity=".7"/><ellipse cx="69" cy="69" rx="5" ry="3" fill="#ff9fb8" opacity=".7"/></svg>';
+  // original avatar: a pixel goldfish with hearts and bubbles (drawn from a pixel map)
+  const AVATAR = (function () {
+    const P = { O: '#b8460f', o: '#e8701a', y: '#ff9a2e', l: '#ffc46b', k: '#1a1a1a', w: '#fff', p: '#ff5fa2' };
+    const map = [
+      '................................',
+      '................................',
+      '....p.p..................p.p....',
+      '....ppp..................ppp....',
+      '.....p....................p.....',
+      '................................',
+      '................................',
+      '..................OO............',
+      '.................OyyO...........',
+      '................OyyyyO..........',
+      '...........OOOOOyyyyyOO.........',
+      '.........OOylllyyyyyyyyOO....OO.',
+      '........OlllyyyyyyoyyyyyyO..OyyO',
+      '.......OlwkyyyyyyoyyyyyyyyO.OyyO',
+      '.......OlkkyyyyyoyyyyyyyyyyOyyyO',
+      '.......OyyyyyyyyoyyyyyyyyyyyyyO.',
+      '.......OOyyyyyyyoyyyyyyyyyyyyyO.',
+      '........OoooooooooooooooooOOyyyO',
+      '.........OoooooOoooooooooO.OyyyO',
+      '..........OOoooOOoooooOOO...OyyO',
+      '............OOO..OOOOO.......OO.',
+      '................................',
+      '.....................p.p........',
+      '.....................ppp........',
+      '......................p.........',
+    ];
+    let rects = '';
+    map.forEach((row, y) => {
+      let x = 0;
+      while (x < row.length) {
+        const c = row[x];
+        let n = 1;
+        while (row[x + n] === c) n++;
+        if (P[c]) rects += `<rect x="${x}" y="${y + 3}" width="${n}" height="1" fill="${P[c]}"/>`;
+        x += n;
+      }
+    });
+    return '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><defs><linearGradient id="avbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c6f7"/><stop offset="1" stop-color="#a7b4ee"/></linearGradient></defs>'
+      + '<rect width="32" height="32" fill="url(#avbg)"/>'
+      + rects
+      + '<g fill="none" stroke="#fff" stroke-width=".6" shape-rendering="geometricPrecision"><circle cx="5" cy="17" r="1.1"/><circle cx="3.6" cy="13.4" r=".8"/><circle cx="5.2" cy="10.4" r=".6"/></g>'
+      + '<rect y="29" width="32" height="3" fill="#e9c98a"/><rect y="29" width="32" height="1" fill="#f6dfa8"/></svg>';
+  })();
 
   // original helper character: a chicken nugget with googly eyes
   const NUGGET = '<svg viewBox="0 0 100 100"><path d="M20 58c-6-20 8-40 30-42 20-2 38 12 34 34-3 18-14 32-34 32-16 0-26-10-30-24z" fill="#e0a145" stroke="#a8691f" stroke-width="3"/><g fill="#c57f2a"><circle cx="36" cy="66" r="2"/><circle cx="62" cy="70" r="2.2"/><circle cx="70" cy="44" r="1.8"/><circle cx="30" cy="44" r="1.6"/><circle cx="50" cy="78" r="1.6"/></g><g class="eyes"><circle cx="40" cy="44" r="10" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="62" cy="42" r="10" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="43" cy="46" r="4" fill="#111"/><circle cx="64" cy="45" r="4" fill="#111"/></g><path d="M44 60q8 7 16 0" stroke="#5a3210" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 62l-10 6M82 58l10 4" stroke="#a8691f" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -312,44 +357,67 @@ const CONFIG = {
     const boot = h('div', { class: 'os-screen boot', hidden: true, role: 'img', 'aria-label': 'Computer starting up. Press any key to skip.' },
       h('pre', { class: 'bios' }),
       h('div', { class: 'boot-logo', hidden: true },
-        h('div', { class: 'boot-word', html: 'nogget<span>OS</span><small>PORTFOLIO EDITION</small>' }),
+        h('div', { class: 'boot-word', html: 'Nogget<span>XP</span><small>PORTFOLIO EDITION</small>' }),
         h('div', { class: 'boot-bar' }, h('i'), h('i'), h('i')),
-        h('p', { class: 'boot-start' }, 'Starting Windows'),
+        h('p', { class: 'boot-start' }, 'Starting Nogget XP'),
         h('p', { class: 'boot-copy' }, 'Copyright © Bun Bytes 1999–2026')),
       h('p', { class: 'skip-hint' }, 'press any key to skip'));
 
+    // white glyphs for the colored XP power squares (Turn off, Restart, Log off...)
+    const PWR = {
+      off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v7.5M7.6 7.4a6.6 6.6 0 1 0 8.8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      restart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 8.6A6.6 6.6 0 1 0 18.6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.6 3.8v6.4h-6.4z" fill="#fff"/></svg>',
+      standby: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5a7.6 7.6 0 1 0 5 12.2 6.2 6.2 0 0 1-5-12.2z" fill="#fff"/></svg>',
+      logoff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5H5.5v15H11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M9.5 12h10M15.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      switch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h13M14 5l3.5 3.5L14 12M19.5 15.5h-13M10 12l-3.5 3.5L10 19" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+    const pwrSquare = (kind) => h('span', { class: 'xp-pwr ' + kind, html: PWR[kind] });
+    const XP_LOGO = ICON.start + '<span class="xp-logo-word">Nogget<sup>XP</sup></span>';
+
     const userInput = h('input', { type: 'text', id: 'os-user', autocomplete: 'off', 'aria-label': 'User name', placeholder: 'User name', spellcheck: 'false', value: CONFIG.username });
     const pwInput = h('input', { type: 'password', id: 'os-pw', autocomplete: 'off', 'aria-label': 'Password', placeholder: 'Password', spellcheck: 'false' });
-    const loginMsg = h('p', { class: 'msg', 'aria-live': 'polite' }, 'Type the password from the sticky note, then press Enter.');
+    const loginMsg = h('p', { class: 'msg', 'aria-live': 'polite' });
+    const typeForMeBtn = h('button', { type: 'button', class: 'type-for-me', onclick: () => typeForMe() }, 'Just type it for me');
+    const loginHint = h('div', { class: 'login-hint' }, loginMsg, typeForMeBtn);
     const loginForm = h('form', { onsubmit: (e) => { e.preventDefault(); tryLogin(true); } },
       h('div', { class: 'login-fields' }, userInput, pwInput),
-      h('button', { type: 'submit', class: 'go-btn', 'aria-label': 'Log in', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' }));
-    const login = h('div', { class: 'os-screen login', hidden: true },
-      h('div', { class: 'login-card' },
-        h('div', { class: 'avatar-frame', html: AVATAR }),
-        h('h2', null, CONFIG.userName),
-        loginForm,
-        loginMsg),
+      h('button', { type: 'submit', class: 'go-btn xp-pwr go', 'aria-label': 'Log on', title: 'Log on', html: PWR.go }));
+    const loginLoading = h('p', { class: 'login-loading', hidden: true, 'aria-live': 'polite' });
+    const loginCard = h('div', { class: 'login-card' },
+      h('div', { class: 'avatar-frame', html: AVATAR }),
+      h('h2', null, CONFIG.userName),
+      loginForm,
+      loginLoading,
+      loginHint);
+    const loginStatus = h('p', { class: 'login-status', hidden: true, 'aria-live': 'polite' });
+    const login = h('div', { class: 'os-screen login xp-welcome', hidden: true },
+      h('div', { class: 'xp-top' }),
+      h('div', { class: 'xp-mid' }, loginCard, loginStatus),
       h('div', { class: 'login-sticky', 'aria-label': 'Sticky note with the password' }, 'password:', h('b', null, CONFIG.password)),
-      h('div', { class: 'login-foot' },
-        h('a', { href: '#recruiter' }, 'Skip to plain portfolio'),
-        h('p', { class: 'login-brand' }, 'nogget', h('span', null, 'OS'), h('small', null, ' Portfolio Edition')),
-        h('button', { type: 'button', class: 'power', onclick: () => turnOff() }, h('span', { 'aria-hidden': 'true' }, '⏻'), ' Turn off')));
+      h('div', { class: 'xp-foot login-foot' },
+        h('button', { type: 'button', class: 'power-link', onclick: () => turnOffDialog() }, pwrSquare('off'), h('span', null, 'Turn off computer')),
+        h('p', { class: 'login-brand', html: XP_LOGO }),
+        h('a', { href: '#recruiter', class: 'skip-plain' }, 'Skip to plain portfolio')));
     const loginError = h('div', { class: 'login-error', hidden: true, role: 'alertdialog', 'aria-label': 'Log on message' });
     login.append(loginError);
 
     const desktop = h('div', { class: 'os-screen desktop', hidden: true });
     const bsod = h('div', { class: 'os-screen bsod', hidden: true, tabindex: '-1' });
-    const shutdown = h('div', { class: 'os-screen shutdown', hidden: true },
-      h('div', { class: 'shut-inner' }, h('div', { class: 'boot-word', html: 'nogget<span>OS</span>' }), h('p', { class: 'shut-msg' }, 'Saving your settings...')),
-      h('p', { class: 'safe-msg' }, 'It\u2019s now safe to turn off', h('br'), 'your computer.'));
+    const shutdown = h('div', { class: 'os-screen shutdown xp-welcome', hidden: true },
+      h('div', { class: 'xp-top' }),
+      h('div', { class: 'xp-mid' },
+        h('div', { class: 'shut-inner' }, h('div', { class: 'xp-logo', html: XP_LOGO }), h('p', { class: 'shut-msg', 'aria-live': 'polite' }, 'Saving your settings...'))),
+      h('div', { class: 'xp-foot' }),
+      h('p', { class: 'safe-msg' }, 'It’s now safe to turn off', h('br'), 'your computer.'));
     const hooks = {};
 
     osRoot.append(boot, login, desktop, bsod, shutdown);
     const screens = { boot, login, desktop, bsod, shutdown };
 
     function show(name) {
-      Object.entries(screens).forEach(([key, node]) => { node.hidden = key !== name; });
+      Object.entries(screens).forEach(([key, node]) => { node.hidden = key !== name; node.classList.remove('greyed'); });
+      closePowerDialog();
       state = name;
       setRoomScreen(name === 'desktop' ? 'desktop' : name === 'shutdown' ? 'off' : name === 'bsod' ? 'bsod' : 'standby');
     }
@@ -387,14 +455,26 @@ const CONFIG = {
     boot.addEventListener('click', () => { if (state === 'boot') showLogin(); });
 
     // ---------- login ----------
+    // phase: 'form' (type password) | 'loading' (avatar + "Loading your personal settings...") | 'status' (big centered text only)
+    function setLoginPhase(phase, text) {
+      loginCard.hidden = phase === 'status';
+      loginForm.hidden = phase !== 'form';
+      loginHint.hidden = phase !== 'form';
+      loginLoading.hidden = phase !== 'loading';
+      loginLoading.textContent = phase === 'loading' ? text : '';
+      loginStatus.hidden = phase !== 'status';
+      loginStatus.textContent = phase === 'status' ? text : '';
+      loginStatus.classList.toggle('welcome', phase === 'status' && text === 'welcome');
+    }
     function showLogin() {
       clearTimers();
       show('login');
+      setLoginPhase('form');
       pwInput.value = '';
       if (!userInput.value.trim()) userInput.value = CONFIG.username;
       loginError.hidden = true;
       loginMsg.className = 'msg';
-      loginMsg.textContent = 'Type the password from the sticky note, then press Enter.';
+      loginMsg.textContent = 'Password hint: it’s on the yellow sticky note stuck to the monitor.';
       later(() => pwInput.focus(), 50);
     }
     // the cute "wrong password" message box
@@ -418,41 +498,41 @@ const CONFIG = {
       function closeErr() { loginError.hidden = true; (kind === 'user' ? userInput : pwInput).select(); }
       ok.addEventListener('click', closeErr);
       loginError.hidden = false;
-      const card = $('.login-card', login);
-      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      loginCard.classList.remove('shake'); void loginCard.offsetWidth; loginCard.classList.add('shake');
       setTimeout(() => ok.focus(), 30);
+    }
+    // "type" the sticky note password for them, one letter at a time
+    function typeForMe() {
+      if (state !== 'login') return;
+      clearTimers();
+      loginError.hidden = true;
+      if (userInput.value.trim().toLowerCase() !== CONFIG.username.toLowerCase()) userInput.value = CONFIG.username;
+      pwInput.value = '';
+      pwInput.focus();
+      let i = 0;
+      const step = () => {
+        pwInput.value = CONFIG.password.slice(0, ++i);
+        if (i < CONFIG.password.length) later(step, isReduced() ? 0 : 90); else later(welcome, 300);
+      };
+      step();
     }
     function tryLogin(fromButton) {
       const typed = pwInput.value.trim().toLowerCase();
       const user = userInput.value.trim().toLowerCase();
       if (user && user !== CONFIG.username.toLowerCase()) { if (fromButton) loginFailed('user'); return; }
       if (typed === CONFIG.password) { welcome(); return; }
-      if (fromButton && typed === '') {
-        // clicking the arrow with nothing typed: "type" the sticky note password for them
-        let i = 0;
-        const step = () => {
-          pwInput.value = CONFIG.password.slice(0, ++i);
-          if (i < CONFIG.password.length) later(step, isReduced() ? 0 : 70); else later(welcome, 250);
-        };
-        step();
-        return;
-      }
+      if (fromButton && typed === '') { typeForMe(); return; }
       if (fromButton) loginFailed('password');
     }
     pwInput.addEventListener('input', () => tryLogin(false));
+    // XP: "Loading your personal settings..." under the picture, then the big "welcome", then the desktop
     function welcome() {
       clearTimers();
-      const card = $('.login-card', login);
-      loginMsg.textContent = '';
-      const old = $('.welcome-text', login);
-      if (old) old.remove();
-      card.hidden = true;
-      login.append(h('p', { class: 'welcome-text' }, 'Welcome'));
-      later(() => {
-        $('.welcome-text', login).remove();
-        card.hidden = false;
-        enterDesktop();
-      }, isReduced() ? 150 : 900);
+      pwInput.blur();
+      if (isReduced()) { enterDesktop(); return; }
+      setLoginPhase('loading', 'Loading your personal settings...');
+      later(() => setLoginPhase('status', 'welcome'), 900);
+      later(enterDesktop, 2000);
     }
 
     // ---------- desktop ----------
@@ -461,16 +541,22 @@ const CONFIG = {
     const tasks = h('div', { class: 'tasks', role: 'toolbar', 'aria-label': 'Open windows' });
     const clock = h('span', { class: 'clock' });
     const startBtn = h('button', { type: 'button', class: 'start-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
-    startBtn.append(icon('start'), document.createTextNode('start'));
+    startBtn.append(icon('start'), h('span', { class: 'start-word' }, 'start'));
     const startMenu = h('div', { class: 'start-menu', hidden: true, role: 'menu', 'aria-label': 'Start menu' });
     const helper = h('div', { class: 'helper', hidden: true });
 
+    const TRAY = {
+      volume: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="#f2f2f2" stroke="#3a4a6a" stroke-width=".8"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.6 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      network: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="7" y="7" width="8" height="6" rx="1" fill="#cfe6ff" stroke="#22427a" stroke-width=".8"/><rect x="2.2" y="3.2" width="5.6" height="3.6" fill="#2f78e0"/><rect x="8.2" y="8.2" width="5.6" height="3.6" fill="#2f78e0"/></svg>',
+    };
     const taskbar = h('div', { class: 'taskbar' },
       startBtn,
       tasks,
       h('div', { class: 'tray' },
         h('a', { href: '#recruiter', class: 'tray-plain', title: 'Plain HTML version of this portfolio' }, icon('star'), h('span', { class: 'tray-label keep' }, 'Plain portfolio')),
         h('button', { type: 'button', title: 'Back to the room', onclick: () => leave() }, icon('room'), h('span', { class: 'tray-label' }, 'Room')),
+        h('button', { type: 'button', class: 'tray-ic', title: 'Volume', 'aria-label': 'Volume', html: TRAY.volume, onclick: () => noSoundCard() }),
+        h('span', { class: 'tray-ic', title: 'Local Area Connection: connected (probably)', html: TRAY.network }),
         clock));
 
     desktop.append(iconsBox, winLayer, helper, startMenu, taskbar);
@@ -488,10 +574,17 @@ const CONFIG = {
 
     let firstDesktop = true;
     function enterDesktop() {
+      clearTimers();
       show('desktop');
+      // XP draws the wallpaper first, then the taskbar, then the icons
+      if (!isReduced()) {
+        desktop.classList.remove('arriving'); void desktop.offsetWidth;
+        desktop.classList.add('arriving');
+        later(() => desktop.classList.remove('arriving'), 1600);
+      }
       if (firstDesktop) {
         firstDesktop = false;
-        openWelcome();
+        later(openWelcome, isReduced() ? 0 : 1100);
         later(() => Helper.show('intro'), 9000);
       }
       const firstIcon = $('.icon', iconsBox);
@@ -1161,7 +1254,7 @@ const CONFIG = {
             h('div', { class: 'sp-art' }, icon('computer')),
             h('dl', null,
               h('dt', null, 'System:'),
-              h('dd', null, 'nogget OS', h('br'), 'Portfolio Edition', h('br'), 'Version 2026, Service Pack 1'),
+              h('dd', null, 'Nogget XP', h('br'), 'Portfolio Edition', h('br'), 'Version 2026, Service Pack 1'),
               h('dt', null, 'Registered to:'),
               h('dd', null, `${CONFIG.name} (${CONFIG.userName})`, h('br'), 'Computer Science, Sacramento State', h('br'), 'Expected graduation: Spring 2027'),
               h('dt', null, 'Computer:'),
@@ -1289,7 +1382,7 @@ const CONFIG = {
           input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
           setTimeout(() => input.focus(), 40);
           return h('div', { class: 'run-box' },
-            h('div', { class: 'dialog-body' }, icon('run'), h('p', { style: 'margin:0' }, 'Type the name of a program, folder, document, or Internet resource, and nogget OS will open it for you.')),
+            h('div', { class: 'dialog-body' }, icon('run'), h('p', { style: 'margin:0' }, 'Type the name of a program, folder, document, or Internet resource, and Nogget XP will open it for you.')),
             h('label', { class: 'run-line' }, h('span', null, 'Open:'), input, list),
             h('div', { class: 'dialog-actions right' },
               h('button', { type: 'button', class: 'xp-btn', onclick: go }, 'OK'),
@@ -1345,7 +1438,7 @@ const CONFIG = {
         open(/^https?:\/\//.test(raw.trim()) ? raw.trim() : 'https://' + raw.trim());
         return true;
       }
-      if (!quiet) dialog(raw.trim(), 'error', `Windows cannot find '${raw.trim()}'. Make sure you typed the name correctly, and then try again.\n\nType "help" to see what works.`);
+      if (!quiet) dialog(raw.trim(), 'error', `Nogget XP cannot find '${raw.trim()}'. Make sure you typed the name correctly, and then try again.\n\nType "help" to see what works.`);
       return false;
     }
     function hireMe() {
@@ -1366,12 +1459,12 @@ const CONFIG = {
           const box = h('div', { class: 'cmd' }, out, line);
           const print = (text) => { out.append(text + '\n'); box.scrollTop = box.scrollHeight; };
           const aboutText = () => (($('#about p') || {}).textContent || '').trim();
-          print('nogget OS [Version 2026.12]\n(C) Copyright 1999-2026 Bun Bytes.\n\nType "help" for a list of commands.\n');
+          print('Nogget XP [Version 2026.12]\n(C) Copyright 1999-2026 Bun Bytes.\n\nType "help" for a list of commands.\n');
           const CMDS = {
             help: () => print('DIR      list files\nTYPE     show a file, e.g. "type about_me.txt"\nWHOAMI   who is logged in\nVER      show the version\nCLS      clear the screen\nEXIT     close this window\n\nAnything you can type in Start > Run also works here.'),
             dir: () => print(' Volume in drive C is PORTFOLIO\n Directory of C:\\Documents and Settings\\Aya\n\n12/07/2026  04:20 PM    <DIR>          Projects\n12/07/2026  04:20 PM             1,337 about_me.txt\n12/07/2026  04:20 PM             2,048 resume.doc\n12/07/2026  04:20 PM            38,458 case_study.htm\n12/07/2026  04:20 PM                42 password.txt\n               4 File(s)\n               1 Dir(s)   plenty of free space'),
             whoami: () => print(`portfolio\\${CONFIG.username}`),
-            ver: () => print('\nnogget OS [Version 2026.12]\n'),
+            ver: () => print('\nNogget XP [Version 2026.12]\n'),
             cls: () => { out.textContent = ''; },
             exit: () => WM.close('cmd'),
           };
@@ -1651,8 +1744,8 @@ const CONFIG = {
           smItem('run', 'Run...', null, openRun),
           smItem('room', 'Back to the room', null, () => leave()))),
       h('div', { class: 'sm-foot' },
-        h('button', { type: 'button', onclick: () => { closeStart(); logOff(); } }, h('span', { class: 'ic logoff' }, '\u21AA'), 'Log Off'),
-        h('button', { type: 'button', onclick: () => { closeStart(); turnOffDialog(); } }, h('span', { class: 'ic off' }, '\u23FB'), 'Turn Off Computer')));
+        h('button', { type: 'button', onclick: () => { closeStart(); logOffDialog(); } }, pwrSquare('logoff'), 'Log Off'),
+        h('button', { type: 'button', onclick: () => { closeStart(); turnOffDialog(); } }, pwrSquare('off'), 'Turn Off Computer')));
 
     function openStart() {
       startMenu.hidden = false;
@@ -1672,39 +1765,104 @@ const CONFIG = {
     });
 
     // ---------- power ----------
-    function logOff() {
-      WM.closeAll();
+    // XP: the screen behind the Log Off / Turn Off box slowly drains to grey
+    let powerOverlay = null;
+    function closePowerDialog(keepGrey) {
+      if (!powerOverlay) return false;
+      powerOverlay.remove();
+      powerOverlay = null;
+      if (!keepGrey) Object.values(screens).forEach((s) => s.classList.remove('greyed'));
+      return true;
+    }
+    function powerDialog(title, choices) {
+      closePowerDialog();
+      closeStart();
+      const behind = screens[state];
+      if (behind) behind.classList.add('greyed');
+      const overlay = h('div', { class: 'turnoff', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+      const buttons = choices.map((c) => {
+        const b = h('button', { type: 'button', class: 'pw-choice' }, pwrSquare(c.kind), h('span', { class: 'pw-label' }, c.label));
+        b.addEventListener('click', () => {
+          if (c.keepGrey) {
+            // leave the screen grey for a beat, like XP did while it got going
+            closePowerDialog(true);
+            later(c.run, isReduced() ? 0 : 500);
+          } else {
+            closePowerDialog();
+            c.run();
+          }
+        });
+        return b;
+      });
+      const cancel = h('button', { type: 'button', class: 'xp-btn' }, 'Cancel');
+      cancel.addEventListener('click', () => closePowerDialog());
+      overlay.append(h('div', { class: 'turnoff-box' },
+        h('div', { class: 'turnoff-head' }, h('span', null, title), h('span', { class: 'turnoff-logo', html: ICON.start })),
+        h('div', { class: 'turnoff-mid' }, buttons),
+        h('div', { class: 'turnoff-foot' }, cancel)));
+      // keep Tab inside the box
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const items = [...buttons, cancel];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      });
+      osRoot.append(overlay);
+      powerOverlay = overlay;
+      setTimeout(() => (buttons[1] || cancel).focus(), 20);
+    }
+    function turnOffDialog() {
+      powerDialog('Turn off computer', [
+        { kind: 'standby', label: 'Stand By', run: () => leave() },
+        { kind: 'off', label: 'Turn Off', run: () => turnOff(), keepGrey: true },
+        { kind: 'restart', label: 'Restart', run: () => restart(), keepGrey: true },
+      ]);
+    }
+    function logOffDialog() {
+      powerDialog('Log Off Nogget XP', [
+        { kind: 'switch', label: 'Switch User', run: () => switchUser(), keepGrey: true },
+        { kind: 'logoff', label: 'Log Off', run: () => logOff(), keepGrey: true },
+      ]);
+    }
+    // Switch User: back to the welcome screen, but your windows stay open
+    function switchUser() {
+      closeStart();
       Helper.hide();
       showLogin();
     }
-    function turnOffDialog() {
-      const overlay = h('div', { class: 'turnoff', role: 'dialog', 'aria-label': 'Turn off computer' });
-      const choice = (label, sym, color, run) => {
-        const b = h('button', { type: 'button' }, h('span', { class: 'b', style: `background:${color}` }, sym), label);
-        b.addEventListener('click', () => { overlay.remove(); run(); });
-        return b;
-      };
-      const cancel = h('button', { type: 'button', class: 'xp-btn' }, 'Cancel');
-      cancel.addEventListener('click', () => overlay.remove());
-      overlay.append(h('div', { class: 'turnoff-box' },
-        h('div', { class: 'turnoff-head' }, 'Turn off computer'),
-        h('div', { class: 'turnoff-mid' },
-          choice('Stand By', '\u263E', '#d9a514', () => leave()),
-          choice('Turn Off', '\u23FB', '#c8381c', () => turnOff()),
-          choice('Restart', '\u21BB', '#3a9a3a', () => restart())),
-        h('div', { class: 'turnoff-foot' }, cancel)));
-      desktop.append(overlay);
-      setTimeout(() => cancel.focus(), 20);
+    // Log Off: "Logging off..." -> "Saving your settings..." -> welcome screen, windows closed
+    function logOff() {
+      clearTimers();
+      closeStart();
+      Helper.hide();
+      WM.closeAll();
+      firstDesktop = true;
+      show('login');
+      loginError.hidden = true;
+      if (isReduced()) { showLogin(); return; }
+      setLoginPhase('status', 'Logging off...');
+      later(() => setLoginPhase('status', 'Saving your settings...'), 1100);
+      later(showLogin, 2300);
     }
-    // Windows is shutting down -> "safe to turn off" -> the CRT picture collapses to a dot
-    function turnOff() {
+    // the blue "shutting down" screen, then black, then the CRT picture collapses to a dot
+    function powerDown(steps, then) {
+      const fromDesktop = state === 'desktop';
       clearTimers();
       WM.closeAll();
       Helper.hide();
       closeStart();
+      firstDesktop = true;
       show('shutdown');
       shutdown.classList.remove('safe');
-      $('.shut-msg', shutdown).textContent = 'Windows is shutting down...';
+      const msg = $('.shut-msg', shutdown);
+      const lines = fromDesktop ? ['Logging off...', 'Saving your settings...', ...steps] : steps;
+      msg.textContent = lines[0];
+      if (isReduced()) { later(then, 300); return; }
+      lines.slice(1).forEach((line, i) => later(() => { msg.textContent = line; }, 1000 * (i + 1)));
+      later(then, 1000 * lines.length + 200);
+    }
+    function turnOff() {
       const finish = () => {
         osRoot.classList.remove('crt-off');
         shutdown.classList.remove('safe');
@@ -1712,20 +1870,18 @@ const CONFIG = {
         leave(true);
         setRoomScreen('off');
       };
-      if (isReduced()) { later(finish, 300); return; }
-      later(() => { $('.shut-msg', shutdown).textContent = 'Saving your settings...'; }, 900);
-      later(() => shutdown.classList.add('safe'), 1800);
-      later(() => osRoot.classList.add('crt-off'), 3600);
-      later(finish, 4300);
+      powerDown(['Nogget XP is shutting down...'], () => {
+        if (isReduced()) { finish(); return; }
+        shutdown.classList.add('safe');
+        later(() => osRoot.classList.add('crt-off'), 1800);
+        later(finish, 2500);
+      });
     }
     function restart() {
-      clearTimers();
-      WM.closeAll();
-      Helper.hide();
-      show('shutdown');
-      shutdown.classList.remove('safe');
-      $('.shut-msg', shutdown).textContent = 'Restarting...';
-      later(startBoot, isReduced() ? 200 : 1300);
+      powerDown(['Nogget XP is restarting...'], () => {
+        shutdown.classList.add('safe', 'blank');
+        later(() => { shutdown.classList.remove('safe', 'blank'); startBoot(); }, isReduced() ? 0 : 900);
+      });
     }
 
     // ---------- blue screen ----------
@@ -1737,7 +1893,7 @@ const CONFIG = {
       Helper.hide();
       bsod.textContent = '';
       [
-        'A problem has been detected and nogget OS has been shut down to prevent damage to your portfolio.',
+        'A problem has been detected and Nogget XP has been shut down to prevent damage to your portfolio.',
         'RECYCLE_BIN_TOO_EMPTY',
         'If this is the first time you have seen this stop error screen, congratulations: you emptied the Recycle Bin. Someone has to.',
         'Technical information:',
@@ -1809,8 +1965,7 @@ const CONFIG = {
       if (state === 'bsod') { e.preventDefault(); WM.closeAll(); startBoot(); return; }
       if (e.key === 'Escape') {
         if (!startMenu.hidden) { closeStart(); startBtn.focus(); return; }
-        const t = $('.turnoff', desktop);
-        if (t) { t.remove(); return; }
+        if (closePowerDialog()) return;
         if (state === 'login' || state === 'desktop') leave();
       }
     });

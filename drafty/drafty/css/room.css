@@ -145,55 +145,88 @@ body.os-open { overflow: hidden; }
 .boot-bar i:nth-child(3) { animation-delay: 0.24s; }
 @keyframes bootBlocks { from { left: -36px; } to { left: 176px; } }
 
-/* ---------- login (Win7/XP mix) ---------- */
-.login {
-  display: grid; place-items: center;
+/* ---------- XP welcome screen (login, logging off, shutting down) ---------- */
+.xp-welcome { display: flex; flex-direction: column; color: #fff; background: #5a7edc; font-family: Tahoma, "Segoe UI", sans-serif; }
+.xp-top, .xp-foot { flex: none; position: relative; background: #00309c; }
+.xp-top { height: clamp(36px, 9vh, 78px); }
+.xp-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, #5a7edc 0%, #c4d4f7 25%, #fff 40%, #c4d4f7 60%, #5a7edc 100%); }
+.xp-foot { height: clamp(52px, 11vh, 86px); background: linear-gradient(#0a3cb0, #00309c 30%, #002a8a); }
+.xp-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #003399 0%, #f79e3d 30%, #fcc77e 50%, #f79e3d 70%, #003399 100%); }
+.xp-mid {
+  flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 20%, rgba(150, 220, 255, 0.55), transparent 55%),
-    radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.18), transparent 40%),
-    linear-gradient(#0d5aa7, #0a3f86 55%, #062a5c);
-  color: #fff;
+    repeating-conic-gradient(from 0deg at 50% 40%, rgba(255,255,255,0.075) 0deg 5deg, rgba(255,255,255,0) 5deg 12deg),
+    radial-gradient(ellipse 70% 60% at 50% 40%, #5d9cf0 0%, #2f6fd6 40%, #144aae 75%, #0b3790 100%);
 }
-.login-card { text-align: center; width: min(22rem, 90vw); }
+.xp-mid::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 30% 22% at 50% 40%, rgba(255,255,255,0.22), transparent 70%); }
+.xp-mid > * { position: relative; z-index: 1; }
+.xp-welcome [hidden] { display: none !important; }
+
+.login-card { text-align: center; width: min(26rem, 92vw); display: flex; flex-direction: column; align-items: center; }
 .avatar-frame {
-  width: 128px; height: 128px; margin: 0 auto 1rem; border-radius: 14px; padding: 8px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(255,255,255,0.12));
-  box-shadow: 0 6px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.6);
+  width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 10px; padding: 5px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.75), rgba(255,255,255,0.25));
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35), inset 0 1px 0 #fff;
 }
-.avatar-frame svg { width: 100%; height: 100%; border-radius: 8px; display: block; }
-.login h2 { font: 400 26px/1.2 "Segoe UI", Tahoma, sans-serif; margin: 0 0 0.9rem; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
-.login form { display: flex; gap: 6px; justify-content: center; align-items: center; }
+.avatar-frame svg { width: 100%; height: 100%; border-radius: 6px; display: block; image-rendering: pixelated; }
+.login h2 { font: 400 24px/1.2 "Segoe UI", Tahoma, sans-serif; margin: 0 0 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
+.login form { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.login-fields { display: flex; gap: 6px; }
 .login input[type="password"], .login input[type="text"] {
-  width: 13rem; padding: 6px 8px; border-radius: 3px; border: 1px solid #234; font: 14px "Segoe UI", Tahoma, sans-serif;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.25);
+  width: 12.5rem; max-width: 40vw; height: 26px; padding: 2px 7px; border-radius: 3px; color: #000; background: #fff;
+  border: 1px solid #00309c; font: 13px Tahoma, sans-serif;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.25);
 }
-.go-btn {
-  width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.7); cursor: pointer;
-  background: radial-gradient(circle at 40% 30%, #9fe0ff, #2d8fe0 60%, #11559b);
-  color: #fff; font-size: 18px; font-weight: 800; display: grid; place-items: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
-}
-.go-btn:hover { filter: brightness(1.15); }
-.login .msg { min-height: 2.6em; margin: 0.7rem 0 0; font-size: 13px; color: #dff1ff; }
-.login .msg.err { color: #ffe08a; }
+.login input[type="text"] { background: #eef2fb; }
+.login input:focus { outline: none; border-color: #f79e3d; box-shadow: 0 0 0 2px rgba(247,158,61,0.6), inset 1px 1px 2px rgba(0,0,0,0.25); }
+.login-hint { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.login .msg { margin: 0; font-size: 12px; color: #e3ecff; text-shadow: 0 1px 1px rgba(0,0,0,0.4); }
+.type-for-me { background: none; border: 0; padding: 2px 4px; color: #fff; font: 12px Tahoma, sans-serif; text-decoration: underline; cursor: pointer; text-shadow: 0 1px 1px rgba(0,0,0,0.4); }
+.type-for-me:hover { color: #ffd36b; }
+.type-for-me:focus-visible { outline: 1px dotted #fff; }
+.login-loading { margin: 4px 0 0; font: 14px Tahoma, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+.login-status { margin: 0; font: 24px "Segoe UI", Tahoma, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+.login-status.welcome { font: italic bold 64px/1 "Franklin Gothic Medium", "Trebuchet MS", Tahoma, sans-serif; letter-spacing: -1px; text-shadow: 2px 3px 6px rgba(0,0,0,0.45); animation: welcomeIn 0.6s ease-out; }
+@keyframes welcomeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .shake { animation: shake 0.35s; }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-.login-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; }
-.login-foot a, .login-foot button {
-  color: #fff; font: 13px Tahoma, sans-serif; text-decoration: none; background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; padding: 6px 10px; cursor: pointer;
-}
-.login-foot a:hover, .login-foot button:hover { background: rgba(255,255,255,0.25); }
-.login-foot .power { background: linear-gradient(#e0643f, #b8331b); border-color: #ffb39b; }
+
+.login-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; }
+.power-link { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px; color: #fff; font: 14px Tahoma, sans-serif; cursor: pointer; }
+.power-link:hover span:last-child { text-decoration: underline; }
+.power-link:focus-visible { outline: 1px dotted #fff; }
+.skip-plain { color: #dfe8ff; font: 12px Tahoma, sans-serif; text-decoration: underline; }
+.skip-plain:hover { color: #fff; }
+.login-brand { margin: 0; display: flex; align-items: center; gap: 6px; }
+.login-brand svg, .xp-logo svg { width: 22px; height: 22px; }
+.xp-logo-word { font: italic bold 18px "Franklin Gothic Medium", "Trebuchet MS", Tahoma, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+.xp-logo-word sup { font-size: 0.62em; color: #ff8a2a; margin-left: 2px; }
 .login-sticky {
-  position: absolute; right: 4%; top: 12%; width: 120px; padding: 12px 10px 10px;
+  position: absolute; right: 4%; top: 14%; width: 120px; padding: 12px 10px 10px; z-index: 2;
   background: #fff38a; color: #333; transform: rotate(6deg);
   font: 15px "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
   box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
 .login-sticky b { display: block; font-size: 20px; color: #c2306a; }
 .login-sticky::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #f2e26a; }
-.welcome-text { font: 300 40px/1 "Segoe UI", Tahoma, sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+
+/* XP colored power squares (login arrow, Turn Off, Restart, Log Off...) */
+.xp-pwr {
+  width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.55), inset -1px -1px 0 rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.35);
+}
+.xp-pwr svg { width: 72%; height: 72%; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.3)); }
+.xp-pwr.off { background: linear-gradient(160deg, #f3a183 0%, #e0532d 40%, #b8300f 100%); }
+.xp-pwr.restart, .xp-pwr.switch, .xp-pwr.go { background: linear-gradient(160deg, #a6e39a 0%, #4bae3e 40%, #2a7f22 100%); }
+.xp-pwr.standby { background: linear-gradient(160deg, #fbe08f 0%, #eab42a 40%, #bf8606 100%); }
+.xp-pwr.logoff { background: linear-gradient(160deg, #ffd08a 0%, #f39a1f 40%, #c8700a 100%); }
+button.xp-pwr { padding: 0; cursor: pointer; }
+button.xp-pwr:hover { filter: brightness(1.12); }
+button.xp-pwr:active { filter: brightness(0.92); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4); }
+button.xp-pwr:focus-visible { outline: 2px solid #f79e3d; outline-offset: 1px; }
+.go-btn.xp-pwr { width: 26px; height: 26px; }
 
 /* ---------- desktop ---------- */
 .desktop {
@@ -337,61 +370,76 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .mail-links { font: 12px Tahoma, sans-serif; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .mail-links a { color: #0b61ff; }
 
-/* xp style buttons inside windows/dialogs */
+/* xp style buttons inside windows/dialogs (Luna) */
 .xp-btn {
-  font: 12px Tahoma, sans-serif; min-width: 75px; padding: 4px 10px; border-radius: 3px; cursor: pointer; color: #000;
-  border: 1px solid #003c74; background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5);
+  font: 11px Tahoma, sans-serif; min-width: 75px; min-height: 23px; padding: 3px 10px; border-radius: 3px; cursor: pointer; color: #000;
+  border: 1px solid #003c74; background: linear-gradient(#fff 0%, #ecebe6 86%, #d6d0c5 100%);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.06);
 }
-.xp-btn:hover { box-shadow: inset 0 0 0 2px #f8b33b; }
-.xp-btn:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.xp-btn:hover { box-shadow: inset 0 1px 0 #fff0cf, inset 0 -2px 0 #e5a01a, inset 2px 0 0 #f9c95f, inset -2px 0 0 #f9c95f; }
+.xp-btn:focus-visible { outline: 1px dotted #000; outline-offset: -4px; box-shadow: inset 0 1px 0 #cee7ff, inset 0 -2px 0 #6982ee, inset 2px 0 0 #a9cafb, inset -2px 0 0 #a9cafb; }
+.xp-btn:active { background: linear-gradient(#e5e4de, #e3e2da 14%, #f3f3f1); box-shadow: none; }
 
 /* dialogs */
 .dialog-body { display: flex; gap: 12px; padding: 14px 16px 8px; font: 13px Tahoma, sans-serif; align-items: flex-start; }
 .dialog-body svg { width: 34px; height: 34px; flex: none; }
 .dialog-actions { display: flex; justify-content: center; gap: 8px; padding: 8px 12px 14px; }
 
-/* turn off dialog */
-.turnoff { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,0.45); z-index: 99990; }
-.turnoff-box { width: min(330px, 92vw); border-radius: 6px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.6); font: 13px Tahoma, sans-serif; }
-.turnoff-head { background: linear-gradient(#0a2b8f, #0f3fb8); color: #fff; padding: 12px 16px; font-size: 18px; }
-.turnoff-mid { background: linear-gradient(#6f8ee0, #a7bdf2); display: flex; justify-content: space-around; padding: 22px 8px; }
-.turnoff-mid button { background: none; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font: 12px Tahoma, sans-serif; text-shadow: 0 1px 2px #002; }
-.turnoff-mid button span.b { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; border: 1px solid #fff; font-size: 18px; }
-.turnoff-mid button:hover span.b { filter: brightness(1.2); }
-.turnoff-foot { background: linear-gradient(#0a2b8f, #0f3fb8); padding: 8px 12px; text-align: right; }
+/* Turn off computer / Log Off dialog: the XP box on top of a screen fading to grey */
+/* draining to grey takes a couple of seconds; Cancel snaps the color straight back */
+.os-screen.greyed { filter: grayscale(1) brightness(0.92); transition: filter 2.4s ease-in; }
+.turnoff { position: absolute; inset: 0; display: grid; place-items: center; z-index: 99990; animation: osIn 0.25s ease-out; }
+.turnoff-box { width: min(312px, 92vw); border: 1px solid #0a246a; box-shadow: 4px 6px 24px rgba(0,0,0,0.55); font: 11px Tahoma, sans-serif; }
+.turnoff-head { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 10px 0 12px; color: #fff; font: 19px "Franklin Gothic Medium", "Trebuchet MS", Arial, sans-serif; background: linear-gradient(#0a2f9e, #0c3aa8 50%, #0a2f96); border-bottom: 1px solid #5a7edc; }
+.turnoff-logo svg { width: 26px; height: 26px; display: block; }
+.turnoff-mid { display: flex; justify-content: space-evenly; padding: 26px 8px 22px; background: linear-gradient(100deg, #5c80de 0%, #7393e6 45%, #94adeb 80%, #a9bdf0 100%); }
+.pw-choice { background: none; border: 0; padding: 4px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font: 11px Tahoma, sans-serif; text-shadow: 0 1px 1px rgba(0,16,80,0.7); }
+.pw-choice .xp-pwr { width: 33px; height: 33px; }
+.pw-choice:hover .xp-pwr { filter: brightness(1.15); }
+.pw-choice:active .xp-pwr { filter: brightness(0.9); }
+.pw-choice:focus-visible { outline: 1px dotted #fff; outline-offset: 2px; }
+.turnoff-foot { display: flex; justify-content: flex-end; padding: 8px 12px; background: linear-gradient(#0a2f9e, #0a2f96); border-top: 1px solid #3159c4; }
 
-/* ---------- taskbar ---------- */
+/* ---------- taskbar (Luna blue) ---------- */
 .taskbar {
   position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: stretch; z-index: 99000;
-  background: linear-gradient(to bottom, #1f2f86 0, #3165c4 3%, #3682e5 6%, #4490e6 10%, #3883e5 12%, #2b71e0 15%, #2663da 18%, #235bd6 20%, #2258d5 23%, #2157d6 38%, #245ddb 54%, #2562df 86%, #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 98%);
+  background: linear-gradient(to bottom, #3168d5 0%, #4993e6 3%, #3a80e6 7%, #2b71e0 12%, #2663da 18%, #235bd6 22%, #2157d6 40%, #245ddb 55%, #2562df 85%, #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 100%);
+  border-top: 1px solid #0c3bb0;
 }
 .start-btn {
-  flex: none; display: flex; align-items: center; gap: 4px; padding: 0 18px 0 8px; margin-right: 8px; cursor: pointer; border: 0;
-  border-radius: 0 10px 10px 0; color: #fff; font: italic bold 18px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px 2px #1a3d0f;
-  background: linear-gradient(to bottom, #3c8f3c 0%, #5ab55a 8%, #4aa94a 40%, #3d993d 70%, #2f7d2f 100%);
-  box-shadow: inset -2px 0 4px rgba(0,0,0,0.3);
+  flex: none; display: flex; align-items: center; gap: 5px; padding: 0 22px 2px 9px; margin-right: 10px; cursor: pointer; border: 0;
+  border-radius: 0 12px 12px 0; color: #fff; font: italic bold 19px/1 "Franklin Gothic Medium", "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px 2px rgba(0,0,0,0.55);
+  background: linear-gradient(to bottom, #3c9a3c 0%, #6dcb6d 6%, #55b855 14%, #45a845 35%, #3f9f3f 60%, #379437 85%, #2a7a2a 100%);
+  box-shadow: inset -3px 0 4px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.45), 2px 0 3px rgba(0,0,0,0.3);
 }
-.start-btn:hover, .start-btn[aria-expanded="true"] { filter: brightness(1.1); }
-.start-btn svg { width: 22px; height: 22px; }
+.start-btn:hover { filter: brightness(1.08); }
+.start-btn[aria-expanded="true"], .start-btn:active { background: linear-gradient(to bottom, #2d7a2d 0%, #3a8f3a 20%, #2f832f 70%, #286f28 100%); box-shadow: inset 2px 2px 5px rgba(0,0,0,0.45); }
+.start-btn:focus-visible { outline: 1px dotted #fff; outline-offset: -4px; }
+.start-btn svg { width: 22px; height: 22px; filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.4)); }
 .tasks { flex: 1; display: flex; gap: 3px; align-items: center; min-width: 0; overflow: hidden; padding: 0 4px; }
 .task {
   flex: 0 1 160px; min-width: 40px; height: 24px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 3px; cursor: pointer;
-  border: 1px solid #1d4ec0; color: #fff; font: 12px Tahoma, sans-serif; text-align: left; overflow: hidden; white-space: nowrap;
-  background: linear-gradient(#3c81f3, #2f6fe6 50%, #2a63d8);
-  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3);
+  border: 1px solid #1c4cbd; color: #fff; font: 11px Tahoma, sans-serif; text-align: left; overflow: hidden; white-space: nowrap;
+  background: linear-gradient(#5096f7 0%, #3c81f3 8%, #3a7ef0 50%, #3476ea 100%);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 0 rgba(0,0,0,0.15);
 }
 .task span { overflow: hidden; text-overflow: ellipsis; }
 .task svg { width: 16px; height: 16px; flex: none; }
-.task.active { background: linear-gradient(#1e52b7, #1a4aa8); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5); }
-.task:hover { filter: brightness(1.1); }
+.task:hover { background: linear-gradient(#69aafb 0%, #53a1fb 8%, #4b95f6 50%, #448ef0 100%); }
+.task.active { background: linear-gradient(#1a4ab3, #1e52b7 40%, #1d4fb3); border-color: #10307e; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.55); font-weight: bold; }
 .tray {
-  flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #fff; font: 12px Tahoma, sans-serif;
+  flex: none; display: flex; align-items: center; gap: 9px; padding: 0 12px 0 14px; color: #fff; font: 11px Tahoma, sans-serif;
   background: linear-gradient(to bottom, #0c59b9 1%, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 19%, #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9 100%);
   border-left: 1px solid #1042af; box-shadow: inset 1px 0 1px #18bbff;
 }
 .tray a, .tray button { color: #fff; text-decoration: none; background: none; border: 0; cursor: pointer; font: inherit; padding: 0; display: flex; align-items: center; gap: 4px; }
 .tray a:hover, .tray button:hover { text-decoration: underline; }
 .tray svg { width: 16px; height: 16px; }
+.tray-ic { display: flex; align-items: center; }
+.tray .clock { margin-left: 2px; }
+.desktop.arriving .icons { animation: deskIn 0.45s 0.75s ease-out both; }
+.desktop.arriving .taskbar { animation: deskIn 0.35s 0.3s ease-out both; }
+@keyframes deskIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- start menu ---------- */
 .start-menu {
@@ -437,9 +485,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 }
 .sm-foot button { display: flex; align-items: center; gap: 5px; background: none; border: 0; color: #fff; cursor: pointer; font: 12px Tahoma, sans-serif; padding: 2px 4px; }
 .sm-foot button:hover { filter: brightness(1.2); text-decoration: underline; }
-.sm-foot .ic { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #fff; display: grid; place-items: center; font-weight: bold; }
-.sm-foot .ic.off { background: linear-gradient(#e0643f, #b8331b); }
-.sm-foot .ic.logoff { background: linear-gradient(#f7c544, #d99212); }
+.sm-foot .xp-pwr { width: 22px; height: 22px; }
 
 /* ---------- minesweeper ---------- */
 .mines { padding: 6px; background: #c0c0c0; display: inline-block; border: 3px solid; border-color: #fff #7b7b7b #7b7b7b #fff; }
@@ -482,9 +528,11 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 /* ---------- BSOD / shutdown ---------- */
 .bsod { background: #0000aa; color: #fff; font: 16px/1.45 "Lucida Console", "Courier New", ui-monospace, monospace; padding: 4vh 5vw; cursor: pointer; overflow: auto; }
 .bsod p { margin: 0 0 1.1em; max-width: 60rem; }
-.shutdown { display: grid; place-items: center; color: #fff; text-align: center; font: 20px Tahoma, sans-serif;
-  background: linear-gradient(#5a7edc, #0a3f9a 40%, #082f78); }
-.shutdown .boot-word { font-size: 38px; }
+.shut-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.xp-logo { display: flex; align-items: center; gap: 10px; }
+.xp-logo svg { width: 44px; height: 44px; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.4)); }
+.xp-logo .xp-logo-word { font-size: 44px; letter-spacing: -1px; }
+.shut-msg { margin: 0; font: 20px "Segoe UI", Tahoma, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 
 /* ---------- konami: falling stars ---------- */
 .starfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 97000; }
@@ -515,12 +563,6 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .boot-logo { gap: 1.4rem; }
 
 /* ---------- login: user name + password, error box ---------- */
-.login-fields { display: flex; flex-direction: column; gap: 6px; }
-.login .go-btn { align-self: flex-end; }
-.go-btn svg { width: 18px; height: 18px; }
-.login-brand { margin: 0; font: italic 800 20px "Trebuchet MS", Tahoma, sans-serif; color: rgba(255,255,255,0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-.login-brand span { color: #ff8a2a; }
-.login-brand small { font: 400 12px Tahoma, sans-serif; font-style: normal; color: #cfe3ff; }
 .login-error {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, 92vw); z-index: 5;
   background: #ece9d8; color: #000; border: 3px solid #0831d9; border-top: 0; border-radius: 8px 8px 0 0;
@@ -622,10 +664,11 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .cmd-line input { flex: 1; min-width: 2ch; background: transparent; border: 0; outline: none; color: #c0c0c0; font: inherit; padding: 0; caret-color: #c0c0c0; }
 
 /* shutdown: "It's now safe to turn off your computer", then the picture collapses */
-.shutdown .safe-msg { display: none; margin: 0; font: bold 26px/1.4 "Lucida Console", Tahoma, sans-serif; color: #ff9a1f; text-align: center; }
+.shutdown .safe-msg { display: none; position: absolute; inset: 0; margin: 0; place-content: center; font: bold 26px/1.4 "Lucida Console", Tahoma, sans-serif; color: #ff9a1f; text-align: center; }
 .shutdown.safe { background: #000; }
-.shutdown.safe .shut-inner { display: none; }
-.shutdown.safe .safe-msg { display: block; }
+.shutdown.safe > .xp-top, .shutdown.safe > .xp-mid, .shutdown.safe > .xp-foot { display: none; }
+.shutdown.safe .safe-msg { display: grid; }
+.shutdown.safe.blank .safe-msg { display: none; }
 .os.crt-off { animation: crtOff 0.65s cubic-bezier(0.6, 0, 0.9, 0.4) forwards; background: #000; }
 .os.crt-off::before { content: ""; position: absolute; inset: 0; background: #fff; z-index: 99999; animation: crtFlash 0.65s forwards; }
 @keyframes crtOff {
@@ -642,6 +685,12 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
   /* simpler room on phones: fewer props, smaller glow */
   #wall-notes, #shelf, #poster-fish, #layer-front, #cds, .lava-glow { display: none; }
   .login-foot .login-brand { display: none; }
+  .login-foot { padding: 0 10px; }
+  .power-link span:last-child { display: none; }
+  .login-fields { flex-direction: column; }
+  .login input[type="password"], .login input[type="text"] { max-width: 60vw; }
+  .login-status.welcome { font-size: 44px; }
+  .xp-logo .xp-logo-word { font-size: 32px; }
   .sysprops { flex-direction: column; }
   .sp-art svg { width: 56px; height: 56px; }
   .ar-side { display: none; }
@@ -665,6 +714,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
   .scene .layer, .scene.zooming, .glow, .skip-room, .nameplate { transition: none !important; }
   .cursor, .boot-bar i, .nugget .eyes, .room.party .string-lights circle, .lava-blobs .blob, .lava-glow, .pg-fly { animation: none !important; }
   .os.crt-off, .os.crt-off::before { animation: none !important; }
-  .os.fade-in, .shake, .helper.bounce .nugget { animation: none !important; }
+  .os.fade-in, .shake, .helper.bounce .nugget, .turnoff, .login-status.welcome, .desktop.arriving .icons, .desktop.arriving .taskbar { animation: none !important; }
+  .os-screen { transition: none !important; }
   .starfall { display: none; }
 }

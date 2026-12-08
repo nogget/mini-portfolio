@@ -2,7 +2,7 @@
 
 My portfolio site, live at **https://nogget.github.io/**.
 
-It opens in a late-90s bedroom at night, lit mostly by the monitor. Click the beige CRT on the desk and the camera zooms into the screen: BIOS text, a "Starting Windows" bar, a log-in screen (the password is on the sticky note), and then an XP-style desktop with my resume, projects, My Computer, Control Panel, Internet Explorer, Minesweeper, and a few secrets. On phones it skips the room and opens straight to the desktop. If you just want to read, the **Skip to plain portfolio** link on the first screen goes to a normal HTML version of the same content.
+It opens in a late-90s bedroom at night, lit mostly by the monitor. Click the beige CRT on the desk and the camera zooms into the screen: BIOS text, a "Starting Nogget XP" bar, an XP-style welcome screen (the password is on the sticky note), and then an XP-style desktop with my resume, projects, My Computer, Control Panel, Internet Explorer, Minesweeper, and a few secrets. On phones it skips the room and opens straight to the desktop. If you just want to read, the **Skip to plain portfolio** link on the first screen goes to a normal HTML version of the same content.
 
 - Featured case study: [Cougar Electric: technician map and work forms](https://nogget.github.io/projects/cougar-electric.html)
 - Plain portfolio: [nogget.github.io/#recruiter](https://nogget.github.io/#recruiter)
