@@ -30,14 +30,19 @@ const CONFIG = {
   pairplayCode: 'https://github.com/nogget/mini-portfolio/tree/main/code/pairplay',
   pairplayZip: 'downloads/pairplay-source.zip',
 
-  // Google Calendars the wall calendar in the room opens, shown together in one view.
-  // Add or remove entries to change which calendars appear; color is the event color.
-  // Visitors only see a calendar if it is public: Google Calendar > Settings > the calendar >
-  // "Make available to public" (pick "See only free/busy" to hide event names).
-  calendars: [
-    { id: 'xnogget@gmail.com', name: 'RATS', color: '#039BE5' },
-    { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'Holidays in United States', color: '#0B8043' },
+  // Date/Time Properties (click the wall calendar) shows events from these PUBLIC
+  // Google Calendars only. Never list a personal calendar here: anything listed is
+  // readable by visitors. To show your own events, make a separate calendar just for
+  // the portfolio, set it to public, and add its "Calendar ID" below.
+  publicCalendars: [
+    { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'US Holidays', color: '#0B8043' },
   ],
+  // A Google API key restricted to the Calendar API and your site's address.
+  // Without one, the calendar shows built-in US holidays.
+  googleApiKey: '',
+  // "Book a Meeting": a booking page (for example a Google Calendar appointment
+  // schedule link). Without one, the button opens a ready-to-send email instead.
+  bookingUrl: '',
   calendarTimeZone: 'America/Los_Angeles',
 };
 
@@ -339,7 +344,7 @@ const CONFIG = {
   let suppressClick = false;
   room.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse') return;
-    if (event.target.closest('.nameplate, .skip-room, .tilt-btn')) return;
+    if (event.target.closest('.nameplate, .skip-room, .tilt-btn, .rw, .np-reopen')) return;
     drag = { x: event.clientX, y: event.clientY, panX: VIEW.panX, moved: false };
   });
   room.addEventListener('pointermove', (event) => {
@@ -446,6 +451,439 @@ const CONFIG = {
     }
   });
   fitViewBox();
+
+  // =========================================================================
+  // Settings: Control Panel > Customize. Saved in this browser (localStorage).
+  // =========================================================================
+  // Mouse pointer trails, the classic Windows 98 mouse setting
+  const Trails = (function () {
+    const ARROW = '<svg viewBox="0 0 12 19"><path d="M.5.5v15.5l3.8-3.7 2.6 6 2.1-.9-2.6-6h5.3z" fill="#fff" stroke="#000"/></svg>';
+    let dots = [];
+    let pts = [];
+    let raf = null;
+    let idle = 0;
+    function move(e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      pts.unshift([e.clientX, e.clientY]);
+      pts.length = Math.min(pts.length, 24);
+      idle = 0;
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    function draw() {
+      idle += 1;
+      dots.forEach((d, i) => {
+        const p = pts[(i + 1) * 3];
+        if (p) { d.style.transform = `translate(${p[0]}px, ${p[1]}px)`; d.style.opacity = String(0.6 - i * 0.1); } else d.style.opacity = '0';
+      });
+      if (idle > 45) { pts = []; dots.forEach((d) => { d.style.opacity = '0'; }); raf = null; return; }
+      if (pts.length) { pts.unshift(pts[0]); pts.length = Math.min(pts.length, 24); }
+      raf = requestAnimationFrame(draw);
+    }
+    function set(on) {
+      if (on && !dots.length) {
+        dots = [0, 1, 2, 3, 4].map(() => { const d = h('span', { class: 'mouse-trail', 'aria-hidden': 'true', html: ARROW }); document.body.append(d); return d; });
+        window.addEventListener('pointermove', move, { passive: true });
+      } else if (!on && dots.length) {
+        window.removeEventListener('pointermove', move);
+        dots.forEach((d) => d.remove());
+        dots = []; pts = [];
+      }
+    }
+    return { set };
+  })();
+
+  const Settings = (function () {
+    const KEY = 'nogget-settings';
+    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false };
+    const data = { ...DEFAULTS };
+    try { Object.assign(data, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* ignore */ }
+    const subs = [];
+    function apply() {
+      const r = document.documentElement;
+      r.classList.toggle('fx-no-crt', !data.crt);
+      r.classList.toggle('fx-no-ambience', !data.ambience);
+      Trails.set(!!data.trails);
+    }
+    function set(patch) {
+      Object.assign(data, patch);
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+      apply();
+      subs.forEach((fn) => fn(data));
+    }
+    apply();
+    return {
+      get: (k) => data[k],
+      all: () => ({ ...data }),
+      set,
+      reset: () => set({ ...DEFAULTS }),
+      on: (fn) => subs.push(fn),
+      DEFAULTS,
+    };
+  })();
+
+  // =========================================================================
+  // Windows that open over the room (Date/Time, sticky notes): Windows 98 style,
+  // draggable by the title bar (or with arrow keys on it), Esc or X to close
+  // =========================================================================
+  // drag `el` by `handle`, kept inside `box`; arrow keys move it when the handle has focus
+  function dragWithin(el, handle, box, onEnd) {
+    let st = null;
+    const place = (x, y) => {
+      const maxX = Math.max(0, box.clientWidth - el.offsetWidth);
+      const maxY = Math.max(0, box.clientHeight - el.offsetHeight);
+      el.style.left = Math.round(Math.max(0, Math.min(maxX, x))) + 'px';
+      el.style.top = Math.round(Math.max(0, Math.min(maxY, y))) + 'px';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    };
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button, a, input, select')) return;
+      const r = el.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      st = { dx: e.clientX - r.left, dy: e.clientY - r.top, b };
+      place(r.left - b.left, r.top - b.top);
+      handle.setPointerCapture(e.pointerId);
+      el.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (!st) return;
+      place(e.clientX - st.b.left - st.dx, e.clientY - st.b.top - st.dy);
+    });
+    const end = () => {
+      if (!st) return;
+      st = null;
+      el.classList.remove('is-dragging');
+      if (onEnd) onEnd();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 40 : 10;
+      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      place(el.offsetLeft + d[0], el.offsetTop + d[1]);
+      if (onEnd) onEnd();
+    });
+    return { place };
+  }
+
+  const RoomWin = (function () {
+    const open = new Map();
+    let z = 10;
+    const front = (el) => { z += 1; el.style.zIndex = String(z); };
+    function close(id) {
+      const w = open.get(id);
+      if (!w) return;
+      open.delete(id);
+      w.el.remove();
+      if (w.onClose) w.onClose();
+      if (w.returnTo && w.returnTo.isConnected && typeof w.returnTo.focus === 'function') w.returnTo.focus({ preventScroll: true });
+    }
+    function show(id, opts) {
+      const host = $('#room');
+      if (open.has(id)) { const w = open.get(id); front(w.el); w.el.focus({ preventScroll: true }); return w; }
+      const x = h('button', { type: 'button', class: 'rw-x', 'aria-label': 'Close' }, '✕');
+      const bar = h('div', { class: 'rw-title', tabindex: '0', 'aria-label': `${opts.title}. Use the arrow keys to move this window.` },
+        opts.icon ? h('span', { class: 'rw-ic', 'aria-hidden': 'true', html: opts.icon }) : null,
+        h('span', { class: 'rw-t' }, opts.title), x);
+      const body = h('div', { class: 'rw-body' });
+      const el = h('section', { class: 'rw ' + (opts.className || ''), role: 'dialog', 'aria-label': opts.title, tabindex: '-1' }, bar, body);
+      el.style.width = `min(${opts.width || 420}px, calc(100% - 16px))`;
+      const rec = { el, onClose: opts.onClose, returnTo: document.activeElement };
+      open.set(id, rec);
+      body.append(opts.build(() => close(id)));
+      host.append(el);
+      const drag = dragWithin(el, bar, host);
+      const n = open.size - 1;
+      drag.place((host.clientWidth - el.offsetWidth) / 2 + n * 24, Math.max(12, (host.clientHeight - el.offsetHeight) / 2 - 20) + n * 24);
+      x.addEventListener('click', () => close(id));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(id); } });
+      el.addEventListener('pointerdown', () => front(el));
+      front(el);
+      el.focus({ preventScroll: true });
+      return rec;
+    }
+    // keep windows on screen when the room changes size
+    window.addEventListener('resize', () => open.forEach((w) => {
+      const host = w.el.parentNode;
+      if (!host) return;
+      w.el.style.left = Math.max(0, Math.min(host.clientWidth - w.el.offsetWidth, w.el.offsetLeft)) + 'px';
+      w.el.style.top = Math.max(0, Math.min(host.clientHeight - w.el.offsetHeight, w.el.offsetTop)) + 'px';
+    }));
+    return { show, close, isOpen: (id) => open.has(id) };
+  })();
+
+  // a polite live region for things that happen in the room (fish fed, water logged...)
+  const roomSay = (function () {
+    let region = null;
+    return (text) => {
+      if (!region) { region = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' }); document.body.append(region); }
+      region.textContent = '';
+      setTimeout(() => { region.textContent = text; }, 30);
+    };
+  })();
+
+  // =========================================================================
+  // Public calendar events for the Date/Time app. Only the PUBLIC calendars in
+  // CONFIG.publicCalendars are read, never a personal calendar. Without an API key
+  // (or if Google can't be reached) it falls back to built-in US holidays.
+  // =========================================================================
+  const PublicCal = (function () {
+    const cache = new Map();
+    const pad = (n) => String(n).padStart(2, '0');
+    const key = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    // day of month of the nth weekday (n = -1 for the last one)
+    function nth(y, m, dow, n) {
+      if (n > 0) return 1 + ((dow - new Date(y, m, 1).getDay() + 7) % 7) + (n - 1) * 7;
+      const last = new Date(y, m + 1, 0);
+      return last.getDate() - ((last.getDay() - dow + 7) % 7);
+    }
+    function builtIn(y, m) {
+      const list = [
+        [0, 1, 'New Year’s Day'], [0, nth(y, 0, 1, 3), 'Martin Luther King Jr. Day'],
+        [1, 14, 'Valentine’s Day'], [1, nth(y, 1, 1, 3), 'Presidents’ Day'],
+        [4, nth(y, 4, 1, -1), 'Memorial Day'], [5, 19, 'Juneteenth'], [6, 4, 'Independence Day'],
+        [8, nth(y, 8, 1, 1), 'Labor Day'], [9, nth(y, 9, 1, 2), 'Indigenous Peoples’ Day'],
+        [9, 31, 'Halloween'], [10, 11, 'Veterans Day'], [10, nth(y, 10, 4, 4), 'Thanksgiving'],
+        [11, 24, 'Christmas Eve'], [11, 25, 'Christmas Day'], [11, 31, 'New Year’s Eve'],
+      ];
+      return list.filter(([mm]) => mm === m).sort((a, b) => a[1] - b[1])
+        .map(([mm, d, title]) => ({ date: key(y, mm, d), title, time: '', cal: 'US Holidays', color: '#0B8043' }));
+    }
+    function month(y, m) {
+      const k = `${y}-${m}`;
+      if (cache.has(k)) return cache.get(k);
+      const cals = (CONFIG.publicCalendars || []).filter((c) => c && c.id);
+      const tz = CONFIG.calendarTimeZone || 'America/Los_Angeles';
+      let p;
+      if (!CONFIG.googleApiKey || !cals.length || !window.fetch) {
+        p = Promise.resolve(builtIn(y, m));
+      } else {
+        const dayIn = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+        const min = new Date(Date.UTC(y, m, 1) - 864e5).toISOString();
+        const max = new Date(Date.UTC(y, m + 1, 1) + 864e5).toISOString();
+        p = Promise.all(cals.map((c) => fetch('https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(c.id) + '/events?' + new URLSearchParams({
+          key: CONFIG.googleApiKey, timeMin: min, timeMax: max, singleEvents: 'true', orderBy: 'startTime', maxResults: '100', timeZone: tz,
+        }))
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+          .then((d) => (d.items || []).map((ev) => {
+            const s = ev.start || {};
+            return {
+              date: s.date || dayIn(s.dateTime),
+              time: s.dateTime ? new Date(s.dateTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }) : '',
+              title: ev.summary || 'Busy', cal: c.name, color: c.color,
+            };
+          }))))
+          .then((lists) => lists.flat().filter((e) => e.date.startsWith(`${y}-${pad(m + 1)}`)).sort((a, b) => a.date.localeCompare(b.date)))
+          .catch(() => builtIn(y, m));
+      }
+      cache.set(k, p);
+      return p;
+    }
+    return { month, key };
+  })();
+
+  // "Book a Meeting": the booking page if one is set, otherwise a ready-to-send email
+  function bookMeeting() {
+    if (CONFIG.bookingUrl) { window.open(CONFIG.bookingUrl, '_blank', 'noopener'); return; }
+    const subject = 'Meeting request: let’s talk';
+    const body = `Hi ${CONFIG.name},\n\nI came across your portfolio and would like to set up a time to talk.\n\nA few times that work for me (with time zone):\n- \n- \n\nThanks!`;
+    window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  const CLOCK_ICON = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#000"/><path d="M8 3.5V8l3 2" fill="none" stroke="#000" stroke-width="1.4"/></svg>';
+
+  // =========================================================================
+  // Date/Time Properties, Windows 98 style: month and year pickers, the month grid,
+  // an analog clock, public calendar events and a Book a Meeting button.
+  // Used by the wall calendar in the room and by Control Panel on the desktop.
+  // =========================================================================
+  function buildDateTime(close) {
+    const today = new Date();
+    let view = { y: today.getFullYear(), m: today.getMonth() };
+    let sel = { y: view.y, m: view.m, d: today.getDate() };
+    let events = [];
+    const tz = CONFIG.calendarTimeZone || 'America/Los_Angeles';
+    const MONTHS = Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' }));
+    const btn = (label, attrs) => h('button', Object.assign({ type: 'button', class: 'b98' }, attrs || {}), label);
+
+    // ----- Date group -----
+    const monthSel = h('select', { class: 'f98', 'aria-label': 'Month' }, ...MONTHS.map((n, i) => h('option', { value: String(i) }, n)));
+    const yearIn = h('input', { class: 'f98 dt-year', type: 'number', min: '1980', max: '2099', 'aria-label': 'Year' });
+    const prev = btn('◀', { class: 'b98 b98-sm', 'aria-label': 'Previous month' });
+    const next = btn('▶', { class: 'b98 b98-sm', 'aria-label': 'Next month' });
+    const grid = h('div', { class: 'dt-grid', role: 'group', 'aria-label': 'Days of the month' });
+    // ----- Events -----
+    const evHead = h('p', { class: 'dt-ev-h' });
+    const evList = h('ul', { class: 'dt-ev f98' });
+    const evLive = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+
+    function render(focusSel) {
+      monthSel.value = String(view.m);
+      yearIn.value = String(view.y);
+      grid.textContent = '';
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d) => grid.append(h('span', { class: 'dt-dow', 'aria-hidden': 'true' }, d)));
+      const first = new Date(view.y, view.m, 1).getDay();
+      const days = new Date(view.y, view.m + 1, 0).getDate();
+      if (sel.y !== view.y || sel.m !== view.m) sel = { y: view.y, m: view.m, d: Math.min(sel.d, days) };
+      for (let i = 0; i < first; i += 1) grid.append(h('span'));
+      const has = new Set(events.map((e) => Number(e.date.slice(8, 10))));
+      for (let d = 1; d <= days; d += 1) {
+        const isToday = view.y === today.getFullYear() && view.m === today.getMonth() && d === today.getDate();
+        const isSel = d === sel.d;
+        const label = new Date(view.y, view.m, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+          + (isToday ? ', today' : '') + (has.has(d) ? ', has events' : '');
+        const b = h('button', {
+          type: 'button', class: 'dt-day' + (isSel ? ' sel' : '') + (isToday ? ' today' : '') + (has.has(d) ? ' has-ev' : ''),
+          'aria-pressed': String(isSel), 'aria-label': label, tabindex: isSel ? '0' : '-1', 'data-d': String(d),
+        }, String(d));
+        b.addEventListener('click', () => { sel.d = d; render(true); });
+        grid.append(b);
+      }
+      renderEvents();
+      if (focusSel) { const s = $('.dt-day.sel', grid); if (s) s.focus(); }
+    }
+    function renderEvents() {
+      evList.textContent = '';
+      const dayKey = PublicCal.key(sel.y, sel.m, sel.d);
+      const dayEvents = events.filter((e) => e.date === dayKey);
+      const list = dayEvents.length ? dayEvents : events;
+      const dayName = new Date(sel.y, sel.m, sel.d).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      evHead.textContent = dayEvents.length ? `On ${dayName}:` : (events.length ? `In ${MONTHS[view.m]}:` : `Nothing on the public calendar in ${MONTHS[view.m]}.`);
+      list.slice(0, 6).forEach((e) => {
+        const [yy, mm, dd] = e.date.split('-').map(Number);
+        evList.append(h('li', null,
+          h('i', { style: `background:${e.color || '#0B8043'}`, 'aria-hidden': 'true' }),
+          h('b', null, new Date(yy, mm - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })),
+          ' ', e.time ? e.time + ' · ' : '', e.title));
+      });
+      evLive.textContent = evHead.textContent + ' ' + list.slice(0, 6).map((e) => e.title).join(', ');
+    }
+    function load() {
+      const want = `${view.y}-${view.m}`;
+      evHead.textContent = 'Loading events...';
+      PublicCal.month(view.y, view.m).then((list) => {
+        if (want !== `${view.y}-${view.m}`) return;
+        events = list;
+        const focused = grid.contains(document.activeElement);
+        render(focused);
+      });
+    }
+    function goMonth(delta, day) {
+      const d = new Date(view.y, view.m + delta, 1);
+      view = { y: d.getFullYear(), m: d.getMonth() };
+      sel = { y: view.y, m: view.m, d: day || 1 };
+      events = [];
+      render();
+      load();
+    }
+    prev.addEventListener('click', () => goMonth(-1));
+    next.addEventListener('click', () => goMonth(1));
+    monthSel.addEventListener('change', () => { view.m = Number(monthSel.value); sel = { y: view.y, m: view.m, d: 1 }; events = []; render(); load(); });
+    yearIn.addEventListener('change', () => {
+      const y = parseInt(yearIn.value, 10);
+      if (y >= 1980 && y <= 2099) { view.y = y; sel = { y, m: view.m, d: 1 }; events = []; render(); load(); } else yearIn.value = String(view.y);
+    });
+    // arrow keys move the selected day, crossing into the next or previous month
+    grid.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!step && e.key !== 'PageUp' && e.key !== 'PageDown') return;
+      e.preventDefault();
+      if (e.key === 'PageUp' || e.key === 'PageDown') { goMonth(e.key === 'PageUp' ? -1 : 1); const s = $('.dt-day.sel', grid); if (s) s.focus(); return; }
+      const t = new Date(sel.y, sel.m, sel.d + step);
+      if (t.getMonth() !== view.m || t.getFullYear() !== view.y) {
+        view = { y: t.getFullYear(), m: t.getMonth() };
+        sel = { y: view.y, m: view.m, d: t.getDate() };
+        events = []; render(true); load();
+      } else { sel.d = t.getDate(); render(true); }
+    });
+
+    // ----- Time group: analog clock and the digital time -----
+    let ticks = '';
+    for (let i = 0; i < 60; i += 1) {
+      const a = (i * 6 * Math.PI) / 180;
+      const big = i % 5 === 0;
+      const r1 = big ? 38 : 41;
+      ticks += big
+        ? `<rect x="${(50 + Math.sin(a) * 40 - 2).toFixed(1)}" y="${(50 - Math.cos(a) * 40 - 2).toFixed(1)}" width="4" height="4" fill="#000080"/>`
+        : `<circle cx="${(50 + Math.sin(a) * r1).toFixed(1)}" cy="${(50 - Math.cos(a) * r1).toFixed(1)}" r="0.9" fill="#008080"/>`;
+    }
+    const face = h('div', { class: 'dt-clock', role: 'img', 'aria-label': 'Analog clock', html:
+      `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#d4d0c8"/>${ticks}`
+      + '<path class="dt-h" d="M50 50 L50 27" stroke="#000" stroke-width="4.5" stroke-linecap="square"/>'
+      + '<path class="dt-m" d="M50 50 L50 15" stroke="#000" stroke-width="3" stroke-linecap="square"/>'
+      + '<path class="dt-s" d="M50 56 L50 12" stroke="#000" stroke-width="1"/>'
+      + '<circle cx="50" cy="50" r="2.4" fill="#000"/></svg>' });
+    const digital = h('input', { class: 'f98 dt-time', type: 'text', readonly: true, 'aria-label': 'Current time' });
+    const ayaNow = h('p', { class: 'dt-aya' });
+    const visitorZone = (() => {
+      try {
+        const p = new Intl.DateTimeFormat('en-US', { timeZoneName: 'long' }).formatToParts(new Date());
+        return (p.find((x) => x.type === 'timeZoneName') || {}).value || Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch (e) { return 'your time zone'; }
+    })();
+    let mounted = false;
+    const tick = () => {
+      if (mounted && !wrap.isConnected) { clearInterval(timer); return; }
+      mounted = mounted || wrap.isConnected;
+      const n = new Date();
+      const s = n.getSeconds();
+      const m = n.getMinutes() + s / 60;
+      const hr = (n.getHours() % 12) + m / 60;
+      $('.dt-h', face).setAttribute('transform', `rotate(${hr * 30} 50 50)`);
+      $('.dt-m', face).setAttribute('transform', `rotate(${m * 6} 50 50)`);
+      $('.dt-s', face).setAttribute('transform', `rotate(${s * 6} 50 50)`);
+      const h24 = !!Settings.get('clock24');
+      digital.value = n.toLocaleTimeString('en-US', { hour12: !h24, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+      ayaNow.textContent = `In Sacramento, CA it’s ${n.toLocaleTimeString('en-US', { timeZone: tz, hour12: !h24, hour: 'numeric', minute: '2-digit' })}.`;
+    };
+    const timer = setInterval(tick, 1000);
+
+    // ----- Time Zone tab -----
+    const tzPanel = h('div', { class: 'dt-tz', hidden: true },
+      h('div', { class: 'g98' }, h('span', { class: 'g98-l' }, 'Your time zone'),
+        h('p', null, visitorZone),
+        ayaNow),
+      h('div', { class: 'dt-map', 'aria-hidden': 'true', html: '<svg viewBox="0 0 200 80"><rect width="200" height="80" fill="#008080"/><path d="M20 22c8-6 22-8 30-2s4 14 12 18-2 16-12 18-14-6-20-14-18-14-10-20zM70 14c10-4 30-2 38 4s4 12 14 12 16 8 10 16-20 6-28 2-20-6-26-14-18-16-8-20zM132 20c12-4 30 0 40 8s6 18-4 22-18 0-26-4-24-8-24-14 2-10 14-12zM150 54c6-2 14 0 16 4s-4 8-10 8-10-4-6-12z" fill="#00a800"/><rect x="26" y="0" width="16" height="80" fill="#ffff00" opacity=".35"/><circle cx="33" cy="36" r="2.2" fill="#c2306a"/></svg>' }));
+
+    // ----- Date & Time tab -----
+    const dtPanel = h('div', { class: 'dt-main' },
+      h('div', { class: 'g98 dt-date' }, h('span', { class: 'g98-l' }, 'Date'),
+        h('div', { class: 'dt-nav' }, prev, monthSel, yearIn, next),
+        grid),
+      h('div', { class: 'g98 dt-timebox' }, h('span', { class: 'g98-l' }, 'Time'), face, digital),
+      h('div', { class: 'g98 dt-events' }, h('span', { class: 'g98-l' }, 'Public calendar'), evHead, evList, evLive));
+
+    const tabA = h('button', { type: 'button', class: 't98 on', role: 'tab', 'aria-selected': 'true' }, 'Date & Time');
+    const tabB = h('button', { type: 'button', class: 't98', role: 'tab', 'aria-selected': 'false' }, 'Time Zone');
+    const showTab = (a) => {
+      tabA.classList.toggle('on', a); tabB.classList.toggle('on', !a);
+      tabA.setAttribute('aria-selected', String(a)); tabB.setAttribute('aria-selected', String(!a));
+      dtPanel.hidden = !a; tzPanel.hidden = a;
+    };
+    tabA.addEventListener('click', () => showTab(true));
+    tabB.addEventListener('click', () => showTab(false));
+
+    const book = btn('Book a Meeting', { class: 'b98 dt-book' });
+    book.addEventListener('click', bookMeeting);
+    const ok = btn('OK');
+    const cancel = btn('Cancel');
+    const apply = btn('Apply', { disabled: true });
+    ok.addEventListener('click', close);
+    cancel.addEventListener('click', close);
+
+    const wrap = h('div', { class: 'dt98' },
+      h('div', { class: 't98-row', role: 'tablist' }, tabA, tabB),
+      h('div', { class: 't98-body' }, dtPanel, tzPanel),
+      h('p', { class: 'dt-zone' }, 'Current time zone: ' + visitorZone),
+      h('div', { class: 'dt-actions' }, book, h('span', { class: 'dt-gap' }), ok, cancel, apply));
+    render();
+    load();
+    tick();
+    return wrap;
+  }
 
   // =========================================================================
   // OS: boot, login, desktop, windows, start menu, easter eggs
@@ -700,11 +1138,14 @@ const CONFIG = {
       let hours = now.getHours();
       const ampm = hours >= 12 ? 'PM' : 'AM';
       hours = hours % 12 || 12;
-      clock.textContent = `${hours}:${String(now.getMinutes()).padStart(2, '0')} ${ampm}`;
+      clock.textContent = Settings.get('clock24')
+        ? `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`
+        : `${hours}:${String(now.getMinutes()).padStart(2, '0')} ${ampm}`;
       clock.title = now.toDateString();
     }
     tick();
     setInterval(tick, 15000);
+    Settings.on(tick);
 
     let firstDesktop = true;
     function enterDesktop() {
@@ -1106,6 +1547,12 @@ const CONFIG = {
     // The password is on "resume_password.txt" in the Recycle Bin.
     const RESUME_PASSWORD = 'hornet';
     let resumeUnlocked = false;
+    // the Welcome window's Resume button: straight to the resume, no password puzzle
+    function openResumeDirect() {
+      if (osRoot.hidden) openDesktopDirect();
+      resumeUnlocked = true;
+      showResume();
+    }
     function openResume() {
       if (resumeUnlocked) { showResume(); return; }
       const a = { w: desktop.clientWidth, h: desktop.clientHeight };
@@ -1593,10 +2040,11 @@ const CONFIG = {
       explorer('control', 'Control Panel', 'control', {
         path: 'Control Panel',
         tasks: [
-          { title: 'Control Panel', text: 'Pick something to change. Settings reset when you reload the page.' },
+          { title: 'Control Panel', text: 'Pick something to change. Customize settings are saved in this browser.' },
           OTHER_PLACES(),
         ],
         files: [
+          { label: 'Customize', icon: 'control', open: openCustomize },
           { label: 'Display', icon: 'display', open: openDisplayProps },
           { label: 'System', icon: 'computer', open: openSystemProps },
           { label: 'Add or Remove Programs', icon: 'addremove', open: openAddRemove },
@@ -1615,7 +2063,9 @@ const CONFIG = {
     ];
     let wallpaper = 'hills';
     function setWallpaper(id) {
+      if (!WALLPAPERS.some((w) => w.id === id)) id = 'hills';
       wallpaper = id;
+      if (Settings.get('wallpaper') !== id) Settings.set({ wallpaper: id });
       WALLPAPERS.forEach((w) => desktop.classList.remove('wall-' + w.id));
       if (id !== 'hills') desktop.classList.add('wall-' + id);
     }
@@ -1693,23 +2143,50 @@ const CONFIG = {
       });
     }
     function openDateTime() {
-      const now = new Date();
       WM.open('datetime', {
-        title: 'Date and Time Properties', icon: 'clock', w: 400, h: 400,
+        title: 'Date/Time Properties', icon: 'clock', w: 520, h: 560,
+        build: (id) => buildDateTime(() => WM.close(id)),
+      });
+    }
+
+    // ---------- Customize: everything here is saved in this browser ----------
+    function openCustomize() {
+      WM.open('customize', {
+        title: 'Customize', icon: 'control', w: 420, h: 470,
         build: (id) => {
-          const grid = h('div', { class: 'cal' });
-          ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d) => grid.append(h('b', null, d)));
-          const first = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
-          const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-          for (let i = 0; i < first; i++) grid.append(h('span'));
-          for (let d = 1; d <= days; d++) grid.append(h('span', { class: d === now.getDate() ? 'today' : null }, String(d)));
+          const cur = Settings.all();
+          const check = (key, label, hint, value) => {
+            const input = h('input', { type: 'checkbox' });
+            input.checked = value !== undefined ? value : !!cur[key];
+            return { input, row: h('label', { class: 'cz-row' }, input, h('span', null, h('b', null, label), h('small', null, hint))) };
+          };
+          const wp = h('select', { class: 'cz-select', 'aria-label': 'Wallpaper' }, ...WALLPAPERS.map((w) => h('option', { value: w.id }, w.label)));
+          wp.value = wallpaper;
+          const sound = check(null, 'Sound effects', 'Clicks, dings and the startup sound.', !Sound.muted);
+          const crt = check('crt', 'CRT effects', 'Scanlines, flicker and glass reflections on the monitor.');
+          const amb = check('ambience', 'Room ambience', 'Film grain, drifting dust and moonlight behind the clouds.');
+          const c24 = check('clock24', '24-hour clock', 'For the taskbar clock and Date/Time.');
+          const trails = check('trails', 'Mouse pointer trails', 'The classic one. You know you want it.');
+          const applyAll = () => {
+            setWallpaper(wp.value);
+            if (sound.input.checked === Sound.muted) Sound.toggle();
+            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value });
+          };
+          const btn = (label, run) => h('button', { type: 'button', class: 'xp-btn', onclick: run }, label);
           return h('div', { class: 'panel' },
-            h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Date & Time'), h('span', null, 'Time Zone')),
-            h('div', { class: 'tab-body' },
-              h('p', { class: 'small-label' }, now.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })),
-              grid,
-              h('p', { class: 'small-label' }, 'Coming up: graduating from Sacramento State, Spring 2027.')),
-            h('div', { class: 'dialog-actions right' }, h('button', { type: 'button', class: 'xp-btn', onclick: () => WM.close(id) }, 'OK')));
+            h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Customize')),
+            h('div', { class: 'tab-body customize' },
+              h('label', { class: 'cz-wp' }, h('b', null, 'Wallpaper'), wp),
+              sound.row, crt.row, amb.row, c24.row, trails.row,
+              h('button', { type: 'button', class: 'cz-reset', onclick: () => {
+                const d = Settings.DEFAULTS;
+                wp.value = d.wallpaper; crt.input.checked = d.crt; amb.input.checked = d.ambience;
+                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true;
+              } }, 'Restore defaults')),
+            h('div', { class: 'dialog-actions right' },
+              btn('OK', () => { applyAll(); WM.close(id); }),
+              btn('Cancel', () => WM.close(id)),
+              btn('Apply', applyAll)));
         },
       });
     }
@@ -2604,8 +3081,10 @@ const CONFIG = {
       }
     }
 
+    setWallpaper(Settings.get('wallpaper'));
+
     return {
-      open, leave, exitToRecruiter, party, openDesktopDirect, hooks,
+      open, leave, exitToRecruiter, party, openDesktopDirect, openResumeDirect, openDateTime, hooks,
       get state() { return state; },
       openBrowser, openWelcome,
       helperHost: helper,
@@ -3226,28 +3705,210 @@ const CONFIG = {
   })();
 
   // =========================================================================
-  // The Welcome window over the room: Log on and Close
+  // The Welcome window over the room: drag it by the title bar, close it,
+  // bring it back from the little "Welcome" button, plus Log on / Resume / Calendar
   // =========================================================================
   (function () {
     const box = $('#nameplate');
     if (!box) return;
-    const close = () => { box.hidden = true; monitorLink.focus({ preventScroll: true }); };
-    [$('#np-close')].forEach((b) => b && b.addEventListener('click', close));
+    const handle = $('#np-drag');
+    const reopen = $('#np-reopen');
+    const KEY = 'nogget-welcome';
+    let st = {};
+    try { st = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { /* ignore */ }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } };
+    let drag = null;
+    const restorePos = () => {
+      if (!st.pos || !drag) return;
+      drag.place(st.pos.x * room.clientWidth, st.pos.y * room.clientHeight);
+    };
+    function setOpen(open, moveFocus) {
+      box.hidden = !open;
+      if (reopen) reopen.hidden = open;
+      st.closed = !open;
+      save();
+      if (open) restorePos();
+      if (moveFocus) (open ? handle : reopen || monitorLink).focus({ preventScroll: true });
+    }
+    if (handle) {
+      handle.tabIndex = 0;
+      handle.setAttribute('aria-label', 'Welcome window. Drag, or use the arrow keys, to move it.');
+      drag = dragWithin(box, handle, room, () => {
+        st.pos = { x: box.offsetLeft / room.clientWidth, y: box.offsetTop / room.clientHeight };
+        save();
+      });
+    }
+    if (st.closed) setOpen(false); else restorePos();
+    window.addEventListener('resize', () => { if (!box.hidden) restorePos(); });
+    const close = $('#np-close');
+    if (close) close.addEventListener('click', () => setOpen(false, true));
+    if (reopen) reopen.addEventListener('click', () => setOpen(true, true));
     const login = $('#np-login');
     if (login) login.addEventListener('click', () => monitorLink.click());
+    // Resume: straight to the resume window, no password puzzle (no JavaScript: the Experience section)
+    const resume = $('#np-resume');
+    if (resume) resume.addEventListener('click', (e) => { e.preventDefault(); OS.openResumeDirect(); });
+    const cal = $('#np-cal');
+    if (cal) cal.addEventListener('click', () => openRoomDateTime());
   })();
 
   // =========================================================================
-  // The wall calendar: opens all of CONFIG.calendars in one Google Calendar view
+  // The wall calendar: opens Date/Time Properties over the room
   // =========================================================================
+  function openRoomDateTime() {
+    RoomWin.show('datetime', { title: 'Date/Time Properties', icon: CLOCK_ICON, width: 500, className: 'rw-dt', build: buildDateTime });
+  }
   (function () {
     const link = $('#calendar-link');
-    const cals = (CONFIG.calendars || []).filter((c) => c && c.id);
-    if (!link || !cals.length) return;
-    const q = new URLSearchParams({ ctz: CONFIG.calendarTimeZone || 'America/Los_Angeles', mode: 'MONTH', showPrint: '0' });
-    cals.forEach((c) => { q.append('src', c.id); if (c.color) q.append('color', c.color); });
-    link.setAttribute('href', 'https://calendar.google.com/calendar/embed?' + q);
-    link.setAttribute('aria-label', 'Wall calendar: open my Google Calendars (' + cals.map((c) => c.name || c.id).join(', ') + ')');
+    if (!link) return;
+    link.addEventListener('click', (e) => { e.preventDefault(); Sound.play('click'); openRoomDateTime(); });
+  })();
+
+  // =========================================================================
+  // Sticky notes on the wall: click one to read it up close
+  // =========================================================================
+  (function () {
+    const NOTE_ICON = '<svg viewBox="0 0 16 16"><path d="M2 2h12v9l-3 3H2z" fill="#fff38a" stroke="#8a7a00"/><path d="M11 14v-3h3" fill="#e8d860" stroke="#8a7a00"/></svg>';
+    const today = new Date().toDateString();
+    const waterKey = 'nogget-water';
+    const getCups = () => { try { const v = JSON.parse(localStorage.getItem(waterKey) || '{}'); return v.day === today ? v.cups : 0; } catch (e) { return 0; } };
+    const setCups = (n) => { try { localStorage.setItem(waterKey, JSON.stringify({ day: today, cups: n })); } catch (e) { /* ignore */ } };
+    const link = (href, label) => h('a', { href, class: 'note-link' }, label);
+    const NOTES = {
+      demo: {
+        title: 'demo fri!! - Sticky Note', color: 'yellow',
+        build: () => h('div', null,
+          h('p', { class: 'note-big' }, 'demo fri!!'),
+          h('p', null, 'CSC 190 senior project demo: the Cougar Electric mobile app (React Native / Expo).'),
+          h('p', null, link(CONFIG.caseStudy, 'Read the case study »')),
+          h('p', null, link(CONFIG.caseStudy + '#demo', 'Try the map demo »'))),
+      },
+      finals: {
+        title: 'CSC 139 - Sticky Note', color: 'green',
+        onOpen: () => Sound.play('tada'),
+        build: () => h('div', null,
+          h('p', { class: 'note-big' }, 'CSC 139: OS finals'),
+          h('p', { class: 'note-done' }, 'DONE! ✔'),
+          h('p', null, 'Operating Systems, survived. On to the next one.'),
+          h('p', null, link('#projects', 'See my projects »'))),
+      },
+      water: {
+        title: 'drink water :) - Sticky Note', color: 'pink',
+        build: () => {
+          const glasses = h('div', { class: 'note-glasses', 'aria-hidden': 'true' });
+          const count = h('p', { class: 'note-count' });
+          const paint = () => {
+            const n = getCups();
+            glasses.textContent = '';
+            for (let i = 0; i < 8; i += 1) glasses.append(h('span', { class: i < n ? 'full' : '' }));
+            count.textContent = n >= 8 ? `${n} cups today. Fully hydrated!` : `${n} of 8 cups today.`;
+          };
+          const drink = h('button', { type: 'button', class: 'b98' }, 'I drank a cup');
+          drink.addEventListener('click', () => { setCups(getCups() + 1); paint(); Sound.play('click'); roomSay(count.textContent); });
+          paint();
+          return h('div', null, h('p', { class: 'note-big' }, 'drink water :)'), glasses, count, drink);
+        },
+      },
+    };
+    $$('.note-btn').forEach((noteEl) => {
+      const n = NOTES[noteEl.dataset.note];
+      if (!n) return;
+      const open = () => {
+        Sound.play('click');
+        RoomWin.show('note-' + noteEl.dataset.note, {
+          title: n.title, icon: NOTE_ICON, width: 260, className: 'rw-note rw-note-' + n.color,
+          build: n.build,
+        });
+        if (n.onOpen) n.onOpen();
+      };
+      noteEl.addEventListener('click', open);
+      noteEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  })();
+
+  // =========================================================================
+  // Fish tank: click (or Enter) to sprinkle food; the fish swim up and eat it
+  // =========================================================================
+  (function () {
+    const tank = $('#aquarium');
+    const food = $('#tank-food');
+    if (!tank || !food) return;
+    const water = food.parentNode;
+    const NS = 'http://www.w3.org/2000/svg';
+    const fishes = $$('.fish-feed', tank);
+    let flakes = [];
+    let raf = null;
+    let last = 0;
+    const toWater = (x, y) => {
+      const m = water.getScreenCTM();
+      return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null;
+    };
+    function step() {
+      flakes.forEach((f) => {
+        if (f.eaten) return;
+        if (f.y < f.floor) f.y = Math.min(f.floor, f.y + f.vy);
+        else if (!f.settled) { f.settled = true; setTimeout(() => { f.el.style.opacity = '0'; setTimeout(() => f.el.remove(), 900); }, 7000); }
+        f.sway += 0.04;
+        f.cx = f.x + (f.settled ? 0 : Math.sin(f.sway) * 1.4);
+        f.el.setAttribute('cx', f.cx.toFixed(1));
+        f.el.setAttribute('cy', f.y.toFixed(1));
+      });
+      flakes = flakes.filter((f) => f.el.isConnected);
+      raf = flakes.length ? requestAnimationFrame(step) : null;
+    }
+    function release(wrap) {
+      const fish = wrap.firstElementChild;
+      wrap.style.transition = 'transform 1.6s ease-in-out';
+      wrap.style.transform = 'translate(0px, 0px)';
+      wrap._off = { x: 0, y: 0 };
+      wrap._busy = false;
+      setTimeout(() => { if (!wrap._busy) fish.style.animationPlayState = ''; }, 1600);
+    }
+    function chase(wrap, bites) {
+      const target = flakes.find((f) => !f.claimed && !f.eaten && f.el.isConnected);
+      if (!target || bites >= 3) { release(wrap); return; }
+      target.claimed = true;
+      wrap._busy = true;
+      const fish = wrap.firstElementChild;
+      fish.style.animationPlayState = 'paused';
+      const r = fish.getBoundingClientRect();
+      const p = toWater(r.left + r.width / 2, r.top + r.height / 2);
+      if (!p) { release(wrap); return; }
+      const dur = isReduced() ? 300 : 1100;
+      // aim where the flake will be when the fish gets there
+      const aheadY = Math.min(target.floor, target.y + target.vy * (dur / 16.7));
+      const off = wrap._off || { x: 0, y: 0 };
+      off.x += target.x - p.x;
+      off.y += aheadY - p.y;
+      wrap._off = off;
+      wrap.style.transition = `transform ${dur}ms ease-in-out`;
+      wrap.style.transform = `translate(${off.x.toFixed(1)}px, ${off.y.toFixed(1)}px)`;
+      setTimeout(() => {
+        target.eaten = true;
+        target.el.remove();
+        setTimeout(() => chase(wrap, bites + 1), 250);
+      }, dur);
+    }
+    function feed() {
+      const now = performance.now();
+      if (now - last < 800) return;
+      last = now;
+      Sound.play('click');
+      const n = 5 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i += 1) {
+        const x = 238 + Math.random() * 104;
+        const el = document.createElementNS(NS, 'circle');
+        el.setAttribute('r', (0.9 + Math.random() * 0.8).toFixed(2));
+        el.setAttribute('class', 'flake');
+        food.append(el);
+        flakes.push({ el, x, cx: x, y: 425 - Math.random() * 6, vy: isReduced() ? 0.6 : 0.09 + Math.random() * 0.07, sway: Math.random() * 6.3, floor: 484 + Math.random() * 4 });
+      }
+      if (!raf) raf = requestAnimationFrame(step);
+      fishes.forEach((wrap, i) => { if (!wrap._busy) setTimeout(() => chase(wrap, 0), 450 + i * 380); });
+      roomSay('You sprinkled some food. The fish swim up to eat it.');
+    }
+    tank.addEventListener('click', feed);
+    tank.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feed(); } });
   })();
 
   // =========================================================================
