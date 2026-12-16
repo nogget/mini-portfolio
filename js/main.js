@@ -29,6 +29,16 @@ const CONFIG = {
   pairplayDemo: 'demos/pairplay/',
   pairplayCode: 'https://github.com/nogget/mini-portfolio/tree/main/code/pairplay',
   pairplayZip: 'downloads/pairplay-source.zip',
+
+  // Google Calendars the wall calendar in the room opens, shown together in one view.
+  // Add or remove entries to change which calendars appear; color is the event color.
+  // Visitors only see a calendar if it is public: Google Calendar > Settings > the calendar >
+  // "Make available to public" (pick "See only free/busy" to hide event names).
+  calendars: [
+    { id: 'xnogget@gmail.com', name: 'RATS', color: '#039BE5' },
+    { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'Holidays in United States', color: '#0B8043' },
+  ],
+  calendarTimeZone: 'America/Los_Angeles',
 };
 
 (function () {
@@ -264,7 +274,7 @@ const CONFIG = {
   const osRoot = $('#os');
 
   // zoom > 1 pulls the camera back a little so more of the room fits
-  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1 };
+  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1.12 };
   let pointer = { x: 0, y: 0 };
   let target = { x: 0, y: 0 };
   let zoomed = false;
@@ -1173,6 +1183,34 @@ const CONFIG = {
       });
     }
 
+    // ---------- classic Windows 98 / IE5 scroll bars ----------
+    // 16px gray bar, two-step 3D bevel on the arrow buttons and thumb, black arrow
+    // triangles, and the checkered track. Like IE5, the vertical bar is always shown.
+    // Scoped to the browser window (".nwn ") or unscoped for pages loaded in its frame.
+    function w98ScrollbarCSS(scope) {
+      const arrow = (d) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'><path d='${d}' fill='black'/></svg>`)}")`;
+      const s = (sel) => scope + sel;
+      const raised = 'background-color:#d4d0c8;box-shadow:inset -1px -1px #000,inset 1px 1px #d4d0c8,inset -2px -2px #808080,inset 2px 2px #fff;';
+      const pressed = 'box-shadow:inset 0 0 0 1px #808080;';
+      return [
+        `${s('::-webkit-scrollbar')}{width:16px;height:16px;background:#d4d0c8;}`,
+        `${s('::-webkit-scrollbar-track')}{background:repeating-conic-gradient(#d4d0c8 0 25%,#fff 0 50%) 0 0/2px 2px;}`,
+        `${s('::-webkit-scrollbar-track:active')}{background:repeating-conic-gradient(#000 0 25%,#808080 0 50%) 0 0/2px 2px;}`,
+        `${s('::-webkit-scrollbar-thumb')}{${raised}}`,
+        `${s('::-webkit-scrollbar-thumb:vertical')}{min-height:16px;}`,
+        `${s('::-webkit-scrollbar-thumb:horizontal')}{min-width:16px;}`,
+        `${s('::-webkit-scrollbar-corner')}{background:#d4d0c8;}`,
+        `${s('::-webkit-scrollbar-button:single-button')}{display:block;width:16px;height:16px;${raised}background-repeat:no-repeat;background-position:0 0;}`,
+        `${s('::-webkit-scrollbar-button:single-button:active')}{${pressed}background-position:1px 1px;}`,
+        `${s('::-webkit-scrollbar-button:single-button:vertical:decrement')}{background-image:${arrow('M7 6h1v1h1v1h1v1h1v1H4V9h1V8h1V7h1z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:vertical:increment')}{background-image:${arrow('M4 6h7v1h-1v1H9v1H8v1H7V9H6V8H5V7H4z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:horizontal:decrement')}{background-image:${arrow('M9 4h1v7H9v-1H8V9H7V8H6V7h1V6h1V5h1z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:horizontal:increment')}{background-image:${arrow('M6 4h1v1h1v1h1v1h1v1H9v1H8v1H7v1H6z')};}`,
+        // Firefox can't draw the arrow buttons, so it gets the classic colors only
+        `@supports (-moz-appearance:none){${scope ? scope + '*' : ':root'}{scrollbar-color:#d4d0c8 #ece9e2;}}`,
+      ].join('\n');
+    }
+
     // ---------- browser ----------
     const START_PAGE = 'about:home';
     function openBrowser(url) {
@@ -1186,6 +1224,7 @@ const CONFIG = {
       rec.navigate(url || START_PAGE);
     }
     function buildBrowser() {
+      if (!document.getElementById('w98-scroll')) document.head.append(h('style', { id: 'w98-scroll' }, w98ScrollbarCSS('.nwn ')));
       const history = [];
       let index = -1;
       const root = h('div', { class: 'browser-root nwn', style: 'display:flex;flex-direction:column;flex:1;min-height:0' });
@@ -1278,7 +1317,14 @@ const CONFIG = {
           const frame = h('iframe', { class: 'browser-frame', title: 'Web page', src: url });
           frame.addEventListener('load', () => {
             setStatus('Done');
-            try { if (frame.contentDocument.title) setTitle(frame.contentDocument.title); } catch (e) { /* other origin */ }
+            let doc = null;
+            try { doc = frame.contentDocument; } catch (e) { /* other origin */ }
+            if (!doc) return;
+            if (doc.title) setTitle(doc.title);
+            // the page inside gets the same classic scroll bars, always showing like IE5
+            if (doc.head && !doc.getElementById('w98-scroll')) {
+              doc.head.append(Object.assign(doc.createElement('style'), { id: 'w98-scroll', textContent: w98ScrollbarCSS('') + '\nhtml{overflow-y:scroll;}' }));
+            }
           });
           view.append(frame);
           return;
@@ -2500,8 +2546,11 @@ const CONFIG = {
       osRoot.hidden = true;
       document.body.classList.remove('os-open');
       zoomOut(true);
-      const target = document.querySelector(hash || '#recruiter') || $('#recruiter');
-      if (location.hash !== (hash || '#recruiter')) history.pushState(null, '', hash || '#recruiter');
+      if (!hash || hash.length < 2) hash = '#recruiter';
+      let target = null;
+      try { target = document.querySelector(hash); } catch (e) { /* not a valid id */ }
+      if (!target) { hash = '#recruiter'; target = $('#recruiter'); }
+      if (location.hash !== hash) history.pushState(null, '', hash);
       requestAnimationFrame(() => {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
         const focusTarget = $('#recruiter');
@@ -2510,11 +2559,15 @@ const CONFIG = {
     }
 
     // links to recruiter sections from inside the OS
+    // (bare "#" links are buttons inside windows, like the Web Corner's About / Projects /
+    // Skills / Contact; they handle themselves and must not throw you out of the desktop)
     osRoot.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
+      if (!a || e.defaultPrevented) return;
+      const href = a.getAttribute('href');
+      if (href.length < 2) { e.preventDefault(); return; }
       e.preventDefault();
-      exitToRecruiter(a.getAttribute('href'));
+      exitToRecruiter(href);
     });
 
     // keyboard: skip boot, close start menu, restart from BSOD
@@ -3170,6 +3223,31 @@ const CONFIG = {
       show() { el.hidden = false; paint(); },
       hide() { el.hidden = true; clearInterval(ticker); shownDisc = null; },
     };
+  })();
+
+  // =========================================================================
+  // The Welcome window over the room: Log on and Close
+  // =========================================================================
+  (function () {
+    const box = $('#nameplate');
+    if (!box) return;
+    const close = () => { box.hidden = true; monitorLink.focus({ preventScroll: true }); };
+    [$('#np-close')].forEach((b) => b && b.addEventListener('click', close));
+    const login = $('#np-login');
+    if (login) login.addEventListener('click', () => monitorLink.click());
+  })();
+
+  // =========================================================================
+  // The wall calendar: opens all of CONFIG.calendars in one Google Calendar view
+  // =========================================================================
+  (function () {
+    const link = $('#calendar-link');
+    const cals = (CONFIG.calendars || []).filter((c) => c && c.id);
+    if (!link || !cals.length) return;
+    const q = new URLSearchParams({ ctz: CONFIG.calendarTimeZone || 'America/Los_Angeles', mode: 'MONTH', showPrint: '0' });
+    cals.forEach((c) => { q.append('src', c.id); if (c.color) q.append('color', c.color); });
+    link.setAttribute('href', 'https://calendar.google.com/calendar/embed?' + q);
+    link.setAttribute('aria-label', 'Wall calendar: open my Google Calendars (' + cals.map((c) => c.name || c.id).join(', ') + ')');
   })();
 
   // =========================================================================

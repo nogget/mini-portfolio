@@ -168,20 +168,46 @@ html:not(.js) .js-only { display: none !important; }
 .skip-room:active { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff, inset 2px 2px #808080; padding: 6px 13px 4px 15px; }
 .skip-room:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
 
+/* intro panel: a compact Windows 98 "Welcome" window. Slim banner, then a row of
+   desktop-style shortcut icons (44px+ targets, labels always visible, dotted focus) */
 .nameplate {
   position: absolute; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 4;
-  max-width: 27rem; padding: 1rem 1.15rem;
-  background: rgba(10, 14, 32, 0.78); border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 12px; backdrop-filter: blur(6px);
+  width: 17.5rem; max-width: calc(100% - 2rem); padding: 3px;
+  background: #d4d0c8; color: #000; font: 11px/1.3 Tahoma, Verdana, sans-serif;
+  box-shadow: inset -1px -1px #404040, inset 1px 1px #d4d0c8, inset -2px -2px #808080, inset 2px 2px #fff, 4px 4px 0 rgba(0,0,0,0.4);
   transition: opacity 0.3s;
+  animation: npOpen 0.3s steps(4) both;
 }
-.np-kicker { margin: 0 0 0.35rem; font: 600 0.72rem/1 ui-monospace, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd36b; }
-.np-line { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.45; color: #e7ecf7; }
-.np-line strong { color: #fff; }
-.np-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; list-style: none; padding: 0; margin: 0 0 0.5rem; }
-.np-links a, .np-hint a { color: #9fd0ff; font-weight: 650; }
-.np-links a:hover, .np-hint a:hover { color: #fff; }
-.np-hint { margin: 0; font-size: 0.82rem; color: #b8c2d8; }
+.nameplate[hidden] { display: none; }
+@keyframes npOpen { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.np-titlebar { display: flex; align-items: center; gap: 4px; height: 18px; padding: 0 2px 0 3px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; }
+.np-tb-ic svg { width: 13px; height: 13px; display: block; }
+.np-tb-text { flex: 1; }
+.np-x { width: 16px; height: 14px; padding: 0; border: 0; background: #d4d0c8; color: #000; font: bold 9px/1 Tahoma, sans-serif; cursor: pointer; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #ece9e2; }
+.np-x:active { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff, inset 2px 2px #808080; }
+.np-banner { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 3px; padding: 6px 10px; overflow: hidden;
+  background: radial-gradient(circle at 88% 30%, rgba(255,211,107,0.35), transparent 40%), linear-gradient(135deg, #000060, #1a3a9a 60%, #2a6ad0); }
+.np-banner::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px); pointer-events: none; }
+.np-fish svg { width: 30px; height: 19px; display: block; animation: npSwim 3s ease-in-out infinite; }
+@keyframes npSwim { 50% { transform: translate(3px, -2px) rotate(-5deg); } }
+.np-kicker { margin: 0; font: italic 900 16px/1.05 "Trebuchet MS", Verdana, sans-serif; color: #fff; text-shadow: 2px 2px 0 #000; text-transform: none; letter-spacing: 0; }
+.np-kicker small { display: block; font: bold 10px Tahoma, sans-serif; font-style: normal; color: #ffd36b; text-shadow: none; letter-spacing: 1px; }
+.np-caret { color: #ffd36b; animation: npBlink 1s steps(1) infinite; }
+@keyframes npBlink { 50% { opacity: 0; } }
+.np-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; list-style: none; margin: 0; padding: 6px 4px 4px; }
+.np-links a, .np-links a:visited, .np-login {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 100%; min-height: 52px; padding: 4px 2px; border: 0; background: transparent;
+  color: #000; font: inherit; text-decoration: none; cursor: pointer;
+}
+.np-ic svg { width: 28px; height: 28px; display: block; }
+.np-lbl { padding: 0 3px; }
+/* hover and focus look like selecting a desktop icon */
+.np-links a:hover .np-lbl, .np-login:hover .np-lbl, .np-links a:focus-visible .np-lbl, .np-login:focus-visible .np-lbl { background: #000080; color: #fff; }
+.np-links a:hover .np-ic, .np-login:hover .np-ic { filter: drop-shadow(0 0 0 #000080) brightness(0.92); }
+.np-links a:focus-visible, .np-login:focus-visible, .np-x:focus-visible { outline: 1px dotted #000; outline-offset: -2px; }
+.np-links a:active .np-ic, .np-login:active .np-ic { transform: translate(1px, 1px); }
+@media (prefers-reduced-motion: reduce) { .nameplate, .np-fish svg, .np-caret { animation: none; } }
 
 .tilt-btn {
   position: absolute; right: 0.75rem; top: max(0.75rem, env(safe-area-inset-top)); z-index: 5;
@@ -190,12 +216,15 @@ html:not(.js) .js-only { display: none !important; }
 }
 
 @media (max-width: 40rem) {
-  .nameplate { left: 0.5rem; right: 0.5rem; max-width: none; padding: 0.75rem 0.9rem; }
+  .nameplate { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  .np-links { grid-template-columns: repeat(6, 1fr); }
+  .np-ic svg { width: 24px; height: 24px; }
   .tilt-btn { top: auto; right: 0.75rem; bottom: calc(100% - 7rem); font-size: 0.78rem; padding: 0.35rem 0.7rem; }
-  .np-line { font-size: 0.86rem; }
 }
 @media (max-height: 30rem) and (orientation: landscape) {
-  .np-line { display: none; }
+  .np-banner { display: none; }
+  .np-links { grid-template-columns: repeat(6, 1fr); }
+  .nameplate { width: 26rem; }
 }
 
 .recruiter:focus { outline: none; }
@@ -984,7 +1013,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 @media (max-width: 700px) { .gg-extra, .nwn-btn span:last-child { display: none; } .nwn-btn { min-width: 0; } }
 
 /* ---------- Aya's Web Corner: a personal homepage, circa 2001 ---------- */
-.awc { flex: 1; overflow: auto; background: #f4f1e6; color: #000; font: 13px/1.45 Verdana, Tahoma, sans-serif; container-type: inline-size; }
+.awc { flex: 1; overflow-x: auto; overflow-y: scroll; background: #f4f1e6; color: #000; font: 13px/1.45 Verdana, Tahoma, sans-serif; container-type: inline-size; }
 .awc a { color: #00c; }
 .awc a:visited { color: #551a8b; }
 .awc a:hover { color: #c00; }
@@ -1140,6 +1169,20 @@ body:not(.os-open) .cdp { display: none; }
   #cd-tray { transition: none; }
 }
 
+/* wall calendar (opens Google Calendar): outlined on hover */
+#calendar-link { cursor: pointer; outline: none; }
+.cal-ring { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+#calendar-link:hover .cal-ring, #calendar-link:focus-visible .cal-ring { opacity: 0.9; }
+
+/* the desk CD: a slow shine across the silver, and a soft pulsing ring so it reads as clickable */
+.cd-sheen { animation: cdShimmer 4s ease-in-out infinite alternate; }
+.disc-btn .disc-ring { opacity: 0.5; animation: discPulse 2.2s ease-in-out infinite; }
+.disc-btn:hover .disc-ring, .disc-btn:focus-visible .disc-ring { opacity: 1; animation: none; }
+.cd-tag { animation: discPulse 2.2s ease-in-out infinite; }
+#cds:has(.disc-btn.is-out) .cd-tag { display: none; }
+@keyframes discPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) { .cd-sheen, .disc-btn .disc-ring, .cd-tag { animation: none; } }
+
 /* ---------- the speaker: click to mute, turn the VOL knob for volume ---------- */
 .spk-btn, .spk-knob { cursor: pointer; outline: none; }
 .spk-knob { cursor: ns-resize; }
@@ -1150,3 +1193,33 @@ body:not(.os-open) .cdp { display: none; }
 .spk-mute { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .room.music-muted .spk-mute { opacity: 0.9; }
 .room.music-muted #speaker .power-led { fill: #ff5c5c; animation: none; }
+
+/* ---------- cinematic touches: film grain, moonlight that dims as clouds pass, dust in the beam ---------- */
+.room::after {
+  content: ''; position: absolute; inset: -50%; z-index: 3; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05; mix-blend-mode: overlay;
+  animation: grain 0.9s steps(3) infinite;
+}
+.room.is-zoomed::after { opacity: 0.025; }
+@keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(0, 0); } }
+.lt-moon { animation: moonDim 22s ease-in-out infinite; }
+@keyframes moonDim { 0%, 100% { opacity: 1; } 30% { opacity: 1; } 42% { opacity: 0.62; } 55% { opacity: 0.9; } }
+.dust circle { opacity: 0; animation: dust 14s linear infinite; }
+.dust .d2 { animation-delay: -3s; animation-duration: 17s; }
+.dust .d3 { animation-delay: -6s; animation-duration: 12s; }
+.dust .d4 { animation-delay: -9s; animation-duration: 19s; }
+.dust .d5 { animation-delay: -2s; animation-duration: 15s; }
+.dust .d6 { animation-delay: -11s; animation-duration: 18s; }
+@keyframes dust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 0.7; }
+  50% { transform: translate(-18px, -40px); opacity: 0.45; }
+  80% { opacity: 0.7; }
+  100% { transform: translate(-30px, -80px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room::after, .lt-moon, .dust circle { animation: none; }
+  .dust circle { opacity: 0.4; }
+}
+@media (max-width: 700px) { .room::after { display: none; } }
