@@ -1572,3 +1572,22 @@ select.f98 { padding: 2px 2px; }
 #pwr-btn:active .pwr-cap { transform: scale(0.88); }
 @media (hover: none) { .room.cd-loaded #cd-drive:hover .drive-tag, #pwr-btn:hover .pwr-tag { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .drive-tag { animation: none !important; } }
+
+/* ---------- ambience: rolling scanlines, CRT sheen, lava pink/orange, twinkling stars ---------- */
+.scan-roll { animation: scanRoll 7s linear infinite; mix-blend-mode: screen; }
+@keyframes scanRoll { from { transform: translateY(-40px); } to { transform: translateY(282px); } }
+.room[data-screen="off"] .scan-roll, .fx-no-crt .scan-roll { display: none; }
+.crt-sheen { mix-blend-mode: screen; }
+.lava-orange { mix-blend-mode: screen; opacity: 0; animation: lavaOrange 13s ease-in-out infinite; }
+@keyframes lavaOrange { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.95; } }
+.glow-stars > * { animation: starTwinkle 3.6s ease-in-out infinite; }
+.glow-stars > :nth-child(2n) { animation-delay: -1.2s; animation-duration: 4.4s; }
+.glow-stars > :nth-child(3n) { animation-delay: -2.3s; animation-duration: 5.1s; }
+@keyframes starTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.floppy-ring { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+#resume-floppy:hover .floppy-ring, #resume-floppy:focus-visible .floppy-ring { opacity: 0.9; }
+#resume-floppy { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .scan-roll { display: none; }
+  .lava-orange, .glow-stars > * { animation: none !important; }
+}

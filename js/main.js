@@ -4211,6 +4211,17 @@ const CONFIG = {
   })();
 
   // =========================================================================
+  // The RESUME.DOC floppy on the desk: click (or Enter / Space) to open the resume
+  // =========================================================================
+  (function () {
+    const floppy = $('#resume-floppy');
+    if (!floppy) return;
+    const open = (e) => { e.preventDefault(); Sound.play('click'); OS.openResumeDirect(); };
+    floppy.addEventListener('click', open);
+    floppy.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+  })();
+
+  // =========================================================================
   // The tower's power button
   // =========================================================================
   (function () {
