@@ -1889,8 +1889,7 @@ const CONFIG = {
               h('p', { class: 'awc-grad' }, h('span', { 'aria-hidden': 'true' }, '\u{1F393}'), ' Graduation:', h('br'), 'Spring 2027'),
               h('hr'),
               h('ul', { class: 'awc-nav' },
-                navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills')),
-                navItem(act('Contact', () => openContact()))),
+                navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills'))),
               h('hr'),
               h('p', { class: 'awc-online' }, h('i'), ' Aya is ', h('b', null, 'online')),
               h('img', { src: 'assets/gif/mail.gif', alt: '', class: 'awc-gif' }), h('br'),
@@ -3805,18 +3804,28 @@ const CONFIG = {
     RoomWin.show('schedule', {
       title: 'Aya\u2019s Schedule - Calendar', icon: CLOCK_ICON, width: 720, className: 'rw-sched',
       build: (close) => {
-        const frame = h('iframe', { class: 'sched-frame', title: 'Aya\u2019s schedule (Google Calendar)', src: scheduleUrl('WEEK'), loading: 'lazy' });
-        const view = (mode, label) => h('button', { type: 'button', class: 'b98', onclick: () => { frame.src = scheduleUrl(mode); } }, label);
+        const frame = h('iframe', { class: 'sched-frame', title: 'Aya\u2019s schedule (Google Calendar)', src: scheduleUrl('MONTH'), loading: 'lazy' });
+        // Win98 tabs to switch the view; Month first, it shows the most at a glance
+        const tabs = [['MONTH', 'Month'], ['WEEK', 'Week'], ['AGENDA', 'Agenda']].map(([mode, label], i) => {
+          const t = h('button', { type: 'button', class: 't98' + (i ? '' : ' on'), role: 'tab', 'aria-selected': String(!i) }, label);
+          t.addEventListener('click', () => {
+            tabs.forEach((o) => { o.classList.toggle('on', o === t); o.setAttribute('aria-selected', String(o === t)); });
+            frame.src = scheduleUrl(mode);
+          });
+          return t;
+        });
+        const ext = (href, label, title) => (href ? h('a', { href, target: '_blank', rel: 'noopener', title }, label) : null);
+        const links = [ext(scheduleUrl('MONTH'), 'Open in Google Calendar'),
+          ext(CONFIG.addCalendarUrl, 'Add to my Google Calendar', 'Add my calendar to your Google Calendar'),
+          ext(CONFIG.icalUrl, 'iCal', 'Subscribe in another calendar app')].filter(Boolean);
         const book = h('button', { type: 'button', class: 'b98 dt-book', onclick: bookMeeting }, 'Book a Meeting');
         const ok = h('button', { type: 'button', class: 'b98', onclick: close }, 'Close');
         return h('div', { class: 'sched' },
-          h('div', { class: 'sched-actions' }, view('WEEK', 'Week'), view('MONTH', 'Month'), view('AGENDA', 'Agenda'),
-            h('a', { href: scheduleUrl('WEEK'), target: '_blank', rel: 'noopener' }, 'Open in Google Calendar'),
-            CONFIG.addCalendarUrl ? h('a', { href: CONFIG.addCalendarUrl, target: '_blank', rel: 'noopener', title: 'Add my calendar to your Google Calendar' }, 'Add to Google Calendar') : null,
-            CONFIG.icalUrl ? h('a', { href: CONFIG.icalUrl, target: '_blank', rel: 'noopener', title: 'Add my schedule to your own calendar app (iCal)' }, 'Subscribe (iCal)') : null),
-          frame,
-          h('p', { class: 'sched-note' }, 'Times are Pacific Time (Sacramento, CA). Busy blocks are times I\u2019m not free.'),
-          h('div', { class: 'sched-actions' }, book, h('span', { class: 'dt-gap' }), ok));
+          h('div', { class: 't98-row', role: 'tablist', 'aria-label': 'Calendar view' }, ...tabs),
+          h('div', { class: 't98-body sched-body' }, frame,
+            h('p', { class: 'sched-links' }, ...links.flatMap((a, i) => (i ? [h('span', { 'aria-hidden': 'true' }, '\u00b7'), a] : [a])))),
+          h('div', { class: 'sched-actions' },
+            h('span', { class: 'sched-note' }, 'All times Pacific (Sacramento, CA)'), book, ok));
       },
     });
   }

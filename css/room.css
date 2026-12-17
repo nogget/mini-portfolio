@@ -1382,12 +1382,15 @@ select.f98 { padding: 2px 2px; }
 .win-body > .dt98 { flex: 1; overflow: auto; padding: 8px 10px 10px; background: #d4d0c8; color: #000; font: 12px/1.35 Tahoma, Verdana, sans-serif; }
 
 /* the schedule window: Google Calendar inside a Windows 98 frame */
-.rw-sched .rw-body { display: flex; flex-direction: column; gap: 6px; }
-.sched-frame { width: 100%; height: min(420px, 55vh); border: 0; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; padding: 2px; }
-.sched-note { margin: 0; color: #333; }
-.sched-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.sched-actions a { color: #000080; margin-left: 10px; }
-.sched-actions a:first-of-type { margin-left: auto; }
+.rw-sched .rw-body { padding: 8px 10px 10px; }
+.sched { display: flex; flex-direction: column; }
+.sched-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.sched-frame { display: block; width: 100%; height: min(460px, 58vh); border: 0; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #404040; padding: 2px; }
+.sched-links { display: flex; gap: 6px; justify-content: flex-end; margin: 0; font: 11px Tahoma, sans-serif; color: #555; }
+.sched-links a { color: #000080; }
+.sched-actions { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.sched-note { flex: 1; color: #444; font: 11px Tahoma, sans-serif; }
+.sched-actions .b98 { min-width: 86px; }
 
 
 /* ======================= TIME OF DAY (day / dusk / night) =======================
