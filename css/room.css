@@ -1167,7 +1167,8 @@ body:not(.os-open) .cdp { display: none; }
 /* wall calendar (opens Google Calendar): outlined on hover */
 #calendar-link { cursor: pointer; outline: none; }
 .cal-ring { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
-#calendar-link:hover .cal-ring, #calendar-link:focus-visible .cal-ring { opacity: 0.9; }
+#calendar-link:hover .cal-ring, #calendar-link:focus-visible .cal-ring,
+#aquarium:hover ~ g .tank-ring, #aquarium:focus-visible ~ g .tank-ring { opacity: 0.9; }
 
 /* the desk CD: a slow shine across the silver, and a soft pulsing ring so it reads as clickable */
 .cd-sheen { animation: cdShimmer 4s ease-in-out infinite alternate; }
