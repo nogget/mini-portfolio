@@ -42,6 +42,8 @@ const CONFIG = {
     { id: 'xnogget@gmail.com', color: '#039BE5' },
     { id: 'en.usa#holiday@group.v.calendar.google.com', color: '#0B8043' },
   ],
+  // Public iCal feed of the same calendar: the schedule window's "Subscribe (iCal)" link.
+  icalUrl: 'https://calendar.google.com/calendar/ical/xnogget%40gmail.com/public/basic.ics',
   publicCalendars: [
     { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'US Holidays', color: '#0B8043' },
   ],
@@ -3775,7 +3777,8 @@ const CONFIG = {
         const ok = h('button', { type: 'button', class: 'b98', onclick: close }, 'Close');
         return h('div', { class: 'sched' },
           h('div', { class: 'sched-actions' }, view('WEEK', 'Week'), view('MONTH', 'Month'), view('AGENDA', 'Agenda'),
-            h('a', { href: scheduleUrl('WEEK'), target: '_blank', rel: 'noopener' }, 'Open in Google Calendar')),
+            h('a', { href: scheduleUrl('WEEK'), target: '_blank', rel: 'noopener' }, 'Open in Google Calendar'),
+            CONFIG.icalUrl ? h('a', { href: CONFIG.icalUrl, target: '_blank', rel: 'noopener', title: 'Add my schedule to your own calendar app (iCal)' }, 'Subscribe (iCal)') : null),
           frame,
           h('p', { class: 'sched-note' }, 'Times are Pacific Time (Sacramento, CA). Busy blocks are times I\u2019m not free.'),
           h('div', { class: 'sched-actions' }, book, h('span', { class: 'dt-gap' }), ok));
