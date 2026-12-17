@@ -1415,21 +1415,24 @@
 
         <!-- 90s desk clutter: a soda can, two gel pens, the RESUME.DOC floppy, a tiny virtual pet -->
         <g id="desk-clutter">
-          <!-- energy drink (made-up brand): tall slim can, black with a neon green bolt -->
-          <g id="energy-can" transform="translate(1232 850) scale(2) translate(-1232 -850)">
-            <ellipse cx="1236" cy="851" rx="24" ry="5" fill="#000" opacity="0.5" filter="url(#f-soft-sm)"/>
-            <clipPath id="clip-can"><path d="M1217 776 h30 v72 a15 4 0 0 1 -30 0z"/></clipPath>
+          <!-- energy drink (made-up brand), real-life size: brushed silver can, electric blue and hot pink stripes, a star -->
+          <g id="energy-can">
+            <ellipse cx="208" cy="844" rx="44" ry="8" fill="#000" opacity="0.5" filter="url(#f-soft-sm)"/>
+            <clipPath id="clip-can"><path d="M170 694 h60 v146 a30 7 0 0 1 -60 0z"/></clipPath>
+            <linearGradient id="g-can-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d93a3"/><stop offset="0.22" stop-color="#f4f6fb"/><stop offset="0.45" stop-color="#c4c9d6"/><stop offset="0.8" stop-color="#7d8394"/><stop offset="1" stop-color="#5a5f6e"/></linearGradient>
             <g clip-path="url(#clip-can)">
-              <rect x="1212" y="768" width="40" height="88" fill="#15161a"/>
-              <path d="M1235 782 l-12 30 h9 l-7 28 l18 -36 h-10 l8 -22z" fill="#7dff3a"/>
-              <text x="1232" y="836" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="10" fill="#7dff3a" letter-spacing="1">VOLT</text>
-              <rect x="1212" y="840" width="40" height="3" fill="#7dff3a" opacity="0.8"/>
-              <rect x="1217" y="768" width="8" height="88" fill="#fff" opacity="0.22"/>
-              <rect x="1239" y="768" width="8" height="88" fill="#000" opacity="0.35"/>
+              <rect x="166" y="682" width="68" height="170" fill="url(#g-can-metal)"/>
+              <path d="M166 756 L234 720 V748 L166 784z" fill="#1f6bff"/>
+              <path d="M166 788 L234 752 V762 L166 798z" fill="#ff3fa4"/>
+              <path transform="translate(200 726) scale(13)" d="M0 -1 L0.29 -0.4 L0.95 -0.31 L0.47 0.15 L0.59 0.81 L0 0.5 L-0.59 0.81 L-0.47 0.15 L-0.95 -0.31 L-0.29 -0.4Z" fill="#ffe23b" stroke="#111" stroke-width="0.08"/>
+              <text x="200" y="776" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="20" fill="#fff" letter-spacing="1" transform="rotate(-18 200 772)" stroke="#0b1a4a" stroke-width="0.8" paint-order="stroke">NOVA</text>
+              <text x="200" y="818" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7" font-weight="700" fill="#222" letter-spacing="2">ENERGY</text>
+              <rect x="166" y="682" width="68" height="170" fill="url(#g-can-metal)" opacity="0.25"/>
             </g>
-            <path d="M1217 776 a15 4 0 0 1 30 0 l-2 -5 a13 3 0 0 0 -26 0z" fill="#c9ccd6"/>
-            <ellipse cx="1232" cy="771" rx="13" ry="3" fill="#dfe2ea" stroke="#9a9eab" stroke-width="0.8"/>
-            <path d="M1227 769 h9 a2 1.6 0 0 1 0 3.2 h-9 a2 1.6 0 0 1 0 -3.2z" fill="#a8adba"/>
+            <path d="M170 694 a30 7 0 0 1 60 0 l-4 -9 a26 6 0 0 0 -52 0z" fill="#b9bfcc"/>
+            <ellipse cx="200" cy="685" rx="26" ry="6" fill="#dfe2ea" stroke="#9a9eab" stroke-width="1.2"/>
+            <ellipse cx="200" cy="685" rx="21" ry="4" fill="none" stroke="#aab0bd" stroke-width="1"/>
+            <path d="M191 682 h16 a4 3 0 0 1 0 6 h-16 a4 3 0 0 1 0 -6z" fill="#9da3b1" stroke="#7d8394" stroke-width="0.8"/>
           </g>
           <!-- gel pens -->
           <g stroke-linecap="round">
