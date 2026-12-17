@@ -508,8 +508,13 @@ const CONFIG = {
   const Settings = (function () {
     const KEY = 'nogget-settings';
     const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night' };
-    const data = { ...DEFAULTS };
-    try { Object.assign(data, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* ignore */ }
+    // Only settings the visitor actually changed are saved, so new defaults reach
+    // everyone. Version 1 saved every value; its 'tod' was never a real choice.
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* ignore */ }
+    if (saved.v !== 2) { delete saved.tod; saved.v = 2; }
+    const data = { ...DEFAULTS, ...saved };
+    delete data.v;
     const subs = [];
     function apply() {
       const r = document.documentElement;
@@ -519,7 +524,8 @@ const CONFIG = {
     }
     function set(patch) {
       Object.assign(data, patch);
-      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+      Object.assign(saved, patch);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ }
       apply();
       subs.forEach((fn) => fn(data));
     }
