@@ -1426,3 +1426,10 @@ select.f98 { padding: 2px 2px; }
 .nwn.loading .nwn-throbber svg { animation: ieSpin 0.9s linear infinite; }
 @keyframes ieSpin { to { transform: rotateY(360deg); } }
 @media (prefers-reduced-motion: reduce) { .nwn.loading .nwn-throbber svg { animation: none; } }
+
+/* teen-room details: the virtual pet hops, the flip phone blinks for an unread text */
+.pet-px { animation: petHop 1.6s steps(1) infinite; }
+@keyframes petHop { 50% { transform: translateY(-1px); } }
+.phone-led { animation: phoneBlink 2.4s steps(1) infinite; }
+@keyframes phoneBlink { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .pet-px, .phone-led { animation: none; } }
