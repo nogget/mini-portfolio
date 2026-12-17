@@ -183,6 +183,7 @@ const CONFIG = {
     docs: '<svg viewBox="0 0 48 48"><path d="M4 12h15l4 4h21v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#e8b84a"/><rect x="12" y="8" width="22" height="26" fill="#fff" stroke="#9aa"/><path d="M15 14h16M15 18h16M15 22h12" stroke="#7a8db8" stroke-width="2"/><path d="M4 20h40v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#f7d36b"/></svg>',
     projects: '<svg viewBox="0 0 48 48"><path d="M4 12h15l4 4h21v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#e8b84a"/><path d="M4 18h40v22a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#f7d36b"/><path d="M26 22l-6 10h5l-3 8 9-12h-5l3-6z" fill="#2f6fe0"/></svg>',
     resume: '<svg viewBox="0 0 48 48"><path d="M10 4h20l8 8v32H10z" fill="#fff" stroke="#7a8aa6" stroke-width="2"/><path d="M30 4v8h8" fill="#dfe7f5" stroke="#7a8aa6" stroke-width="2"/><circle cx="19" cy="17" r="4" fill="#2f6fe0"/><path d="M14 27h20M14 31h20M14 35h14" stroke="#2f6fe0" stroke-width="2"/></svg>',
+    ie: '<svg viewBox="0 0 48 48"><path d="M24 9a15 15 0 0 0-14 21h20v-4H15.5a9 9 0 0 1 17-3H39A15 15 0 0 0 24 9zm-8 11a8 8 0 0 1 16 0z" fill="#1e6fd9" stroke="#0d3f8f" stroke-width="1"/><path d="M10 30a15 15 0 0 0 28 3h-7a9 9 0 0 1-15-3z" fill="#1e6fd9" stroke="#0d3f8f" stroke-width="1"/><path d="M6 37C1 31 18 15 33 9c7-3 12-1.6 9.6 4.2" fill="none" stroke="#f0b400" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="6" ry="3" fill="#fff" opacity=".35"/></svg>',
     globe: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#3b8de8"/><path d="M14 14c6 2 4 8 10 8s4 8-2 10M30 9c-2 5 4 7 8 7M32 36c0-4 4-6 6-4" fill="none" stroke="#7ee27a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="18" fill="none" stroke="#1d4fa8" stroke-width="2"/><ellipse cx="18" cy="16" rx="7" ry="4" fill="#fff" opacity=".3"/></svg>',
     mail: '<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="2" fill="#fff" stroke="#6b7da3" stroke-width="2"/><path d="M5 13l19 14 19-14" fill="none" stroke="#6b7da3" stroke-width="2"/><circle cx="37" cy="34" r="8" fill="#f5b900"/><path d="M37 30v5M37 37.5v.5" stroke="#5a3a00" stroke-width="2.4" stroke-linecap="round"/></svg>',
     bin: '<svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#d8e4f0" stroke="#7a8aa6" stroke-width="2"/><rect x="9" y="10" width="30" height="5" rx="2" fill="#b8c7da" stroke="#7a8aa6" stroke-width="2"/><path d="M19 19l1 18M24 19v18M29 19l-1 18" stroke="#7a8aa6" stroke-width="2"/><path d="M16 9c2-4 6-2 8-5 2 3 6 1 8 5" fill="#f4f0e0" stroke="#999"/></svg>',
@@ -504,7 +505,7 @@ const CONFIG = {
 
   const Settings = (function () {
     const KEY = 'nogget-settings';
-    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'auto' };
+    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night' };
     const data = { ...DEFAULTS };
     try { Object.assign(data, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* ignore */ }
     const subs = [];
@@ -1182,7 +1183,7 @@ const CONFIG = {
     const DESK_ICONS = [
       { id: 'docs', label: 'My Documents', icon: 'docs', open: () => openDocuments() },
       { id: 'mycomputer', label: 'My Computer', icon: 'computer', open: () => openMyComputer() },
-      { id: 'browser', label: 'Web Navigator', icon: 'globe', open: () => openBrowser() },
+      { id: 'browser', label: 'Internet Explorer', icon: 'ie', open: () => openBrowser() },
       { id: 'projects', label: 'Projects', icon: 'projects', open: () => openProjects() },
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
@@ -1674,7 +1675,7 @@ const CONFIG = {
       const existing = WM.get('browser');
       if (existing) { WM.restore('browser'); existing.navigate(url || START_PAGE); return; }
       const rec = WM.open('browser', {
-        title: 'NOGGET Web Navigator', icon: 'globe', w: 900, h: 620,
+        title: 'Internet Explorer', icon: 'ie', w: 900, h: 620,
         build: () => buildBrowser(),
       });
       rec.navigate = rec.el.querySelector('.browser-root').navigate;
@@ -1693,14 +1694,17 @@ const CONFIG = {
         home: '<svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8" fill="none" stroke="#a33" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="#f6e3a8" stroke="#7a5a20" stroke-width="1.2"/><rect x="10" y="14" width="4" height="6" fill="#b5651d"/><rect x="15" y="5" width="2.5" height="4" fill="#a33"/></svg>',
         fav: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M12 10.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#ffef7a" stroke="#c48a00" stroke-width=".8"/></svg>',
         folders: '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M3 10h18v10H3z" fill="#ffe08a" stroke="#a8801e"/></svg>',
+        stop: '<svg viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#d92b2b" stroke="#7a1010" stroke-width="1.2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
         search: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#bfe6ff" stroke="#1d5fd0" stroke-width="2.4"/><path d="M14.5 14.5 21 21" stroke="#7a5a20" stroke-width="3.4" stroke-linecap="round"/></svg>',
+        ie: '<svg viewBox="0 0 16 16"><path d="M8 3a5 5 0 0 0-4.6 7H10v-1H5.2a3 3 0 0 1 5.6-1H13A5 5 0 0 0 8 3zm-2.6 4a2.6 2.6 0 0 1 5.2 0z" fill="#1e6fd9"/><path d="M3.4 10A5 5 0 0 0 12.6 11h-2.3a3 3 0 0 1-5-1z" fill="#1e6fd9"/><path d="M2 12.5C.6 10.5 6 5 11 3c2.4-1 4-.6 3.2 1.4" fill="none" stroke="#f0b400" stroke-width="1.3" stroke-linecap="round"/></svg>',
         globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#3a8ef0" stroke="#164f9e"/><path d="M4 5c2 1 2 3 1 4s1 3 2 3M10 3c-1 2 1 3 2 3s1 2 0 3" fill="none" stroke="#5fd05f" stroke-width="1.6"/></svg>',
         goggles: '<svg viewBox="0 0 32 16"><path d="M2 6c0-2 2-3 4-3h20c2 0 4 1 4 3" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="9" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><circle cx="23" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><path d="M14.5 9h3" stroke="#222" stroke-width="2"/><path d="M6.5 7.5l2-2M20.5 7.5l2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>',
       };
       const bigBtn = (name, label) => h('button', { type: 'button', class: 'nwn-btn', 'aria-label': label }, h('span', { class: 'nwn-ic', html: BI[name] }), h('span', null, label));
       const backBtn = bigBtn('back', 'Back');
       const fwdBtn = bigBtn('fwd', 'Forward');
-      const refreshBtn = bigBtn('reload', 'Reload');
+      const stopBtn = bigBtn('stop', 'Stop');
+      const refreshBtn = bigBtn('reload', 'Refresh');
       const homeBtn = bigBtn('home', 'Home');
       const favBtn = bigBtn('fav', 'Favorites');
       const foldersBtn = bigBtn('folders', 'Folders');
@@ -1739,9 +1743,9 @@ const CONFIG = {
       root.append(
         menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
         h('div', { class: 'nwn-toolbar' },
-          backBtn, fwdBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
-          h('label', { class: 'nwn-addr' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), h('span', null, 'Address:'), address, typed, goBtn),
-          h('span', { class: 'nwn-sep' }), favBtn, foldersBtn, searchBtn),
+          backBtn, fwdBtn, stopBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
+          h('label', { class: 'nwn-addr' }, h('span', { class: 'nwn-st-ic', html: BI.ie }), h('span', null, 'Address:'), address, typed, goBtn),
+          h('span', { class: 'nwn-sep' }), favBtn, foldersBtn, searchBtn, h('span', { class: 'nwn-throbber', 'aria-hidden': 'true', html: BI.ie })),
         gbar, fav, view, status);
 
       function absolute(url) {
@@ -1758,9 +1762,11 @@ const CONFIG = {
       function setTitle(t) {
         const win = root.closest('.win');
         const el = win && win.querySelector('.t-title');
-        if (el) el.textContent = 'NOGGET Web Navigator - ' + t;
+        if (el) el.textContent = t + ' - Microsoft Internet Explorer';
       }
       function render(url) {
+        root.classList.add('loading'); clearTimeout(root._spin);
+        root._spin = setTimeout(() => root.classList.remove('loading'), 800);
         view.textContent = '';
         if (absolute(url) === START_PAGE) url = START_PAGE;
         address.value = url === START_PAGE ? 'http://www.ayanne.net/' : absolute(url);
@@ -1913,7 +1919,7 @@ const CONFIG = {
               h('div', { class: 'awc-foot' },
                 h('div', { class: 'awc-counter', 'aria-label': `${Number(hits)} visitors` }, h('span', null, 'Visitors:'), ...hits.split('').map((d) => h('b', null, d))),
                 h('p', { class: 'awc-ring' }, '\u00ab ', act('prev', () => go(CONFIG.pairplayDemo)), ' | ', h('b', null, 'Sac State CS Webring'), ' | ', act('random', () => go(CONFIG.caseStudy)), ' | ', link('next', CONFIG.github), ' \u00bb'),
-                h('p', null, 'Built with HTML, CSS & JavaScript (and Notepad) \u00b7 Best viewed at 800\u00d7600 in NOGGET Web Navigator', h('br'),
+                h('p', null, 'Built with HTML, CSS & JavaScript (and Notepad) \u00b7 Best viewed at 800\u00d7600 in Internet Explorer 5', h('br'),
                   link('Plain portfolio', '#recruiter'), ' | ', act('Back to room', () => leave()), ' | ', link('GitHub', CONFIG.github), ' | ', link('LinkedIn', CONFIG.linkedin)),
                 h('p', { class: 'awc-copy' }, '\u00a9 1998\u20132026 Aya \u00b7 Last updated: ', new Date(document.lastModified || Date.now()).toLocaleDateString())))));
         return page;
@@ -1923,6 +1929,7 @@ const CONFIG = {
       fwdBtn.addEventListener('click', () => { if (index < history.length - 1) { index += 1; render(history[index]); } });
       homeBtn.addEventListener('click', () => go(START_PAGE));
       refreshBtn.addEventListener('click', () => render(history[index] || START_PAGE));
+      stopBtn.addEventListener('click', () => { clearTimeout(root._spin); root.classList.remove('loading'); setStatus('Done'); });
       favBtn.addEventListener('click', () => { fav.hidden = !fav.hidden; favBtn.classList.toggle('on', !fav.hidden); });
       foldersBtn.addEventListener('click', () => openDocuments());
       searchBtn.addEventListener('click', () => { gq.focus(); gq.select(); });
@@ -2177,8 +2184,8 @@ const CONFIG = {
           const amb = check('ambience', 'Room ambience', 'Film grain, drifting dust and moonlight behind the clouds.');
           const c24 = check('clock24', '24-hour clock', 'For the taskbar clock and Date/Time.');
           const trails = check('trails', 'Mouse pointer trails', 'The classic one. You know you want it.');
-          const tod = h('select', { class: 'cz-select', 'aria-label': 'Room lighting' }, ...[['auto', 'Automatic (your local time)'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']].map(([v, l]) => h('option', { value: v }, l)));
-          tod.value = cur.tod || 'auto';
+          const tod = h('select', { class: 'cz-select', 'aria-label': 'Room lighting' }, ...[['night', 'Night'], ['auto', 'Automatic (your local time)'], ['day', 'Day'], ['dusk', 'Dusk']].map(([v, l]) => h('option', { value: v }, l)));
+          tod.value = cur.tod || 'night';
           const applyAll = () => {
             setWallpaper(wp.value);
             if (sound.input.checked === Sound.muted) Sound.toggle();
@@ -2786,7 +2793,7 @@ const CONFIG = {
       return node;
     }
     const allPrograms = h('div', { class: 'all-programs', hidden: true, role: 'menu', 'aria-label': 'All Programs' },
-      smItem('globe', 'Web Navigator', null, () => openBrowser()),
+      smItem('ie', 'Internet Explorer', null, () => openBrowser()),
       smItem('mail', 'Contact (E-mail)', null, openContact),
       smItem('html', 'Cougar Electric case study', null, () => openBrowser(CONFIG.caseStudy)),
       smItem('resume', 'Resume', null, openResume),
@@ -2812,7 +2819,7 @@ const CONFIG = {
       h('div', { class: 'sm-head' }, avatarBox, CONFIG.userName),
       h('div', { class: 'sm-cols' },
         h('div', { class: 'sm-left' },
-          smItem('globe', 'Internet', 'NOGGET Web Navigator', () => openBrowser()),
+          smItem('ie', 'Internet', 'Internet Explorer', () => openBrowser()),
           smItem('mail', 'E-mail', 'Contact me', openContact),
           h('div', { class: 'sm-sep' }),
           smItem('html', 'Cougar Electric', 'Featured case study', () => openBrowser(CONFIG.caseStudy)),

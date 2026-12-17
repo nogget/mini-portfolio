@@ -973,7 +973,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 @keyframes toastUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .im-toast { animation: none; } }
 
-/* ---------- NOGGET Web Navigator: an IE5-style browser ---------- */
+/* ---------- Internet Explorer 5 ---------- */
 .nwn .menubar { background: #ece9d8; }
 .nwn-toolbar { display: flex; align-items: center; gap: 2px; padding: 3px 6px; background: linear-gradient(#f7f6f0, #e4e1d2); border-bottom: 1px solid #b8b4a2; flex-wrap: wrap; }
 .nwn-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 52px; padding: 3px 6px; border: 1px solid transparent; border-radius: 3px; background: none; cursor: pointer; font: 11px Tahoma, sans-serif; color: #000; }
@@ -1415,3 +1415,10 @@ select.f98 { padding: 2px 2px; }
 .shelf-plant { transform-box: fill-box; transform-origin: bottom center; animation: plantLean 7s ease-in-out infinite alternate; }
 @keyframes plantLean { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .shelf-plant { animation: none; } .sky-day, .sky-dusk, .lt-sun { transition: none; } }
+
+/* IE5's throbber: the "e" box at the right end of the toolbar, spinning while a page loads */
+.nwn-throbber { margin-left: auto; width: 38px; height: 34px; display: grid; place-items: center; background: #000; border: 1px solid #808080; box-shadow: inset 1px 1px #404040; }
+.nwn-throbber svg { width: 26px; height: 26px; }
+.nwn.loading .nwn-throbber svg { animation: ieSpin 0.9s linear infinite; }
+@keyframes ieSpin { to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nwn.loading .nwn-throbber svg { animation: none; } }
