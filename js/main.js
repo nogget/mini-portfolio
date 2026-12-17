@@ -4211,12 +4211,12 @@ const CONFIG = {
   })();
 
   // =========================================================================
-  // The RESUME.DOC floppy on the desk: click (or Enter / Space) to open the resume
+  // The PAIRPLAY floppy on the desk: click (or Enter / Space) to open the PairPlay live demo
   // =========================================================================
   (function () {
     const floppy = $('#resume-floppy');
     if (!floppy) return;
-    const open = (e) => { e.preventDefault(); Sound.play('click'); OS.openResumeDirect(); };
+    const open = (e) => { e.preventDefault(); Sound.play('click'); setTimeout(() => { location.href = 'demos/pairplay/'; }, 120); };
     floppy.addEventListener('click', open);
     floppy.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
   })();
