@@ -1710,3 +1710,36 @@ select.f98 { padding: 2px 2px; }
 
 /* desktop icon labels: 98 used a plain navy highlight */
 .win-classic .os .icon.selected span, .win-classic .os .icon:focus-visible span { background: #000080; }
+
+/* ---------- 2000s party lights: disco dome, glitter lamp, light-up blocks ---------- */
+.disco-dots .dd { animation: discoDot 1.6s steps(1) infinite; }
+.disco-dots .d1 { animation-delay: -0.4s; }
+.disco-dots .d2 { animation-delay: -0.8s; }
+.disco-dots .d3 { animation-delay: -1.2s; }
+.disco-dots { filter: drop-shadow(0 0 3px rgba(255,255,255,0.55)); }
+@keyframes discoDot { 0% { opacity: 1; } 50% { opacity: 0.35; } }
+.disco-spots { mix-blend-mode: screen; animation: discoSweep 14s ease-in-out infinite alternate; }
+.disco-spots .ds, .disco-lt .ds { animation: discoDot 1.6s steps(1) infinite; }
+.disco-lt .s1 { animation-delay: -0.53s; }
+.disco-lt .s2 { animation-delay: -1.07s; }
+.disco-lt { mix-blend-mode: screen; opacity: 0.55; transition: opacity 0.6s ease; }
+@keyframes discoSweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+#disco { cursor: pointer; }
+#disco:focus-visible { outline: none; }
+#disco:focus-visible circle:first-of-type { stroke: #fff; stroke-width: 2; stroke-dasharray: 4 3; }
+.disco-led { transition: fill 0.3s; }
+.room.disco-off .disco-lt { opacity: 0; }
+.room.disco-off .disco-dots .dd { animation: none; opacity: 0.12; }
+.room.disco-off .disco-dots { filter: none; }
+.room.disco-off .disco-led { fill: #3a1010; }
+.party-glow { mix-blend-mode: screen; animation: lavaBreathe 9s ease-in-out infinite; }
+.blk { filter: drop-shadow(0 0 4px rgba(255,255,255,0.35)); }
+.blk-glow { mix-blend-mode: screen; }
+.glitter { animation: glitterDrift 7s linear infinite; }
+.glitter.g2 { animation-duration: 10s; animation-delay: -3s; }
+@keyframes glitterDrift { 0% { transform: translateY(0); opacity: 0.9; } 50% { opacity: 0.4; } 100% { transform: translateY(-14px); opacity: 0.9; } }
+.room[data-tod="day"] .disco-lt, .room[data-tod="day"] .party-glow { opacity: 0.18; }
+.room[data-tod="dusk"] .disco-lt { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) {
+  .disco-dots .dd, .disco-spots, .disco-spots .ds, .disco-lt .ds, .party-glow, .glitter { animation: none !important; }
+}

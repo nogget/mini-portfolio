@@ -4198,6 +4198,22 @@ const CONFIG = {
   })();
 
   // =========================================================================
+  // Disco dome: click (or Enter / Space) to switch the party lights on and off
+  // =========================================================================
+  (function () {
+    const disco = $('#disco');
+    const room = $('#room');
+    if (!disco || !room) return;
+    const toggle = () => {
+      const off = room.classList.toggle('disco-off');
+      disco.setAttribute('aria-pressed', String(!off));
+      if (typeof Sound !== 'undefined') Sound.play('click');
+    };
+    disco.addEventListener('click', toggle);
+    disco.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  })();
+
+  // =========================================================================
   // Fish tank: click (or Enter) to sprinkle food; the fish swim up and eat it
   // =========================================================================
   (function () {
