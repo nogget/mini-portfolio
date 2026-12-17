@@ -220,6 +220,7 @@
         </linearGradient>
         <clipPath id="clip-caustic"><ellipse cx="290" cy="384" rx="150" ry="36"/></clipPath>
         <filter id="f-caustic" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <linearGradient id="g-cd-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fb" stop-opacity="0.85"/><stop offset="0.5" stop-color="#9fb2c9" stop-opacity="0.6"/><stop offset="1" stop-color="#4c5a70" stop-opacity="0.75"/></linearGradient>
         <radialGradient id="g-lt-pink" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stop-color="#ff9a80" stop-opacity="0.34"/>
           <stop offset="0.3" stop-color="#ff8a86" stop-opacity="0.17"/>
@@ -1408,14 +1409,20 @@
           <!-- a clear square mini-CD case lying on the desk (seen in perspective), like a collectible:
                chunky clear frame with real thickness, a latch on the left, black backing,
                a see-through disc decorated with cut-out letters and stickers -->
-          <ellipse cx="1346" cy="804" rx="64" ry="7" fill="#000" opacity="0.45" filter="url(#f-soft-sm)"/>
           <g class="cd-tag" pointer-events="none" font-family="Tahoma, Verdana, sans-serif">
-            <rect x="1306" y="810" width="80" height="15" rx="3" fill="#1a1530" fill-opacity="0.85" stroke="#ffd36b" stroke-width="1"/>
-            <text x="1346" y="821" text-anchor="middle" font-size="9" font-weight="700" fill="#ffd36b">&#9654; PLAY CD</text>
+            <rect x="1306" y="824" width="80" height="15" rx="3" fill="#1a1530" fill-opacity="0.85" stroke="#ffd36b" stroke-width="1"/>
+            <text x="1346" y="835" text-anchor="middle" font-size="9" font-weight="700" fill="#ffd36b">&#9654; PLAY CD</text>
           </g>
+          <g id="cd-case-3d" transform="translate(1346 770) scale(1.3) translate(-1346 -770)">
+          <!-- shadow: a soft wide one and a dark contact line right under the front edge -->
+          <ellipse cx="1350" cy="806" rx="66" ry="9" fill="#000" opacity="0.5" filter="url(#f-soft-sm)"/>
+          <path d="M1292 801 H1402" stroke="#000" stroke-opacity="0.55" stroke-width="2.4" filter="url(#f-soft-sm)"/>
           <g transform="translate(1290 740) scale(1 0.5)">
-            <!-- front edge: the case's thickness -->
-            <path d="M0 108 Q0 112 4 112 H108 Q112 112 112 108 V118 Q112 122 108 122 H4 Q0 122 0 118Z" fill="#b9c8da" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8"/>
+            <!-- the case's thickness: a right side and a deep front edge, lit from the screen on the left -->
+            <path d="M112 6 L116 12 V128 L112 122 Z" fill="#6f8099" fill-opacity="0.55" stroke="#fff" stroke-opacity="0.35" stroke-width="0.6"/>
+            <path d="M0 108 Q0 112 4 112 H108 Q112 112 112 108 V126 Q112 130 108 130 H4 Q0 130 0 126Z" fill="url(#g-cd-edge)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.8"/>
+            <path d="M4 114 H108" stroke="#fff" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M3 126 H109" stroke="#000" stroke-opacity="0.35" stroke-width="1"/>
             <!-- clear base and black backing card -->
             <rect x="0" y="0" width="112" height="112" rx="5" fill="#cfe2f5" fill-opacity="0.18"/>
             <rect x="6" y="6" width="100" height="100" rx="2" fill="#1b1533"/>
@@ -1434,6 +1441,8 @@
                 <rect x="-1.5" y="-11" width="3" height="5" transform="rotate(45)"/><rect x="-1.5" y="6" width="3" height="5" transform="rotate(45)"/><rect x="-11" y="-1.5" width="5" height="3" transform="rotate(45)"/><rect x="6" y="-1.5" width="5" height="3" transform="rotate(45)"/></g>
               <circle r="5" fill="#120e22"/>
             </g>
+            <!-- the disc's shadow on the backing card, so it looks raised off the hub -->
+            <circle cx="61" cy="62" r="45" fill="#000" opacity="0.5" filter="url(#f-soft-sm)"/>
             <!-- the disc (click it to play) -->
             <g transform="translate(58 56) scale(1.32)">
               <g class="disc-btn" id="disc-mix4" data-disc="mix4" data-art="#cd-clear" tabindex="0" role="button" aria-label="CD-R: Aya's Mix #4. Put it in the computer's CD drive and play it.">
@@ -1455,6 +1464,8 @@
                 <path transform="translate(14 -24) rotate(14)" d="M0 3 C-6 -1 -4 -6 0 -3 C4 -6 6 -1 0 3Z" fill="#ff5c9a" stroke="#fff" stroke-width="1" paint-order="stroke"/>
                 <!-- a bubble tea sticker -->
                 <g transform="translate(25 4) rotate(8)"><rect x="-5" y="-7" width="10" height="13" rx="2" fill="#fff" stroke="#111" stroke-width="0.4"/><path d="M-3 -4 h6 l-0.6 8 h-4.8z" fill="#f3d9b8"/><g fill="#4a2c1a"><circle cx="-1.2" cy="2.6" r="0.7"/><circle cx="1" cy="2.8" r="0.7"/></g><path d="M1 -4 l1.4 -3" stroke="#ff5c9a" stroke-width="0.9"/></g>
+                <circle r="34" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="60 154" transform="rotate(200)"/>
+                <circle r="34.6" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="70 148" transform="rotate(20)"/>
                 <circle class="disc-ring" r="37" fill="none" stroke="#ffd36b" stroke-width="2.4"/>
               </g>
             </g>
@@ -1475,6 +1486,7 @@
             <path d="M8 2 H80" stroke="#fff" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>
             <path d="M2 10 V60" stroke="#fff" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round"/>
             </g>
+          </g>
           </g>
         </g>
 

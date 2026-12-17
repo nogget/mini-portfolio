@@ -3809,7 +3809,7 @@ const CONFIG = {
     const cones = $$('.spk-cone', scene);
     const discEl = (id) => $(`.disc-btn[data-disc="${id}"]`, scene);
     // where each disc sits on the desk (and how to stretch the flying disc to match it)
-    const HOME = { mix4: { x: 1348, y: 768, sx: 1.32, sy: 1.32 } };
+    const HOME = { mix4: { x: 1348.6, y: 767.4, sx: 1.72, sy: 1.72 } }; // the case is drawn at 1.3x (#cd-case-3d)
     const TRAY = { x: 1171, y: 301, sx: 1.3, sy: 0.4 };
     let loaded = null;
     let busy = false;
