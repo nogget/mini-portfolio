@@ -1884,38 +1884,77 @@ const CONFIG = {
         home: '<svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8" fill="none" stroke="#a33" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="#f6e3a8" stroke="#7a5a20" stroke-width="1.2"/><rect x="10" y="14" width="4" height="6" fill="#b5651d"/><rect x="15" y="5" width="2.5" height="4" fill="#a33"/></svg>',
         fav: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M12 10.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#ffef7a" stroke="#c48a00" stroke-width=".8"/></svg>',
         folders: '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M3 10h18v10H3z" fill="#ffe08a" stroke="#a8801e"/></svg>',
+        history: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff" stroke="#3a5fa0" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/><path d="M2 9l3 4 3-4z" fill="#2fa83a" stroke="#145c1c" stroke-width=".8"/></svg>',
+        mail: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" fill="#fff" stroke="#6b6b6b"/><path d="M2 6l10 8 10-8" fill="none" stroke="#6b6b6b" stroke-width="1.2"/><path d="M15 3h6v4h-6z" fill="#ffe46b" stroke="#a8801e" stroke-width=".8"/></svg>',
+        print: '<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="7" fill="#fff" stroke="#6b6b6b"/><rect x="2" y="9" width="20" height="9" rx="1.5" fill="#d4d0c8" stroke="#555"/><rect x="6" y="15" width="12" height="6" fill="#fff" stroke="#6b6b6b"/><circle cx="18" cy="12" r="1" fill="#2fa83a"/></svg>',
+        go: '<svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2" fill="#2fa83a" stroke="#145c1c"/><path d="M4 8h6M8 5l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        page: '<svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#6b7a99"/><path d="M10 1v3h3" fill="#dde4f0" stroke="#6b7a99"/><circle cx="8" cy="10" r="3" fill="none" stroke="#1f7ae0" stroke-width="1.4"/><path d="M5.5 10h5" stroke="#1f7ae0" stroke-width="1.2"/></svg>',
         stop: '<svg viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#d92b2b" stroke="#7a1010" stroke-width="1.2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
         search: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#bfe6ff" stroke="#1d5fd0" stroke-width="2.4"/><path d="M14.5 14.5 21 21" stroke="#7a5a20" stroke-width="3.4" stroke-linecap="round"/></svg>',
         ie: '<svg viewBox="0 0 48 48"><defs><linearGradient id="ie-b" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="34" y2="40"><stop offset="0" stop-color="#7cd0ff"/><stop offset=".55" stop-color="#1f7ae0"/><stop offset="1" stop-color="#0a3fa8"/></linearGradient><linearGradient id="ie-y" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><g transform="rotate(-30 24 26)"><path d="M1 26A23 9.5 0 0 1 47 26A22 6 0 0 0 1 26Z" fill="url(#ie-y)"/></g><path d="M35.5 26A11.5 11.5 0 1 0 32.8 33.4" fill="none" stroke="url(#ie-b)" stroke-width="7.5"/><rect x="15" y="23.2" width="24.3" height="5" fill="url(#ie-b)"/><path d="M17 18a9 9 0 0 1 8-5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-30 24 26)"><path d="M47 26A23 9.5 0 0 1 1 26A22 6 0 0 0 47 26Z" fill="url(#ie-y)"/></g></svg>',
         globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#3a8ef0" stroke="#164f9e"/><path d="M4 5c2 1 2 3 1 4s1 3 2 3M10 3c-1 2 1 3 2 3s1 2 0 3" fill="none" stroke="#5fd05f" stroke-width="1.6"/></svg>',
         goggles: '<svg viewBox="0 0 32 16"><path d="M2 6c0-2 2-3 4-3h20c2 0 4 1 4 3" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="9" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><circle cx="23" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><path d="M14.5 9h3" stroke="#222" stroke-width="2"/><path d="M6.5 7.5l2-2M20.5 7.5l2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>',
       };
-      const bigBtn = (name, label) => h('button', { type: 'button', class: 'nwn-btn', 'aria-label': label }, h('span', { class: 'nwn-ic', html: BI[name] }), h('span', null, label));
-      const backBtn = bigBtn('back', 'Back');
-      const fwdBtn = bigBtn('fwd', 'Forward');
+      // IE6 "selective text on right": icon, then a label on some buttons, then a drop arrow on some
+      const bigBtn = (name, label, text, drop) => h('button', { type: 'button', class: 'nwn-btn' + (text ? ' has-text' : ''), 'aria-label': label, title: label },
+        h('span', { class: 'nwn-ic', html: BI[name] }), text ? h('span', { class: 'nwn-lbl' }, label) : null, drop ? h('span', { class: 'nwn-drop', 'aria-hidden': 'true' }, '\u25BE') : null);
+      const backBtn = bigBtn('back', 'Back', true, true);
+      const fwdBtn = bigBtn('fwd', 'Forward', false, true);
       const stopBtn = bigBtn('stop', 'Stop');
       const refreshBtn = bigBtn('reload', 'Refresh');
       const homeBtn = bigBtn('home', 'Home');
-      const favBtn = bigBtn('fav', 'Favorites');
-      const foldersBtn = bigBtn('folders', 'Folders');
-      const searchBtn = bigBtn('search', 'Search');
+      const searchBtn = bigBtn('search', 'Search', true);
+      const favBtn = bigBtn('fav', 'Favorites', true);
+      const histBtn = bigBtn('history', 'History');
+      const mailBtn = bigBtn('mail', 'Mail', false, true);
+      const printBtn = bigBtn('print', 'Print');
+      const grip = () => h('span', { class: 'nwn-grip', 'aria-hidden': 'true' });
       const address = h('input', { type: 'text', 'aria-label': 'Address', spellcheck: 'false', list: 'nwn-typed' });
       const typed = h('datalist', { id: 'nwn-typed' });
-      const goBtn = h('button', { type: 'button', class: 'nwn-go' }, 'Go');
+      const goBtn = h('button', { type: 'button', class: 'nwn-go' }, h('span', { class: 'nwn-st-ic', html: BI.go }), 'Go');
+      const addrDrop = h('button', { type: 'button', class: 'nwn-combo-btn', 'aria-label': 'Show typed addresses', tabindex: '-1' }, '\u25BE');
       const view = h('div', { class: 'nwn-view' });
       const statusText = h('span', null, 'Done');
-      const status = h('div', { class: 'statusbar nwn-status' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), statusText, h('span', { class: 'nwn-zone' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), 'Internet'));
+      // IE6 status bar: sunken panes (message, progress, two small blanks, the security zone)
+      const status = h('div', { class: 'statusbar nwn-status' },
+        h('span', { class: 'nwn-pane nwn-pane-msg' }, h('span', { class: 'nwn-st-ic', html: BI.page }), statusText),
+        h('span', { class: 'nwn-pane nwn-pane-prog' }, h('i')),
+        h('span', { class: 'nwn-pane nwn-pane-sm' }), h('span', { class: 'nwn-pane nwn-pane-sm' }),
+        h('span', { class: 'nwn-pane nwn-zone' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), 'Internet'));
       const setStatus = (t) => { statusText.textContent = t; };
 
       // Links bar (Favorites shows and hides it)
-      const fav = h('div', { class: 'favbar', 'aria-label': 'Favorites' }, h('strong', null, 'Links:'));
-      [['Aya\u2019s Web Corner', START_PAGE], ['Arcade', GAMES_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(([label, href]) => {
+      const LINKS = [['Aya\u2019s Web Corner', START_PAGE], ['Arcade', GAMES_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin], ['Plain portfolio', '#recruiter']];
+      const linkTo = (label, href) => {
         const ext = href.startsWith('http');
-        const a = h('a', { href: ext ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
-        if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
-        fav.append(a);
-      });
-      fav.append(h('a', { href: '#recruiter' }, 'Plain portfolio'));
+        const a = h('a', { href: ext || href.startsWith('#') ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, h('span', { class: 'nwn-st-ic', html: BI.page }), label);
+        if (!ext && !href.startsWith('#')) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
+        return a;
+      };
+      const fav = h('div', { class: 'favbar nwn-band', 'aria-label': 'Links' }, grip(), h('span', { class: 'nwn-band-lbl' }, 'Links'), ...LINKS.map(([l, href]) => linkTo(l, href)));
+      // the Explorer bar: Favorites or History in a pane on the left
+      const sideTitle = h('span', null);
+      const sideList = h('ul', { class: 'nwn-side-list' });
+      const side = h('aside', { class: 'nwn-side', hidden: true },
+        h('div', { class: 'nwn-side-head' }, sideTitle, h('button', { type: 'button', class: 'nwn-side-x', 'aria-label': 'Close', onclick: () => showSide(null) }, '\u2715')),
+        sideList);
+      let sideKind = null;
+      function showSide(kind) {
+        sideKind = sideKind === kind ? null : kind;
+        side.hidden = !sideKind;
+        favBtn.classList.toggle('on', sideKind === 'fav');
+        histBtn.classList.toggle('on', sideKind === 'history');
+        if (!sideKind) return;
+        sideList.textContent = '';
+        if (sideKind === 'fav') {
+          sideTitle.textContent = 'Favorites';
+          sideList.append(h('li', { class: 'nwn-side-folder' }, '\u{1F4C1} Links'), ...LINKS.map(([l, href]) => h('li', null, linkTo(l, href))));
+        } else {
+          sideTitle.textContent = 'History';
+          const seen = [...new Set(history)].map((u) => [u === START_PAGE ? 'Aya\u2019s Web Corner' : u === GAMES_PAGE ? 'Aya\u2019s Arcade' : u.replace(/^.*\//, '') || u, u]);
+          sideList.append(h('li', { class: 'nwn-side-folder' }, '\u{1F4C5} Today'), ...seen.map(([l, u]) => h('li', null, linkTo(l, u))));
+        }
+      }
 
       // the Goggles Toolbar, like the search toolbars everyone had installed in 2001
       const gq = h('input', { type: 'text', 'aria-label': 'Search the web with Goggles', placeholder: 'Search the Web...' });
@@ -1934,14 +1973,15 @@ const CONFIG = {
         // IE5 layout: menu bar and button bar stacked, the spinning-e box beside both,
         // then the address bar on its own full-width row
         h('div', { class: 'nwn-top' },
-          menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
-          h('div', { class: 'nwn-toolbar' },
+          h('div', { class: 'nwn-band nwn-menuband' }, grip(), menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help')),
+          h('div', { class: 'nwn-band nwn-toolbar' }, grip(),
             backBtn, fwdBtn, stopBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
-            searchBtn, favBtn, foldersBtn),
+            searchBtn, favBtn, histBtn, h('span', { class: 'nwn-sep' }), mailBtn, printBtn),
           h('span', { class: 'nwn-throbber', 'aria-hidden': 'true', html: BI.ie })),
-        h('div', { class: 'nwn-addrbar' },
-          h('label', { class: 'nwn-addr' }, h('span', null, 'Address'), h('span', { class: 'nwn-addr-box' }, h('span', { class: 'nwn-st-ic', html: BI.ie }), address), typed, goBtn)),
-        gbar, fav, view, status);
+        h('div', { class: 'nwn-band nwn-addrbar' }, grip(),
+          h('label', { class: 'nwn-addr' }, h('span', null, 'Address'),
+            h('span', { class: 'nwn-addr-box' }, h('span', { class: 'nwn-st-ic', html: BI.page }), address, addrDrop), typed), goBtn),
+        fav, gbar, h('div', { class: 'nwn-main' }, side, view), status);
 
       function absolute(url) {
         if (url === START_PAGE || /^(https?:\/\/)?(www\.)?(nogget|ayanne)\.net\/?$/i.test(url)) return START_PAGE;
@@ -2178,12 +2218,14 @@ const CONFIG = {
       homeBtn.addEventListener('click', () => go(START_PAGE));
       refreshBtn.addEventListener('click', () => render(history[index] || START_PAGE));
       stopBtn.addEventListener('click', () => { clearTimeout(root._spin); root.classList.remove('loading'); setStatus('Done'); });
-      favBtn.addEventListener('click', () => { fav.hidden = !fav.hidden; favBtn.classList.toggle('on', !fav.hidden); });
-      foldersBtn.addEventListener('click', () => openDocuments());
+      favBtn.addEventListener('click', () => showSide('fav'));
+      histBtn.addEventListener('click', () => showSide('history'));
+      mailBtn.addEventListener('click', () => openContact());
+      printBtn.addEventListener('click', () => { Sound.play('error'); setStatus('No printer installed. (The printer is in the den, and it\u2019s out of ink.)'); });
+      addrDrop.addEventListener('click', () => { address.focus(); address.select(); });
       searchBtn.addEventListener('click', () => { gq.focus(); gq.select(); });
       goBtn.addEventListener('click', () => go(address.value.trim() || START_PAGE, true));
       address.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(address.value.trim() || START_PAGE, true); });
-      favBtn.classList.add('on');
 
       root.navigate = (url) => go(url);
       return root;
