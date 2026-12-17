@@ -1,5 +1,6 @@
 import { ethers } from "ethers";
 import abi from "../abi/PairPlayABI.json";
+import { DEMO_MODE, demoContract, demoMediaUrl } from "./demo";
 
 export const DEFAULT_CONTRACT_ADDRESS = "0x487D85196E5D1C079A20b1c36449EC27a3105530";
 
@@ -17,12 +18,14 @@ export function formatEth(value) {
 }
 
 export async function getReadContract(contractAddress) {
+  if (DEMO_MODE) return demoContract;
   const provider = new ethers.BrowserProvider(window.ethereum);
   const contract = new ethers.Contract(contractAddress, abi, provider);
   return contract;
 }
 
 export async function getWriteContract(contractAddress) {
+  if (DEMO_MODE) return demoContract;
   const provider = new ethers.BrowserProvider(window.ethereum);
   await provider.send("eth_requestAccounts", []);
   const signer = await provider.getSigner();
@@ -65,7 +68,7 @@ export async function loadDashboardData(contractAddress, walletAddress) {
       statusLabel: STATUS_LABELS[statusNumber] || "Unknown",
       reportCount: Number(video.reportCount),
       tipBalanceEth: formatEth(video.tipBalance),
-      ipfsUrl: video.ipfsHash ? `https://ipfs.io/ipfs/${video.ipfsHash}` : "#",
+      ipfsUrl: video.ipfsHash ? (DEMO_MODE ? demoMediaUrl(video.ipfsHash) || "#" : `https://ipfs.io/ipfs/${video.ipfsHash}`) : "#",
     });
   }
 

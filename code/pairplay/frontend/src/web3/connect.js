@@ -1,4 +1,5 @@
 import { ethers } from "ethers";
+import { DEMO_MODE, demoConnectWallet } from "./demo";
 
 export async function getBrowserProvider() {
   const provider = new ethers.BrowserProvider(window.ethereum);
@@ -6,6 +7,7 @@ export async function getBrowserProvider() {
 }
 
 export async function connectWallet() {
+  if (DEMO_MODE) return demoConnectWallet();
   if (!window.ethereum) {
     alert("Please install MetaMask.");
     return null;

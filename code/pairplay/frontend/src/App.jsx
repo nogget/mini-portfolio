@@ -2,6 +2,7 @@ import { uploadToIPFS } from "./web3/ipfs";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { ethers } from "ethers";
 import "./App.css";
+import { DEMO_MODE, demoMediaUrl, demoThumbUrl, resetDemo } from "./web3/demo";
 import { connectWallet, shortenAddress } from "./web3/connect";
 import {
   DEFAULT_CONTRACT_ADDRESS,
@@ -21,7 +22,7 @@ const EMPTY_REVIEW = { videoId: "" };
 const EMPTY_ASSIGN = { address: "", role: "2" };
 const EMPTY_LOOKUP = { videoId: "1" };
 
-const getIpfsUrl = (hash) => hash ? `https://ipfs.io/ipfs/${hash}` : null;
+const getIpfsUrl = (hash) => hash ? (DEMO_MODE ? demoMediaUrl(hash) : `https://ipfs.io/ipfs/${hash}`) : null;
 const formatIpfsHash = (hash) => hash ? `${hash.slice(0, 10)}…${hash.slice(-6)}` : "No IPFS hash";
 
 /* ── icons ─────────────────────────────────────────────── */
@@ -121,7 +122,7 @@ function NowPlayingPanel({ video }) {
           className="secondary-button"
           style={{ fontSize: "0.78rem", padding: "0.55rem 1rem" }}
         >
-          Open on IPFS ↗
+          {DEMO_MODE ? "Open video ↗" : "Open on IPFS ↗"}
         </a>
       )}
     </section>
@@ -171,6 +172,9 @@ function VideoCardPreview({ video, isExpanded, onToggle }) {
         <div className="card-preview-placeholder">
           <div className="preview-frame-lines" aria-hidden="true" />
           <div className="preview-play-btn">▶</div>
+          {DEMO_MODE && demoThumbUrl(video?.ipfsHash) && (
+            <img className="card-preview-thumb" src={demoThumbUrl(video.ipfsHash)} alt="" loading="lazy" />
+          )}
           <span>{src ? "Stream preview" : "No media"}</span>
           <small>{formatIpfsHash(video?.ipfsHash)}</small>
         </div>
@@ -198,7 +202,9 @@ function App() {
   const [assignForm,      setAssignForm]      = useState(EMPTY_ASSIGN);
   const [reportedIds,     setReportedIds]     = useState([]);
   const [statusMessage,   setStatusMessage]   = useState(
-    "Connect your wallet, paste the deployed PairPlay contract address, and click refresh."
+    DEMO_MODE
+      ? "Demo mode: a pretend wallet and an in-browser copy of the contract. Try playing, tipping, uploading and moderating."
+      : "Connect your wallet, paste the deployed PairPlay contract address, and click refresh."
   );
   const [isBusy, setIsBusy] = useState(false);
 
@@ -213,6 +219,12 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
   }, [isDark]);
+
+  /* Demo mode: connect the pretend wallet right away so the site opens full of videos */
+  useEffect(() => {
+    if (DEMO_MODE) handleConnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /* Mount animation trigger */
   useEffect(() => {
@@ -433,6 +445,16 @@ function App() {
   /* ─ render ─────────────────────────────────────────── */
   return (
     <div className="app-shell">
+      {DEMO_MODE && (
+        <div className="demo-banner" role="note">
+          {window.self === window.top && (
+            <a className="demo-back" href="../../#card-pairplay">← Back to Aya’s portfolio</a>
+          )}
+          <strong>Demo mode</strong>
+          <span>Pretend wallet and sample videos, nothing touches a real blockchain. Tips, uploads and moderation are saved in this browser.</span>
+          <button type="button" onClick={() => { resetDemo(); window.location.reload(); }}>Reset demo</button>
+        </div>
+      )}
 
       {/* ── Ambient background ── */}
       <div className="bg-orb bg-orb-1" aria-hidden="true" />

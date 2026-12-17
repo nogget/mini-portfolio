@@ -29,6 +29,33 @@ const CONFIG = {
   pairplayDemo: 'demos/pairplay/',
   pairplayCode: 'https://github.com/nogget/mini-portfolio/tree/main/code/pairplay',
   pairplayZip: 'downloads/pairplay-source.zip',
+
+  // Date/Time Properties (click the wall calendar) shows events from these PUBLIC
+  // Google Calendars only. Never list a personal calendar here: anything listed is
+  // readable by visitors. To show your own events, make a separate calendar just for
+  // the portfolio, set it to public, and add its "Calendar ID" below.
+  // The wall calendar opens my schedule: these Google Calendars, shown together.
+  // Visitors can only see a calendar that is public: Google Calendar > Settings > the
+  // calendar > "Make available to public". Pick "See only free/busy (hide details)" there
+  // to show when you're busy without showing what the events are.
+  scheduleCalendars: [
+    { id: 'xnogget@gmail.com', color: '#039BE5' },
+    { id: 'en.usa#holiday@group.v.calendar.google.com', color: '#0B8043' },
+  ],
+  // Public iCal feed of the same calendar: the schedule window's "Subscribe (iCal)" link.
+  icalUrl: 'https://calendar.google.com/calendar/ical/xnogget%40gmail.com/public/basic.ics',
+  // Google Calendar "add this calendar" link: the schedule window's "Add to Google Calendar" button.
+  addCalendarUrl: 'https://calendar.google.com/calendar/u/0?cid=eG5vZ2dldEBnbWFpbC5jb20',
+  publicCalendars: [
+    { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'US Holidays', color: '#0B8043' },
+  ],
+  // A Google API key restricted to the Calendar API and your site's address.
+  // Without one, the calendar shows built-in US holidays.
+  googleApiKey: '',
+  // "Book a Meeting": a booking page (for example a Google Calendar appointment
+  // schedule link). Without one, the button opens a ready-to-send email instead.
+  bookingUrl: '',
+  calendarTimeZone: 'America/Los_Angeles',
 };
 
 (function () {
@@ -158,6 +185,7 @@ const CONFIG = {
     docs: '<svg viewBox="0 0 48 48"><path d="M4 12h15l4 4h21v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#e8b84a"/><rect x="12" y="8" width="22" height="26" fill="#fff" stroke="#9aa"/><path d="M15 14h16M15 18h16M15 22h12" stroke="#7a8db8" stroke-width="2"/><path d="M4 20h40v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#f7d36b"/></svg>',
     projects: '<svg viewBox="0 0 48 48"><path d="M4 12h15l4 4h21v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#e8b84a"/><path d="M4 18h40v22a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#f7d36b"/><path d="M26 22l-6 10h5l-3 8 9-12h-5l3-6z" fill="#2f6fe0"/></svg>',
     resume: '<svg viewBox="0 0 48 48"><path d="M10 4h20l8 8v32H10z" fill="#fff" stroke="#7a8aa6" stroke-width="2"/><path d="M30 4v8h8" fill="#dfe7f5" stroke="#7a8aa6" stroke-width="2"/><circle cx="19" cy="17" r="4" fill="#2f6fe0"/><path d="M14 27h20M14 31h20M14 35h14" stroke="#2f6fe0" stroke-width="2"/></svg>',
+    ie: '<svg viewBox="0 0 48 48"><defs><linearGradient id="ie-b" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="34" y2="40"><stop offset="0" stop-color="#7cd0ff"/><stop offset=".55" stop-color="#1f7ae0"/><stop offset="1" stop-color="#0a3fa8"/></linearGradient><linearGradient id="ie-y" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><g transform="rotate(-30 24 26)"><path d="M1 26A23 9.5 0 0 1 47 26A22 6 0 0 0 1 26Z" fill="url(#ie-y)"/></g><path d="M35.5 26A11.5 11.5 0 1 0 32.8 33.4" fill="none" stroke="url(#ie-b)" stroke-width="7.5"/><rect x="15" y="23.2" width="24.3" height="5" fill="url(#ie-b)"/><path d="M17 18a9 9 0 0 1 8-5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-30 24 26)"><path d="M47 26A23 9.5 0 0 1 1 26A22 6 0 0 0 47 26Z" fill="url(#ie-y)"/></g></svg>',
     globe: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#3b8de8"/><path d="M14 14c6 2 4 8 10 8s4 8-2 10M30 9c-2 5 4 7 8 7M32 36c0-4 4-6 6-4" fill="none" stroke="#7ee27a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="18" fill="none" stroke="#1d4fa8" stroke-width="2"/><ellipse cx="18" cy="16" rx="7" ry="4" fill="#fff" opacity=".3"/></svg>',
     mail: '<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="2" fill="#fff" stroke="#6b7da3" stroke-width="2"/><path d="M5 13l19 14 19-14" fill="none" stroke="#6b7da3" stroke-width="2"/><circle cx="37" cy="34" r="8" fill="#f5b900"/><path d="M37 30v5M37 37.5v.5" stroke="#5a3a00" stroke-width="2.4" stroke-linecap="round"/></svg>',
     bin: '<svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#d8e4f0" stroke="#7a8aa6" stroke-width="2"/><rect x="9" y="10" width="30" height="5" rx="2" fill="#b8c7da" stroke="#7a8aa6" stroke-width="2"/><path d="M19 19l1 18M24 19v18M29 19l-1 18" stroke="#7a8aa6" stroke-width="2"/><path d="M16 9c2-4 6-2 8-5 2 3 6 1 8 5" fill="#f4f0e0" stroke="#999"/></svg>',
@@ -264,7 +292,7 @@ const CONFIG = {
   const osRoot = $('#os');
 
   // zoom > 1 pulls the camera back a little so more of the room fits
-  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1 };
+  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 0.97 };
   let pointer = { x: 0, y: 0 };
   let target = { x: 0, y: 0 };
   let zoomed = false;
@@ -329,7 +357,7 @@ const CONFIG = {
   let suppressClick = false;
   room.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse') return;
-    if (event.target.closest('.nameplate, .skip-room, .tilt-btn')) return;
+    if (event.target.closest('.nameplate, .skip-room, .tilt-btn, .rw, .np-reopen')) return;
     drag = { x: event.clientX, y: event.clientY, panX: VIEW.panX, moved: false };
   });
   room.addEventListener('pointermove', (event) => {
@@ -436,6 +464,626 @@ const CONFIG = {
     }
   });
   fitViewBox();
+
+  // =========================================================================
+  // Settings: Control Panel > Customize. Saved in this browser (localStorage).
+  // =========================================================================
+  // Mouse pointer trails, the classic Windows 98 mouse setting
+  const Trails = (function () {
+    const ARROW = '<svg viewBox="0 0 12 19"><path d="M.5.5v15.5l3.8-3.7 2.6 6 2.1-.9-2.6-6h5.3z" fill="#fff" stroke="#000"/></svg>';
+    let dots = [];
+    let pts = [];
+    let raf = null;
+    let idle = 0;
+    function move(e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      pts.unshift([e.clientX, e.clientY]);
+      pts.length = Math.min(pts.length, 24);
+      idle = 0;
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    function draw() {
+      idle += 1;
+      dots.forEach((d, i) => {
+        const p = pts[(i + 1) * 3];
+        if (p) { d.style.transform = `translate(${p[0]}px, ${p[1]}px)`; d.style.opacity = String(0.6 - i * 0.1); } else d.style.opacity = '0';
+      });
+      if (idle > 45) { pts = []; dots.forEach((d) => { d.style.opacity = '0'; }); raf = null; return; }
+      if (pts.length) { pts.unshift(pts[0]); pts.length = Math.min(pts.length, 24); }
+      raf = requestAnimationFrame(draw);
+    }
+    function set(on) {
+      if (on && !dots.length) {
+        dots = [0, 1, 2, 3, 4].map(() => { const d = h('span', { class: 'mouse-trail', 'aria-hidden': 'true', html: ARROW }); document.body.append(d); return d; });
+        window.addEventListener('pointermove', move, { passive: true });
+      } else if (!on && dots.length) {
+        window.removeEventListener('pointermove', move);
+        dots.forEach((d) => d.remove());
+        dots = []; pts = [];
+      }
+    }
+    return { set };
+  })();
+
+  // ===================== ARCADE: three small browser games =====================
+  // Original games in classic genres. Each run(canvas, setScore) returns stop().
+  function arcadeLoop(canvas, tick) {
+    let raf = 0, alive = true, lastT = 0;
+    const frame = (t) => {
+      if (!alive || !canvas.isConnected) return;
+      const dt = Math.min(50, t - (lastT || t)); lastT = t;
+      tick(dt);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }
+  function arcadeInput(canvas, onKey, onPoint) {
+    const keys = new Set();
+    // keys count while the game's window is the active one (not while typing in a box)
+    const mine = (e) => {
+      if (!canvas.isConnected) return false;
+      const t = e.target;
+      if (t !== canvas && t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return false;
+      const win = canvas.closest('.win');
+      return !win || (!win.hidden && !win.classList.contains('inactive'));
+    };
+    const GAME_KEYS = /^(Arrow(Up|Down|Left|Right)| |Enter|[wasdWASD])$/;
+    const kd = (e) => { if (!mine(e) || !GAME_KEYS.test(e.key)) return; e.preventDefault(); keys.add(e.key); if (onKey) onKey(e.key, true); };
+    const ku = (e) => { if (!keys.has(e.key)) return; keys.delete(e.key); if (onKey) onKey(e.key, false); };
+    const pt = (type) => (e) => {
+      if (type === 'down') canvas.focus({ preventScroll: true });
+      const r = canvas.getBoundingClientRect();
+      const p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+      if (onPoint && p) onPoint(type, ((p.clientX - r.left) / r.width) * canvas.width, ((p.clientY - r.top) / r.height) * canvas.height);
+      if (e.cancelable && type === 'down' && e.type === 'touchstart') e.preventDefault();
+    };
+    const down = pt('down'), move = pt('move'), up = pt('up');
+    document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
+    canvas.addEventListener('mousedown', down); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+    canvas.addEventListener('touchstart', down, { passive: false }); canvas.addEventListener('touchmove', move, { passive: true }); canvas.addEventListener('touchend', up);
+    return { keys, off: () => { document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); canvas.removeEventListener('mousedown', down); canvas.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); canvas.removeEventListener('touchstart', down); canvas.removeEventListener('touchmove', move); canvas.removeEventListener('touchend', up); } };
+  }
+  function arcadeText(ctx, lines, W, H) {
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, H / 2 - 30, W, 60);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffe46b'; ctx.font = 'bold 16px "Comic Sans MS", cursive';
+    ctx.fillText(lines[0], W / 2, H / 2 - 4);
+    ctx.fillStyle = '#fff'; ctx.font = '11px Tahoma, sans-serif'; ctx.fillText(lines[1], W / 2, H / 2 + 16);
+  }
+  const ARCADE = [
+    { id: 'flake', name: 'Flake Chase', blurb: 'Snake, but a goldfish', help: 'Arrow keys or WASD to swim (or swipe, or use the arrow buttons). Eat flakes, grow a tail, don\u2019t bump the glass or yourself.', pad: true,
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#0e2a4a"/><circle cx="20" cy="16" r="5" fill="#ff8a1f"/><circle cx="13" cy="16" r="4" fill="#ff8a1f" opacity=".7"/><circle cx="7" cy="16" r="3" fill="#ff8a1f" opacity=".45"/><circle cx="27" cy="9" r="2" fill="#ffe46b"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, S = 16, CW = W / S, CH = H / S;
+        let snake, dir, next, food, acc, over, score, started, swipe = null;
+        const place = () => { do { food = { x: Math.floor(Math.random() * CW), y: Math.floor(Math.random() * CH) }; } while (snake.some((p) => p.x === food.x && p.y === food.y)); };
+        const reset = () => { snake = [{ x: 8, y: 7 }, { x: 7, y: 7 }, { x: 6, y: 7 }]; dir = { x: 1, y: 0 }; next = dir; acc = 0; over = false; score = 0; started = false; setScore(0); place(); };
+        const turn = (x, y) => { if (x === -dir.x && y === -dir.y) { started = true; return; } next = { x, y }; started = true; };
+        const input = arcadeInput(canvas, (k, down) => {
+          if (!down) return;
+          if (over && (k === ' ' || k === 'Enter')) { reset(); return; }
+          const m = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[k];
+          if (m) turn(m[0], m[1]); else if (k === ' ') started = true;
+        }, (type, x, y) => {
+          // swipe to steer; a plain tap just starts (or restarts) the game
+          if (type === 'down') { swipe = { x, y }; return; }
+          if (type !== 'up' || !swipe) return;
+          const dx = x - swipe.x, dy = y - swipe.y; swipe = null;
+          if (Math.hypot(dx, dy) < 12) { if (over) reset(); else started = true; return; }
+          if (over) return;
+          if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0); else turn(0, Math.sign(dy));
+        });
+        reset();
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (started && !over) {
+            acc += dt;
+            const speed = Math.max(60, 120 - score * 2);
+            while (acc > speed) {
+              acc -= speed; dir = next;
+              const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+              if (head.x < 0 || head.y < 0 || head.x >= CW || head.y >= CH || snake.some((p) => p.x === head.x && p.y === head.y)) { over = true; Sound.play('error'); break; }
+              snake.unshift(head);
+              if (head.x === food.x && head.y === food.y) { score += 1; setScore(score); place(); } else snake.pop();
+            }
+          }
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1e5aa8'); g.addColorStop(1, '#0c2850');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#d9a35a'; ctx.fillRect(0, H - 4, W, 4);
+          ctx.fillStyle = '#ffe46b'; ctx.beginPath(); ctx.arc(food.x * S + 8, food.y * S + 8, 3.5, 0, 7); ctx.fill();
+          snake.forEach((p, i) => {
+            ctx.globalAlpha = i ? Math.max(0.35, 1 - i * 0.04) : 1; ctx.fillStyle = '#ff8a1f';
+            ctx.beginPath(); ctx.arc(p.x * S + 8, p.y * S + 8, i ? 6 : 7.5, 0, 7); ctx.fill();
+          });
+          ctx.globalAlpha = 1; const hd = snake[0];
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3 + dir.y * 2, hd.y * S + 8 + dir.y * 3 - dir.x * 2, 2.4, 0, 7); ctx.fill();
+          ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3.6 + dir.y * 2, hd.y * S + 8 + dir.y * 3.6 - dir.x * 2, 1.2, 0, 7); ctx.fill();
+          if (!started && !over) arcadeText(ctx, ['FLAKE CHASE', 'Press an arrow key, or tap, to start'], W, H);
+          if (over) arcadeText(ctx, ['GAME OVER', 'Score ' + score + ' \u2022 Space or tap to play again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+    { id: 'bricks', name: 'Brick Bash', blurb: 'Bounce the ball, smash bricks', help: 'Move the mouse (or drag, or use arrow keys) to slide the paddle. Click or Space to launch. 3 lives.',
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#111"/><g><rect x="2" y="4" width="8" height="4" fill="#ff5c9a"/><rect x="12" y="4" width="8" height="4" fill="#ffe46b"/><rect x="22" y="4" width="8" height="4" fill="#7fe6ff"/><rect x="7" y="10" width="8" height="4" fill="#b4ff6b"/><rect x="17" y="10" width="8" height="4" fill="#c07aff"/></g><circle cx="17" cy="21" r="2" fill="#fff"/><rect x="10" y="27" width="12" height="3" fill="#d4d0c8"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height;
+        const COLORS = ['#ff5c9a', '#ffb05c', '#ffe46b', '#b4ff6b', '#7fe6ff'];
+        let pad, ball, bricks, lives, score, held, over, won;
+        const newBricks = () => { bricks = []; for (let r = 0; r < 5; r += 1) for (let c = 0; c < 8; c += 1) bricks.push({ x: 8 + c * 38.5, y: 26 + r * 14, w: 34, h: 10, c: COLORS[r], hit: false }); };
+        const serve = () => { held = true; ball = { x: pad.x, y: H - 26, vx: 0, vy: 0, r: 4 }; };
+        const reset = () => { pad = { x: W / 2, w: 52 }; lives = 3; score = 0; over = false; won = false; setScore(0); newBricks(); serve(); };
+        const launch = () => { if (over || won) { reset(); return; } if (held) { held = false; ball.vx = (Math.random() - 0.5) * 0.25; ball.vy = -0.22; } };
+        const input = arcadeInput(canvas, (k, down) => { if (down && (k === ' ' || k === 'Enter')) launch(); }, (type, x) => { pad.x = Math.max(pad.w / 2, Math.min(W - pad.w / 2, x)); if (type === 'down') launch(); });
+        reset();
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (input.keys.has('ArrowLeft') || input.keys.has('a')) pad.x = Math.max(pad.w / 2, pad.x - dt * 0.35);
+          if (input.keys.has('ArrowRight') || input.keys.has('d')) pad.x = Math.min(W - pad.w / 2, pad.x + dt * 0.35);
+          if (held) { ball.x = pad.x; ball.y = H - 26; }
+          else if (!over && !won) {
+            ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+            if (ball.x < ball.r || ball.x > W - ball.r) { ball.vx *= -1; ball.x = Math.max(ball.r, Math.min(W - ball.r, ball.x)); }
+            if (ball.y < ball.r) { ball.vy = Math.abs(ball.vy); }
+            if (ball.vy > 0 && ball.y > H - 22 - ball.r && ball.y < H - 14 && Math.abs(ball.x - pad.x) < pad.w / 2 + ball.r) {
+              const off = (ball.x - pad.x) / (pad.w / 2); const sp = Math.min(0.42, Math.hypot(ball.vx, ball.vy) * 1.02);
+              ball.vx = off * sp * 0.85; ball.vy = -Math.sqrt(Math.max(0.01, sp * sp - ball.vx * ball.vx)); Sound.play('click');
+            }
+            for (const b of bricks) {
+              if (b.hit) continue;
+              if (ball.x > b.x - ball.r && ball.x < b.x + b.w + ball.r && ball.y > b.y - ball.r && ball.y < b.y + b.h + ball.r) {
+                b.hit = true; score += 10; setScore(score);
+                const fromSide = ball.x < b.x || ball.x > b.x + b.w; if (fromSide) ball.vx *= -1; else ball.vy *= -1; break;
+              }
+            }
+            if (bricks.every((b) => b.hit)) won = true;
+            if (ball.y > H + 10) { lives -= 1; if (lives <= 0) { over = true; Sound.play('error'); } else serve(); }
+          }
+          ctx.fillStyle = '#0a0a14'; ctx.fillRect(0, 0, W, H);
+          bricks.forEach((b) => { if (b.hit) return; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(b.x, b.y, b.w, 2); });
+          ctx.fillStyle = '#d4d0c8'; ctx.fillRect(pad.x - pad.w / 2, H - 22, pad.w, 7); ctx.fillStyle = '#fff'; ctx.fillRect(pad.x - pad.w / 2, H - 22, pad.w, 2);
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 7); ctx.fill();
+          ctx.fillStyle = '#ff5c9a'; ctx.font = '11px Tahoma, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('\u2665'.repeat(Math.max(0, lives)), 6, 14);
+          if (held && !over) arcadeText(ctx, ['BRICK BASH', 'Click or press Space to launch'], W, H);
+          if (over) arcadeText(ctx, ['GAME OVER', 'Score ' + score + ' \u2022 click to play again'], W, H);
+          if (won) arcadeText(ctx, ['YOU WIN!!', 'Score ' + score + ' \u2022 click to play again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+    { id: 'plane', name: 'Paper Plane', blurb: 'Fly through the cave', help: 'Hold the mouse button, Space or the up arrow to climb. Let go to glide down. Don\u2019t touch the walls.',
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#2a1f5c"/><path d="M0 0h32v7c-6 3-10 1-16 3S5 8 0 10z" fill="#5c4a9e"/><path d="M0 32v-6c6-2 10 1 16-1s10-3 16 0v7z" fill="#5c4a9e"/><path d="M6 17l18-5-10 9-2-3z" fill="#fff"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, SEG = 8;
+        let cave, plane, dist, over, started, holding, gap;
+        const reset = () => { cave = []; gap = 150; let mid = H / 2; for (let x = 0; x <= W + SEG; x += SEG) cave.push({ top: mid - gap / 2, bot: mid + gap / 2 }); plane = { y: H / 2, vy: 0 }; dist = 0; over = false; started = false; holding = false; setScore(0); };
+        const press = (on) => { if (on && over) { reset(); return; } if (on) started = true; holding = on; };
+        const input = arcadeInput(canvas, (k, down) => { if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'Enter') press(down); }, (type) => { if (type === 'down') press(true); if (type === 'up') press(false); });
+        reset();
+        let scroll = 0;
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (started && !over) {
+            plane.vy += (holding ? -0.0009 : 0.0008) * dt; plane.vy = Math.max(-0.22, Math.min(0.26, plane.vy)); plane.y += plane.vy * dt;
+            const speed = 0.11 + Math.min(0.08, dist / 40000);
+            scroll += speed * dt; dist += speed * dt;
+            while (scroll >= SEG) {
+              scroll -= SEG; cave.shift();
+              const last = cave[cave.length - 1]; gap = Math.max(84, 150 - dist / 60);
+              let mid = (last.top + last.bot) / 2 + (Math.random() - 0.5) * 14; mid = Math.max(gap / 2 + 8, Math.min(H - gap / 2 - 8, mid));
+              cave.push({ top: mid - gap / 2, bot: mid + gap / 2 });
+            }
+            const s = Math.floor(dist / 10); setScore(s);
+            const col = cave[Math.floor((70 + scroll) / SEG)];
+            if (col && (plane.y - 5 < col.top || plane.y + 5 > col.bot)) { over = true; Sound.play('error'); }
+          }
+          ctx.fillStyle = '#2a1f5c'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#5c4a9e';
+          ctx.beginPath(); ctx.moveTo(0, 0); cave.forEach((c, i) => ctx.lineTo(i * SEG - scroll, c.top)); ctx.lineTo(W + SEG, 0); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, H); cave.forEach((c, i) => ctx.lineTo(i * SEG - scroll, c.bot)); ctx.lineTo(W + SEG, H); ctx.fill();
+          ctx.save(); ctx.translate(70, plane.y); ctx.rotate(Math.max(-0.5, Math.min(0.5, plane.vy * 3)));
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-10, -7); ctx.lineTo(-4, 0); ctx.lineTo(-10, 6); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#b9b2d6'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-4, 0); ctx.stroke(); ctx.restore();
+          if (!started) arcadeText(ctx, ['PAPER PLANE', 'Hold Space or the mouse to climb'], W, H);
+          if (over) arcadeText(ctx, ['CRASH!', Math.floor(dist / 10) + ' m \u2022 click to fly again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+  ];
+
+  const Settings = (function () {
+    const KEY = 'nogget-settings';
+    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night' };
+    // Only settings the visitor actually changed are saved, so new defaults reach
+    // everyone. Version 1 saved every value; its 'tod' was never a real choice.
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* ignore */ }
+    if (saved.v !== 2) { delete saved.tod; saved.v = 2; }
+    const data = { ...DEFAULTS, ...saved };
+    delete data.v;
+    const subs = [];
+    function apply() {
+      const r = document.documentElement;
+      r.classList.toggle('fx-no-crt', !data.crt);
+      r.classList.toggle('fx-no-ambience', !data.ambience);
+      Trails.set(!!data.trails);
+    }
+    function set(patch) {
+      Object.assign(data, patch);
+      Object.assign(saved, patch);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ }
+      apply();
+      subs.forEach((fn) => fn(data));
+    }
+    apply();
+    return {
+      get: (k) => data[k],
+      all: () => ({ ...data }),
+      set,
+      reset: () => set({ ...DEFAULTS }),
+      on: (fn) => subs.push(fn),
+      DEFAULTS,
+    };
+  })();
+
+  // =========================================================================
+  // Windows that open over the room (Date/Time, sticky notes): Windows 98 style,
+  // draggable by the title bar (or with arrow keys on it), Esc or X to close
+  // =========================================================================
+  // drag `el` by `handle`, kept inside `box`; arrow keys move it when the handle has focus
+  function dragWithin(el, handle, box, onEnd) {
+    let st = null;
+    const place = (x, y) => {
+      const maxX = Math.max(0, box.clientWidth - el.offsetWidth);
+      const maxY = Math.max(0, box.clientHeight - el.offsetHeight);
+      el.style.left = Math.round(Math.max(0, Math.min(maxX, x))) + 'px';
+      el.style.top = Math.round(Math.max(0, Math.min(maxY, y))) + 'px';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    };
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button, a, input, select')) return;
+      const r = el.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      st = { dx: e.clientX - r.left, dy: e.clientY - r.top, b };
+      place(r.left - b.left, r.top - b.top);
+      handle.setPointerCapture(e.pointerId);
+      el.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (!st) return;
+      place(e.clientX - st.b.left - st.dx, e.clientY - st.b.top - st.dy);
+    });
+    const end = () => {
+      if (!st) return;
+      st = null;
+      el.classList.remove('is-dragging');
+      if (onEnd) onEnd();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 40 : 10;
+      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      place(el.offsetLeft + d[0], el.offsetTop + d[1]);
+      if (onEnd) onEnd();
+    });
+    return { place };
+  }
+
+  const RoomWin = (function () {
+    const open = new Map();
+    let z = 10;
+    const front = (el) => { z += 1; el.style.zIndex = String(z); };
+    function close(id) {
+      const w = open.get(id);
+      if (!w) return;
+      open.delete(id);
+      w.el.remove();
+      if (w.onClose) w.onClose();
+      if (w.returnTo && w.returnTo.isConnected && typeof w.returnTo.focus === 'function') w.returnTo.focus({ preventScroll: true });
+    }
+    function show(id, opts) {
+      const host = $('#room');
+      if (open.has(id)) { const w = open.get(id); front(w.el); w.el.focus({ preventScroll: true }); return w; }
+      const x = h('button', { type: 'button', class: 'rw-x', 'aria-label': 'Close' }, '✕');
+      const bar = h('div', { class: 'rw-title', tabindex: '0', 'aria-label': `${opts.title}. Use the arrow keys to move this window.` },
+        opts.icon ? h('span', { class: 'rw-ic', 'aria-hidden': 'true', html: opts.icon }) : null,
+        h('span', { class: 'rw-t' }, opts.title), x);
+      const body = h('div', { class: 'rw-body' });
+      const el = h('section', { class: 'rw ' + (opts.className || ''), role: 'dialog', 'aria-label': opts.title, tabindex: '-1' }, bar, body);
+      el.style.width = `min(${opts.width || 420}px, calc(100% - 16px))`;
+      const rec = { el, onClose: opts.onClose, returnTo: document.activeElement };
+      open.set(id, rec);
+      body.append(opts.build(() => close(id)));
+      host.append(el);
+      const drag = dragWithin(el, bar, host);
+      const n = open.size - 1;
+      drag.place((host.clientWidth - el.offsetWidth) / 2 + n * 24, Math.max(12, (host.clientHeight - el.offsetHeight) / 2 - 20) + n * 24);
+      x.addEventListener('click', () => close(id));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(id); } });
+      el.addEventListener('pointerdown', () => front(el));
+      front(el);
+      el.focus({ preventScroll: true });
+      return rec;
+    }
+    // keep windows on screen when the room changes size
+    window.addEventListener('resize', () => open.forEach((w) => {
+      const host = w.el.parentNode;
+      if (!host) return;
+      w.el.style.left = Math.max(0, Math.min(host.clientWidth - w.el.offsetWidth, w.el.offsetLeft)) + 'px';
+      w.el.style.top = Math.max(0, Math.min(host.clientHeight - w.el.offsetHeight, w.el.offsetTop)) + 'px';
+    }));
+    return { show, close, isOpen: (id) => open.has(id) };
+  })();
+
+  // a polite live region for things that happen in the room (fish fed, water logged...)
+  const roomSay = (function () {
+    let region = null;
+    return (text) => {
+      if (!region) { region = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' }); document.body.append(region); }
+      region.textContent = '';
+      setTimeout(() => { region.textContent = text; }, 30);
+    };
+  })();
+
+  // =========================================================================
+  // Public calendar events for the Date/Time app. Only the PUBLIC calendars in
+  // CONFIG.publicCalendars are read, never a personal calendar. Without an API key
+  // (or if Google can't be reached) it falls back to built-in US holidays.
+  // =========================================================================
+  const PublicCal = (function () {
+    const cache = new Map();
+    const pad = (n) => String(n).padStart(2, '0');
+    const key = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    // day of month of the nth weekday (n = -1 for the last one)
+    function nth(y, m, dow, n) {
+      if (n > 0) return 1 + ((dow - new Date(y, m, 1).getDay() + 7) % 7) + (n - 1) * 7;
+      const last = new Date(y, m + 1, 0);
+      return last.getDate() - ((last.getDay() - dow + 7) % 7);
+    }
+    function builtIn(y, m) {
+      const list = [
+        [0, 1, 'New Year’s Day'], [0, nth(y, 0, 1, 3), 'Martin Luther King Jr. Day'],
+        [1, 14, 'Valentine’s Day'], [1, nth(y, 1, 1, 3), 'Presidents’ Day'],
+        [4, nth(y, 4, 1, -1), 'Memorial Day'], [5, 19, 'Juneteenth'], [6, 4, 'Independence Day'],
+        [8, nth(y, 8, 1, 1), 'Labor Day'], [9, nth(y, 9, 1, 2), 'Indigenous Peoples’ Day'],
+        [9, 31, 'Halloween'], [10, 11, 'Veterans Day'], [10, nth(y, 10, 4, 4), 'Thanksgiving'],
+        [11, 24, 'Christmas Eve'], [11, 25, 'Christmas Day'], [11, 31, 'New Year’s Eve'],
+      ];
+      return list.filter(([mm]) => mm === m).sort((a, b) => a[1] - b[1])
+        .map(([mm, d, title]) => ({ date: key(y, mm, d), title, time: '', cal: 'US Holidays', color: '#0B8043' }));
+    }
+    function month(y, m) {
+      const k = `${y}-${m}`;
+      if (cache.has(k)) return cache.get(k);
+      const cals = (CONFIG.publicCalendars || []).filter((c) => c && c.id);
+      const tz = CONFIG.calendarTimeZone || 'America/Los_Angeles';
+      let p;
+      if (!CONFIG.googleApiKey || !cals.length || !window.fetch) {
+        p = Promise.resolve(builtIn(y, m));
+      } else {
+        const dayIn = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+        const min = new Date(Date.UTC(y, m, 1) - 864e5).toISOString();
+        const max = new Date(Date.UTC(y, m + 1, 1) + 864e5).toISOString();
+        p = Promise.all(cals.map((c) => fetch('https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(c.id) + '/events?' + new URLSearchParams({
+          key: CONFIG.googleApiKey, timeMin: min, timeMax: max, singleEvents: 'true', orderBy: 'startTime', maxResults: '100', timeZone: tz,
+        }))
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+          .then((d) => (d.items || []).map((ev) => {
+            const s = ev.start || {};
+            return {
+              date: s.date || dayIn(s.dateTime),
+              time: s.dateTime ? new Date(s.dateTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }) : '',
+              title: ev.summary || 'Busy', cal: c.name, color: c.color,
+            };
+          }))))
+          .then((lists) => lists.flat().filter((e) => e.date.startsWith(`${y}-${pad(m + 1)}`)).sort((a, b) => a.date.localeCompare(b.date)))
+          .catch(() => builtIn(y, m));
+      }
+      cache.set(k, p);
+      return p;
+    }
+    return { month, key };
+  })();
+
+  // "Book a Meeting": the booking page if one is set, otherwise a ready-to-send email
+  function bookMeeting() {
+    if (CONFIG.bookingUrl) { window.open(CONFIG.bookingUrl, '_blank', 'noopener'); return; }
+    const subject = 'Meeting request: let’s talk';
+    const body = `Hi ${CONFIG.name},\n\nI came across your portfolio and would like to set up a time to talk.\n\nA few times that work for me (with time zone):\n- \n- \n\nThanks!`;
+    window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  const CLOCK_ICON = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#000"/><path d="M8 3.5V8l3 2" fill="none" stroke="#000" stroke-width="1.4"/></svg>';
+
+  // =========================================================================
+  // Date/Time Properties, Windows 98 style: month and year pickers, the month grid,
+  // an analog clock, public calendar events and a Book a Meeting button.
+  // Used by the wall calendar in the room and by Control Panel on the desktop.
+  // =========================================================================
+  function buildDateTime(close) {
+    const today = new Date();
+    let view = { y: today.getFullYear(), m: today.getMonth() };
+    let sel = { y: view.y, m: view.m, d: today.getDate() };
+    let events = [];
+    const tz = CONFIG.calendarTimeZone || 'America/Los_Angeles';
+    const MONTHS = Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' }));
+    const btn = (label, attrs) => h('button', Object.assign({ type: 'button', class: 'b98' }, attrs || {}), label);
+
+    // ----- Date group -----
+    const monthSel = h('select', { class: 'f98', 'aria-label': 'Month' }, ...MONTHS.map((n, i) => h('option', { value: String(i) }, n)));
+    const yearIn = h('input', { class: 'f98 dt-year', type: 'number', min: '1980', max: '2099', 'aria-label': 'Year' });
+    const prev = btn('◀', { class: 'b98 b98-sm', 'aria-label': 'Previous month' });
+    const next = btn('▶', { class: 'b98 b98-sm', 'aria-label': 'Next month' });
+    const grid = h('div', { class: 'dt-grid', role: 'group', 'aria-label': 'Days of the month' });
+    // ----- Events -----
+    const evHead = h('p', { class: 'dt-ev-h' });
+    const evList = h('ul', { class: 'dt-ev f98' });
+    const evLive = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+
+    function render(focusSel) {
+      monthSel.value = String(view.m);
+      yearIn.value = String(view.y);
+      grid.textContent = '';
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d) => grid.append(h('span', { class: 'dt-dow', 'aria-hidden': 'true' }, d)));
+      const first = new Date(view.y, view.m, 1).getDay();
+      const days = new Date(view.y, view.m + 1, 0).getDate();
+      if (sel.y !== view.y || sel.m !== view.m) sel = { y: view.y, m: view.m, d: Math.min(sel.d, days) };
+      for (let i = 0; i < first; i += 1) grid.append(h('span'));
+      const has = new Set(events.map((e) => Number(e.date.slice(8, 10))));
+      for (let d = 1; d <= days; d += 1) {
+        const isToday = view.y === today.getFullYear() && view.m === today.getMonth() && d === today.getDate();
+        const isSel = d === sel.d;
+        const label = new Date(view.y, view.m, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+          + (isToday ? ', today' : '') + (has.has(d) ? ', has events' : '');
+        const b = h('button', {
+          type: 'button', class: 'dt-day' + (isSel ? ' sel' : '') + (isToday ? ' today' : '') + (has.has(d) ? ' has-ev' : ''),
+          'aria-pressed': String(isSel), 'aria-label': label, tabindex: isSel ? '0' : '-1', 'data-d': String(d),
+        }, String(d));
+        b.addEventListener('click', () => { sel.d = d; render(true); });
+        grid.append(b);
+      }
+      renderEvents();
+      if (focusSel) { const s = $('.dt-day.sel', grid); if (s) s.focus(); }
+    }
+    function renderEvents() {
+      evList.textContent = '';
+      const dayKey = PublicCal.key(sel.y, sel.m, sel.d);
+      const dayEvents = events.filter((e) => e.date === dayKey);
+      const list = dayEvents.length ? dayEvents : events;
+      const dayName = new Date(sel.y, sel.m, sel.d).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      evHead.textContent = dayEvents.length ? `On ${dayName}:` : (events.length ? `In ${MONTHS[view.m]}:` : `Nothing on the public calendar in ${MONTHS[view.m]}.`);
+      list.slice(0, 6).forEach((e) => {
+        const [yy, mm, dd] = e.date.split('-').map(Number);
+        evList.append(h('li', null,
+          h('i', { style: `background:${e.color || '#0B8043'}`, 'aria-hidden': 'true' }),
+          h('b', null, new Date(yy, mm - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })),
+          ' ', e.time ? e.time + ' · ' : '', e.title));
+      });
+      evLive.textContent = evHead.textContent + ' ' + list.slice(0, 6).map((e) => e.title).join(', ');
+    }
+    function load() {
+      const want = `${view.y}-${view.m}`;
+      evHead.textContent = 'Loading events...';
+      PublicCal.month(view.y, view.m).then((list) => {
+        if (want !== `${view.y}-${view.m}`) return;
+        events = list;
+        const focused = grid.contains(document.activeElement);
+        render(focused);
+      });
+    }
+    function goMonth(delta, day) {
+      const d = new Date(view.y, view.m + delta, 1);
+      view = { y: d.getFullYear(), m: d.getMonth() };
+      sel = { y: view.y, m: view.m, d: day || 1 };
+      events = [];
+      render();
+      load();
+    }
+    prev.addEventListener('click', () => goMonth(-1));
+    next.addEventListener('click', () => goMonth(1));
+    monthSel.addEventListener('change', () => { view.m = Number(monthSel.value); sel = { y: view.y, m: view.m, d: 1 }; events = []; render(); load(); });
+    yearIn.addEventListener('change', () => {
+      const y = parseInt(yearIn.value, 10);
+      if (y >= 1980 && y <= 2099) { view.y = y; sel = { y, m: view.m, d: 1 }; events = []; render(); load(); } else yearIn.value = String(view.y);
+    });
+    // arrow keys move the selected day, crossing into the next or previous month
+    grid.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!step && e.key !== 'PageUp' && e.key !== 'PageDown') return;
+      e.preventDefault();
+      if (e.key === 'PageUp' || e.key === 'PageDown') { goMonth(e.key === 'PageUp' ? -1 : 1); const s = $('.dt-day.sel', grid); if (s) s.focus(); return; }
+      const t = new Date(sel.y, sel.m, sel.d + step);
+      if (t.getMonth() !== view.m || t.getFullYear() !== view.y) {
+        view = { y: t.getFullYear(), m: t.getMonth() };
+        sel = { y: view.y, m: view.m, d: t.getDate() };
+        events = []; render(true); load();
+      } else { sel.d = t.getDate(); render(true); }
+    });
+
+    // ----- Time group: analog clock and the digital time -----
+    let ticks = '';
+    for (let i = 0; i < 60; i += 1) {
+      const a = (i * 6 * Math.PI) / 180;
+      const big = i % 5 === 0;
+      const r1 = big ? 38 : 41;
+      ticks += big
+        ? `<rect x="${(50 + Math.sin(a) * 40 - 2).toFixed(1)}" y="${(50 - Math.cos(a) * 40 - 2).toFixed(1)}" width="4" height="4" fill="#000080"/>`
+        : `<circle cx="${(50 + Math.sin(a) * r1).toFixed(1)}" cy="${(50 - Math.cos(a) * r1).toFixed(1)}" r="0.9" fill="#008080"/>`;
+    }
+    const face = h('div', { class: 'dt-clock', role: 'img', 'aria-label': 'Analog clock', html:
+      `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#d4d0c8"/>${ticks}`
+      + '<path class="dt-h" d="M50 50 L50 27" stroke="#000" stroke-width="4.5" stroke-linecap="square"/>'
+      + '<path class="dt-m" d="M50 50 L50 15" stroke="#000" stroke-width="3" stroke-linecap="square"/>'
+      + '<path class="dt-s" d="M50 56 L50 12" stroke="#000" stroke-width="1"/>'
+      + '<circle cx="50" cy="50" r="2.4" fill="#000"/></svg>' });
+    const digital = h('input', { class: 'f98 dt-time', type: 'text', readonly: true, 'aria-label': 'Current time' });
+    const ayaNow = h('p', { class: 'dt-aya' });
+    const visitorZone = (() => {
+      try {
+        const p = new Intl.DateTimeFormat('en-US', { timeZoneName: 'long' }).formatToParts(new Date());
+        return (p.find((x) => x.type === 'timeZoneName') || {}).value || Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch (e) { return 'your time zone'; }
+    })();
+    let mounted = false;
+    const tick = () => {
+      if (mounted && !wrap.isConnected) { clearInterval(timer); return; }
+      mounted = mounted || wrap.isConnected;
+      const n = new Date();
+      const s = n.getSeconds();
+      const m = n.getMinutes() + s / 60;
+      const hr = (n.getHours() % 12) + m / 60;
+      $('.dt-h', face).setAttribute('transform', `rotate(${hr * 30} 50 50)`);
+      $('.dt-m', face).setAttribute('transform', `rotate(${m * 6} 50 50)`);
+      $('.dt-s', face).setAttribute('transform', `rotate(${s * 6} 50 50)`);
+      const h24 = !!Settings.get('clock24');
+      digital.value = n.toLocaleTimeString('en-US', { hour12: !h24, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+      ayaNow.textContent = `In Sacramento, CA it’s ${n.toLocaleTimeString('en-US', { timeZone: tz, hour12: !h24, hour: 'numeric', minute: '2-digit' })}.`;
+    };
+    const timer = setInterval(tick, 1000);
+
+    // ----- Time Zone tab -----
+    const tzPanel = h('div', { class: 'dt-tz', hidden: true },
+      h('div', { class: 'g98' }, h('span', { class: 'g98-l' }, 'Your time zone'),
+        h('p', null, visitorZone),
+        ayaNow),
+      h('div', { class: 'dt-map', 'aria-hidden': 'true', html: '<svg viewBox="0 0 200 80"><rect width="200" height="80" fill="#008080"/><path d="M20 22c8-6 22-8 30-2s4 14 12 18-2 16-12 18-14-6-20-14-18-14-10-20zM70 14c10-4 30-2 38 4s4 12 14 12 16 8 10 16-20 6-28 2-20-6-26-14-18-16-8-20zM132 20c12-4 30 0 40 8s6 18-4 22-18 0-26-4-24-8-24-14 2-10 14-12zM150 54c6-2 14 0 16 4s-4 8-10 8-10-4-6-12z" fill="#00a800"/><rect x="26" y="0" width="16" height="80" fill="#ffff00" opacity=".35"/><circle cx="33" cy="36" r="2.2" fill="#c2306a"/></svg>' }));
+
+    // ----- Date & Time tab -----
+    const dtPanel = h('div', { class: 'dt-main' },
+      h('div', { class: 'g98 dt-date' }, h('span', { class: 'g98-l' }, 'Date'),
+        h('div', { class: 'dt-nav' }, prev, monthSel, yearIn, next),
+        grid),
+      h('div', { class: 'g98 dt-timebox' }, h('span', { class: 'g98-l' }, 'Time'), face, digital),
+      h('div', { class: 'g98 dt-events' }, h('span', { class: 'g98-l' }, 'Public calendar'), evHead, evList, evLive));
+
+    const tabA = h('button', { type: 'button', class: 't98 on', role: 'tab', 'aria-selected': 'true' }, 'Date & Time');
+    const tabB = h('button', { type: 'button', class: 't98', role: 'tab', 'aria-selected': 'false' }, 'Time Zone');
+    const showTab = (a) => {
+      tabA.classList.toggle('on', a); tabB.classList.toggle('on', !a);
+      tabA.setAttribute('aria-selected', String(a)); tabB.setAttribute('aria-selected', String(!a));
+      dtPanel.hidden = !a; tzPanel.hidden = a;
+    };
+    tabA.addEventListener('click', () => showTab(true));
+    tabB.addEventListener('click', () => showTab(false));
+
+    const book = btn('Book a Meeting', { class: 'b98 dt-book' });
+    book.addEventListener('click', bookMeeting);
+    const ok = btn('OK');
+    const cancel = btn('Cancel');
+    const apply = btn('Apply', { disabled: true });
+    ok.addEventListener('click', close);
+    cancel.addEventListener('click', close);
+
+    const wrap = h('div', { class: 'dt98' },
+      h('div', { class: 't98-row', role: 'tablist' }, tabA, tabB),
+      h('div', { class: 't98-body' }, dtPanel, tzPanel),
+      h('p', { class: 'dt-zone' }, 'Current time zone: ' + visitorZone),
+      h('div', { class: 'dt-actions' }, book, h('span', { class: 'dt-gap' }), ok, cancel, apply));
+    render();
+    load();
+    tick();
+    return wrap;
+  }
 
   // =========================================================================
   // OS: boot, login, desktop, windows, start menu, easter eggs
@@ -690,11 +1338,14 @@ const CONFIG = {
       let hours = now.getHours();
       const ampm = hours >= 12 ? 'PM' : 'AM';
       hours = hours % 12 || 12;
-      clock.textContent = `${hours}:${String(now.getMinutes()).padStart(2, '0')} ${ampm}`;
+      clock.textContent = Settings.get('clock24')
+        ? `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`
+        : `${hours}:${String(now.getMinutes()).padStart(2, '0')} ${ampm}`;
       clock.title = now.toDateString();
     }
     tick();
     setInterval(tick, 15000);
+    Settings.on(tick);
 
     let firstDesktop = true;
     function enterDesktop() {
@@ -721,7 +1372,7 @@ const CONFIG = {
     const DESK_ICONS = [
       { id: 'docs', label: 'My Documents', icon: 'docs', open: () => openDocuments() },
       { id: 'mycomputer', label: 'My Computer', icon: 'computer', open: () => openMyComputer() },
-      { id: 'browser', label: 'Web Navigator', icon: 'globe', open: () => openBrowser() },
+      { id: 'browser', label: 'Internet Explorer', icon: 'ie', open: () => openBrowser() },
       { id: 'projects', label: 'Projects', icon: 'projects', open: () => openProjects() },
       { id: 'resume', label: 'Resume', icon: 'resume', open: () => openResume() },
       { id: 'contact', label: 'Contact', icon: 'mail', open: () => openContact() },
@@ -949,7 +1600,7 @@ const CONFIG = {
             else if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
             pre.append(a, '\n');
           });
-          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n\nPsst: Resume.doc is password protected. The password is hiding somewhere on this computer.\n');
+          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n');
           frag.append(h('div', { class: 'scroll' }, pre));
           return frag;
         },
@@ -1096,6 +1747,12 @@ const CONFIG = {
     // The password is on "resume_password.txt" in the Recycle Bin.
     const RESUME_PASSWORD = 'hornet';
     let resumeUnlocked = false;
+    // the Welcome window's Resume button: straight to the resume, no password puzzle
+    function openResumeDirect() {
+      if (osRoot.hidden) openDesktopDirect();
+      resumeUnlocked = true;
+      showResume();
+    }
     function openResume() {
       if (resumeUnlocked) { showResume(); return; }
       const a = { w: desktop.clientWidth, h: desktop.clientHeight };
@@ -1173,19 +1830,49 @@ const CONFIG = {
       });
     }
 
+    // ---------- classic Windows 98 / IE5 scroll bars ----------
+    // 16px gray bar, two-step 3D bevel on the arrow buttons and thumb, black arrow
+    // triangles, and the checkered track. Like IE5, the vertical bar is always shown.
+    // Scoped to the browser window (".nwn ") or unscoped for pages loaded in its frame.
+    function w98ScrollbarCSS(scope) {
+      const arrow = (d) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'><path d='${d}' fill='black'/></svg>`)}")`;
+      const s = (sel) => scope + sel;
+      const raised = 'background-color:#d4d0c8;box-shadow:inset -1px -1px #000,inset 1px 1px #d4d0c8,inset -2px -2px #808080,inset 2px 2px #fff;';
+      const pressed = 'box-shadow:inset 0 0 0 1px #808080;';
+      return [
+        `${s('::-webkit-scrollbar')}{width:16px;height:16px;background:#d4d0c8;}`,
+        `${s('::-webkit-scrollbar-track')}{background:repeating-conic-gradient(#d4d0c8 0 25%,#fff 0 50%) 0 0/2px 2px;}`,
+        `${s('::-webkit-scrollbar-track:active')}{background:repeating-conic-gradient(#000 0 25%,#808080 0 50%) 0 0/2px 2px;}`,
+        `${s('::-webkit-scrollbar-thumb')}{${raised}}`,
+        `${s('::-webkit-scrollbar-thumb:vertical')}{min-height:16px;}`,
+        `${s('::-webkit-scrollbar-thumb:horizontal')}{min-width:16px;}`,
+        `${s('::-webkit-scrollbar-corner')}{background:#d4d0c8;}`,
+        `${s('::-webkit-scrollbar-button:single-button')}{display:block;width:16px;height:16px;${raised}background-repeat:no-repeat;background-position:0 0;}`,
+        `${s('::-webkit-scrollbar-button:single-button:active')}{${pressed}background-position:1px 1px;}`,
+        `${s('::-webkit-scrollbar-button:single-button:vertical:decrement')}{background-image:${arrow('M7 6h1v1h1v1h1v1h1v1H4V9h1V8h1V7h1z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:vertical:increment')}{background-image:${arrow('M4 6h7v1h-1v1H9v1H8v1H7V9H6V8H5V7H4z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:horizontal:decrement')}{background-image:${arrow('M9 4h1v7H9v-1H8V9H7V8H6V7h1V6h1V5h1z')};}`,
+        `${s('::-webkit-scrollbar-button:single-button:horizontal:increment')}{background-image:${arrow('M6 4h1v1h1v1h1v1h1v1H9v1H8v1H7v1H6z')};}`,
+        // Firefox can't draw the arrow buttons, so it gets the classic colors only
+        `@supports (-moz-appearance:none){${scope ? scope + '*' : ':root'}{scrollbar-color:#d4d0c8 #ece9e2;}}`,
+      ].join('\n');
+    }
+
     // ---------- browser ----------
     const START_PAGE = 'about:home';
+    const GAMES_PAGE = 'about:games';
     function openBrowser(url) {
       const existing = WM.get('browser');
       if (existing) { WM.restore('browser'); existing.navigate(url || START_PAGE); return; }
       const rec = WM.open('browser', {
-        title: 'NOGGET Web Navigator', icon: 'globe', w: 900, h: 620,
+        title: 'Internet Explorer', icon: 'ie', w: 900, h: 620,
         build: () => buildBrowser(),
       });
       rec.navigate = rec.el.querySelector('.browser-root').navigate;
       rec.navigate(url || START_PAGE);
     }
     function buildBrowser() {
+      if (!document.getElementById('w98-scroll')) document.head.append(h('style', { id: 'w98-scroll' }, w98ScrollbarCSS('.nwn ')));
       const history = [];
       let index = -1;
       const root = h('div', { class: 'browser-root nwn', style: 'display:flex;flex-direction:column;flex:1;min-height:0' });
@@ -1197,35 +1884,77 @@ const CONFIG = {
         home: '<svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8" fill="none" stroke="#a33" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="#f6e3a8" stroke="#7a5a20" stroke-width="1.2"/><rect x="10" y="14" width="4" height="6" fill="#b5651d"/><rect x="15" y="5" width="2.5" height="4" fill="#a33"/></svg>',
         fav: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M12 10.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#ffef7a" stroke="#c48a00" stroke-width=".8"/></svg>',
         folders: '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" fill="#f2c94c" stroke="#a8801e"/><path d="M3 10h18v10H3z" fill="#ffe08a" stroke="#a8801e"/></svg>',
+        history: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff" stroke="#3a5fa0" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/><path d="M2 9l3 4 3-4z" fill="#2fa83a" stroke="#145c1c" stroke-width=".8"/></svg>',
+        mail: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" fill="#fff" stroke="#6b6b6b"/><path d="M2 6l10 8 10-8" fill="none" stroke="#6b6b6b" stroke-width="1.2"/><path d="M15 3h6v4h-6z" fill="#ffe46b" stroke="#a8801e" stroke-width=".8"/></svg>',
+        print: '<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="7" fill="#fff" stroke="#6b6b6b"/><rect x="2" y="9" width="20" height="9" rx="1.5" fill="#d4d0c8" stroke="#555"/><rect x="6" y="15" width="12" height="6" fill="#fff" stroke="#6b6b6b"/><circle cx="18" cy="12" r="1" fill="#2fa83a"/></svg>',
+        go: '<svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2" fill="#2fa83a" stroke="#145c1c"/><path d="M4 8h6M8 5l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        page: '<svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#6b7a99"/><path d="M10 1v3h3" fill="#dde4f0" stroke="#6b7a99"/><circle cx="8" cy="10" r="3" fill="none" stroke="#1f7ae0" stroke-width="1.4"/><path d="M5.5 10h5" stroke="#1f7ae0" stroke-width="1.2"/></svg>',
+        stop: '<svg viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#d92b2b" stroke="#7a1010" stroke-width="1.2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
         search: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#bfe6ff" stroke="#1d5fd0" stroke-width="2.4"/><path d="M14.5 14.5 21 21" stroke="#7a5a20" stroke-width="3.4" stroke-linecap="round"/></svg>',
+        ie: '<svg viewBox="0 0 48 48"><defs><linearGradient id="ie-b" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="34" y2="40"><stop offset="0" stop-color="#7cd0ff"/><stop offset=".55" stop-color="#1f7ae0"/><stop offset="1" stop-color="#0a3fa8"/></linearGradient><linearGradient id="ie-y" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><g transform="rotate(-30 24 26)"><path d="M1 26A23 9.5 0 0 1 47 26A22 6 0 0 0 1 26Z" fill="url(#ie-y)"/></g><path d="M35.5 26A11.5 11.5 0 1 0 32.8 33.4" fill="none" stroke="url(#ie-b)" stroke-width="7.5"/><rect x="15" y="23.2" width="24.3" height="5" fill="url(#ie-b)"/><path d="M17 18a9 9 0 0 1 8-5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-30 24 26)"><path d="M47 26A23 9.5 0 0 1 1 26A22 6 0 0 0 47 26Z" fill="url(#ie-y)"/></g></svg>',
         globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#3a8ef0" stroke="#164f9e"/><path d="M4 5c2 1 2 3 1 4s1 3 2 3M10 3c-1 2 1 3 2 3s1 2 0 3" fill="none" stroke="#5fd05f" stroke-width="1.6"/></svg>',
         goggles: '<svg viewBox="0 0 32 16"><path d="M2 6c0-2 2-3 4-3h20c2 0 4 1 4 3" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="9" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><circle cx="23" cy="9" r="5.5" fill="#9fe0ff" stroke="#222" stroke-width="2"/><path d="M14.5 9h3" stroke="#222" stroke-width="2"/><path d="M6.5 7.5l2-2M20.5 7.5l2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>',
       };
-      const bigBtn = (name, label) => h('button', { type: 'button', class: 'nwn-btn', 'aria-label': label }, h('span', { class: 'nwn-ic', html: BI[name] }), h('span', null, label));
-      const backBtn = bigBtn('back', 'Back');
-      const fwdBtn = bigBtn('fwd', 'Forward');
-      const refreshBtn = bigBtn('reload', 'Reload');
+      // IE6 "selective text on right": icon, then a label on some buttons, then a drop arrow on some
+      const bigBtn = (name, label, text, drop) => h('button', { type: 'button', class: 'nwn-btn' + (text ? ' has-text' : ''), 'aria-label': label, title: label },
+        h('span', { class: 'nwn-ic', html: BI[name] }), text ? h('span', { class: 'nwn-lbl' }, label) : null, drop ? h('span', { class: 'nwn-drop', 'aria-hidden': 'true' }, '\u25BE') : null);
+      const backBtn = bigBtn('back', 'Back', true, true);
+      const fwdBtn = bigBtn('fwd', 'Forward', false, true);
+      const stopBtn = bigBtn('stop', 'Stop');
+      const refreshBtn = bigBtn('reload', 'Refresh');
       const homeBtn = bigBtn('home', 'Home');
-      const favBtn = bigBtn('fav', 'Favorites');
-      const foldersBtn = bigBtn('folders', 'Folders');
-      const searchBtn = bigBtn('search', 'Search');
+      const searchBtn = bigBtn('search', 'Search', true);
+      const favBtn = bigBtn('fav', 'Favorites', true);
+      const histBtn = bigBtn('history', 'History');
+      const mailBtn = bigBtn('mail', 'Mail', false, true);
+      const printBtn = bigBtn('print', 'Print');
+      const grip = () => h('span', { class: 'nwn-grip', 'aria-hidden': 'true' });
       const address = h('input', { type: 'text', 'aria-label': 'Address', spellcheck: 'false', list: 'nwn-typed' });
       const typed = h('datalist', { id: 'nwn-typed' });
-      const goBtn = h('button', { type: 'button', class: 'nwn-go' }, 'Go');
+      const goBtn = h('button', { type: 'button', class: 'nwn-go' }, h('span', { class: 'nwn-st-ic', html: BI.go }), 'Go');
+      const addrDrop = h('button', { type: 'button', class: 'nwn-combo-btn', 'aria-label': 'Show typed addresses', tabindex: '-1' }, '\u25BE');
       const view = h('div', { class: 'nwn-view' });
       const statusText = h('span', null, 'Done');
-      const status = h('div', { class: 'statusbar nwn-status' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), statusText, h('span', { class: 'nwn-zone' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), 'Internet'));
+      // IE6 status bar: sunken panes (message, progress, two small blanks, the security zone)
+      const status = h('div', { class: 'statusbar nwn-status' },
+        h('span', { class: 'nwn-pane nwn-pane-msg' }, h('span', { class: 'nwn-st-ic', html: BI.page }), statusText),
+        h('span', { class: 'nwn-pane nwn-pane-prog' }, h('i')),
+        h('span', { class: 'nwn-pane nwn-pane-sm' }), h('span', { class: 'nwn-pane nwn-pane-sm' }),
+        h('span', { class: 'nwn-pane nwn-zone' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), 'Internet'));
       const setStatus = (t) => { statusText.textContent = t; };
 
       // Links bar (Favorites shows and hides it)
-      const fav = h('div', { class: 'favbar', 'aria-label': 'Favorites' }, h('strong', null, 'Links:'));
-      [['Aya\u2019s Web Corner', START_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(([label, href]) => {
+      const LINKS = [['Aya\u2019s Web Corner', START_PAGE], ['Arcade', GAMES_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin], ['Plain portfolio', '#recruiter']];
+      const linkTo = (label, href) => {
         const ext = href.startsWith('http');
-        const a = h('a', { href: ext ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
-        if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
-        fav.append(a);
-      });
-      fav.append(h('a', { href: '#recruiter' }, 'Plain portfolio'));
+        const a = h('a', { href: ext || href.startsWith('#') ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, h('span', { class: 'nwn-st-ic', html: BI.page }), label);
+        if (!ext && !href.startsWith('#')) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
+        return a;
+      };
+      const fav = h('div', { class: 'favbar nwn-band', 'aria-label': 'Links' }, grip(), h('span', { class: 'nwn-band-lbl' }, 'Links'), ...LINKS.map(([l, href]) => linkTo(l, href)));
+      // the Explorer bar: Favorites or History in a pane on the left
+      const sideTitle = h('span', null);
+      const sideList = h('ul', { class: 'nwn-side-list' });
+      const side = h('aside', { class: 'nwn-side', hidden: true },
+        h('div', { class: 'nwn-side-head' }, sideTitle, h('button', { type: 'button', class: 'nwn-side-x', 'aria-label': 'Close', onclick: () => showSide(null) }, '\u2715')),
+        sideList);
+      let sideKind = null;
+      function showSide(kind) {
+        sideKind = sideKind === kind ? null : kind;
+        side.hidden = !sideKind;
+        favBtn.classList.toggle('on', sideKind === 'fav');
+        histBtn.classList.toggle('on', sideKind === 'history');
+        if (!sideKind) return;
+        sideList.textContent = '';
+        if (sideKind === 'fav') {
+          sideTitle.textContent = 'Favorites';
+          sideList.append(h('li', { class: 'nwn-side-folder' }, '\u{1F4C1} Links'), ...LINKS.map(([l, href]) => h('li', null, linkTo(l, href))));
+        } else {
+          sideTitle.textContent = 'History';
+          const seen = [...new Set(history)].map((u) => [u === START_PAGE ? 'Aya\u2019s Web Corner' : u === GAMES_PAGE ? 'Aya\u2019s Arcade' : u.replace(/^.*\//, '') || u, u]);
+          sideList.append(h('li', { class: 'nwn-side-folder' }, '\u{1F4C5} Today'), ...seen.map(([l, u]) => h('li', null, linkTo(l, u))));
+        }
+      }
 
       // the Goggles Toolbar, like the search toolbars everyone had installed in 2001
       const gq = h('input', { type: 'text', 'aria-label': 'Search the web with Goggles', placeholder: 'Search the Web...' });
@@ -1241,19 +1970,26 @@ const CONFIG = {
         h('span', { class: 'gg-extra' }, '\u2605 PageRank: ', h('i', { class: 'gg-rank' }, h('i')), '  \u{1F6AB} 0 pop-ups blocked'));
 
       root.append(
-        menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
-        h('div', { class: 'nwn-toolbar' },
-          backBtn, fwdBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
-          h('label', { class: 'nwn-addr' }, h('span', { class: 'nwn-st-ic', html: BI.globe }), h('span', null, 'Address:'), address, typed, goBtn),
-          h('span', { class: 'nwn-sep' }), favBtn, foldersBtn, searchBtn),
-        gbar, fav, view, status);
+        // IE5 layout: menu bar and button bar stacked, the spinning-e box beside both,
+        // then the address bar on its own full-width row
+        h('div', { class: 'nwn-top' },
+          h('div', { class: 'nwn-band nwn-menuband' }, grip(), menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help')),
+          h('div', { class: 'nwn-band nwn-toolbar' }, grip(),
+            backBtn, fwdBtn, stopBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
+            searchBtn, favBtn, histBtn, h('span', { class: 'nwn-sep' }), mailBtn, printBtn),
+          h('span', { class: 'nwn-throbber', 'aria-hidden': 'true', html: BI.ie })),
+        h('div', { class: 'nwn-band nwn-addrbar' }, grip(),
+          h('label', { class: 'nwn-addr' }, h('span', null, 'Address'),
+            h('span', { class: 'nwn-addr-box' }, h('span', { class: 'nwn-st-ic', html: BI.page }), address, addrDrop), typed), goBtn),
+        fav, gbar, h('div', { class: 'nwn-main' }, side, view), status);
 
       function absolute(url) {
         if (url === START_PAGE || /^(https?:\/\/)?(www\.)?(nogget|ayanne)\.net\/?$/i.test(url)) return START_PAGE;
+        if (url === GAMES_PAGE || /^(https?:\/\/)?(www\.)?ayanne\.net\/(arcade|games)(\.html?)?$/i.test(url)) return GAMES_PAGE;
         try { return new URL(url, location.href).href; } catch (e) { return url; }
       }
       function isInternal(url) {
-        if (absolute(url) === START_PAGE) return true;
+        if (absolute(url) === START_PAGE || absolute(url) === GAMES_PAGE) return true;
         try {
           const u = new URL(url, location.href);
           return u.origin === location.origin || (location.protocol === 'file:' && u.protocol === 'file:');
@@ -1262,23 +1998,34 @@ const CONFIG = {
       function setTitle(t) {
         const win = root.closest('.win');
         const el = win && win.querySelector('.t-title');
-        if (el) el.textContent = 'NOGGET Web Navigator - ' + t;
+        if (el) el.textContent = t + ' - Microsoft Internet Explorer';
       }
       function render(url) {
+        root.classList.add('loading'); clearTimeout(root._spin);
+        root._spin = setTimeout(() => root.classList.remove('loading'), 800);
         view.textContent = '';
         if (absolute(url) === START_PAGE) url = START_PAGE;
+        if (absolute(url) === GAMES_PAGE) url = GAMES_PAGE;
         address.value = url === START_PAGE ? 'http://www.ayanne.net/' : absolute(url);
         if (![...typed.options].some((o) => o.value === address.value)) typed.append(h('option', { value: address.value }));
         backBtn.disabled = index <= 0;
         fwdBtn.disabled = index >= history.length - 1;
         if (url === START_PAGE) { view.append(homePage()); setTitle('Aya\u2019s Web Corner'); setStatus('Done'); return; }
+        if (url === GAMES_PAGE) { address.value = 'http://www.ayanne.net/arcade.htm'; view.append(gamesPage()); setTitle('Aya\u2019s Arcade - Free Online Games!'); setStatus('Done'); return; }
         if (isInternal(url)) {
           setStatus('Opening page ' + address.value + '...');
           setTitle(address.value);
           const frame = h('iframe', { class: 'browser-frame', title: 'Web page', src: url });
           frame.addEventListener('load', () => {
             setStatus('Done');
-            try { if (frame.contentDocument.title) setTitle(frame.contentDocument.title); } catch (e) { /* other origin */ }
+            let doc = null;
+            try { doc = frame.contentDocument; } catch (e) { /* other origin */ }
+            if (!doc) return;
+            if (doc.title) setTitle(doc.title);
+            // the page inside gets the same classic scroll bars, always showing like IE5
+            if (doc.head && !doc.getElementById('w98-scroll')) {
+              doc.head.append(Object.assign(doc.createElement('style'), { id: 'w98-scroll', textContent: w98ScrollbarCSS('') + '\nhtml{overflow-y:scroll;}' }));
+            }
           });
           view.append(frame);
           return;
@@ -1306,6 +2053,56 @@ const CONFIG = {
         render(url);
       }
 
+      // ---------- Aya's Arcade: a free-games page like the ones everyone had bookmarked ----------
+      function gamesPage() {
+        const page = h('div', { class: 'arc' });
+        const screen = h('canvas', { class: 'arc-canvas', width: 320, height: 240, tabindex: '0', 'aria-label': 'Game screen' });
+        const scoreEl = h('span', null, '0');
+        const bestEl = h('span', null, '0');
+        const help = h('p', { class: 'arc-help' });
+        const titleEl = h('h2', null);
+        let stop = null;
+        const best = () => { try { return JSON.parse(localStorage.getItem('nogget-arcade') || '{}'); } catch (e) { return {}; } };
+        function play(g) {
+          if (stop) stop();
+          titleEl.textContent = g.name;
+          help.textContent = g.help;
+          bestEl.textContent = best()[g.id] || 0;
+          tiles.forEach((t) => t.classList.toggle('on', t.dataset.id === g.id));
+          pad.hidden = !g.pad;
+          stop = g.run(screen, (s) => {
+            scoreEl.textContent = s;
+            const b = best();
+            if (s > (b[g.id] || 0)) { b[g.id] = s; bestEl.textContent = s; try { localStorage.setItem('nogget-arcade', JSON.stringify(b)); } catch (e) { /* ignore */ } }
+          });
+          screen.focus({ preventScroll: true });
+        }
+        // arrow buttons for phones and mouse players (they press the same keys)
+        const padBtn = (key, label, cls) => {
+          const b = h('button', { type: 'button', class: 'arc-pad-' + cls, 'aria-label': label }, { up: '\u25B2', down: '\u25BC', left: '\u25C0', right: '\u25B6' }[cls]);
+          b.addEventListener('pointerdown', (e) => { e.preventDefault(); screen.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); screen.focus({ preventScroll: true }); });
+          return b;
+        };
+        const pad = h('div', { class: 'arc-pad', hidden: true }, padBtn('ArrowUp', 'Up', 'up'), padBtn('ArrowLeft', 'Left', 'left'), padBtn('ArrowDown', 'Down', 'down'), padBtn('ArrowRight', 'Right', 'right'));
+        const tiles = ARCADE.map((g) => {
+          const t = h('button', { type: 'button', class: 'arc-tile', 'data-id': g.id, onclick: () => play(g) },
+            h('span', { class: 'arc-ic', html: g.icon }), h('b', null, g.name), h('small', null, g.blurb));
+          return t;
+        });
+        page.append(
+          h('div', { class: 'arc-head' }, h('h1', null, '\u2605 Aya\u2019s Arcade \u2605'), h('p', null, 'FREE online games!! No download needed!!')),
+          h('marquee', { class: 'arc-marquee', scrollamount: '5' }, 'NEW: Brick Bash! \u2022 Beat my high scores \u2022 Click a game to play \u2022 Bookmark this page (Ctrl+D) \u2022 Games load faster on 56K than you think'),
+          h('div', { class: 'arc-tiles' }, ...tiles),
+          h('div', { class: 'arc-stage' }, titleEl, screen,
+            h('p', { class: 'arc-score' }, 'SCORE: ', scoreEl, '   HI-SCORE: ', bestEl), pad, help),
+          h('p', { class: 'arc-foot' }, 'Games made by me in Notepad \u2022 Best viewed in Internet Explorer 5 at 800\u00d7600 \u2022 ',
+            h('a', { href: '#', onclick: (e) => { e.preventDefault(); go(START_PAGE); } }, 'Back to my homepage')));
+        // stop the game loop when you leave the page
+        const watch = setInterval(() => { if (!page.isConnected) { if (stop) stop(); clearInterval(watch); } }, 500);
+        setTimeout(() => play(ARCADE[0]), 0);
+        return page;
+      }
+
       // ---------- Aya's Web Corner: a personal homepage from around 2001 ----------
       // Text comes from the plain portfolio below the room, so there is one place to edit it.
       function homePage() {
@@ -1323,7 +2120,7 @@ const CONFIG = {
         const jump = (id) => act(id[0].toUpperCase() + id.slice(1), () => { const t = page.querySelector('#awc-' + id); if (t) t.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' }); });
         const folder = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="#f2c94c" stroke="#8a6a18"/><path d="M1 6h18v9H1z" fill="#ffe08a" stroke="#8a6a18"/></svg>';
         const navItem = (a) => h('li', null, h('span', { class: 'awc-folder', html: folder }), a);
-        const goldfish = '<svg viewBox="0 0 120 90" role="img" aria-label="My goldfish, the real owner of this homepage"><defs><linearGradient id="awc-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7a6a"/><stop offset="1" stop-color="#173a34"/></linearGradient></defs><rect width="120" height="90" fill="url(#awc-w)"/><path d="M8 90c2-20 8-30 4-50M18 90c-2-16 6-22 2-40M104 90c2-18-6-26-2-44" stroke="#2f8f3a" stroke-width="4" fill="none"/><ellipse cx="22" cy="86" rx="22" ry="8" fill="#8a7a60"/><ellipse cx="100" cy="88" rx="26" ry="7" fill="#6d604a"/><g transform="translate(62 44)"><path d="M-26 0l-14-12c4 8 4 16 0 24z" fill="#ff9a3a" opacity=".9"/><ellipse rx="26" ry="16" fill="#ff8a1f"/><path d="M-6-15c8-12 22-6 26 0" fill="#ffb060"/><path d="M-4 15c6 8 16 6 18 0" fill="#ffb060"/><circle cx="14" cy="-3" r="4" fill="#fff"/><circle cx="15" cy="-3" r="2.2" fill="#111"/><path d="M-10-10q8 6 0 20" stroke="#e06a10" stroke-width="1.4" fill="none"/></g><g fill="none" stroke="#dff" stroke-width="1.2"><circle cx="92" cy="30" r="3"/><circle cx="96" cy="18" r="2"/><circle cx="90" cy="8" r="1.4"/></g></svg>';
+        const goldfish = '<svg viewBox="0 0 120 90" role="img" aria-label="My goldfish, the real owner of this homepage"><defs><linearGradient id="awc-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7a6a"/><stop offset="1" stop-color="#173a34"/></linearGradient></defs><rect width="120" height="90" fill="url(#awc-w)"/><path d="M8 90c2-20 8-30 4-50M18 90c-2-16 6-22 2-40M104 90c2-18-6-26-2-44" stroke="#2f8f3a" stroke-width="4" fill="none"/><ellipse cx="22" cy="86" rx="22" ry="8" fill="#8a7a60"/><ellipse cx="100" cy="88" rx="26" ry="7" fill="#6d604a"/><g transform="translate(62 44)"><path d="M-23 0l-17-12c4 8 4 16 0 24z" fill="#ff9a3a" opacity=".9"/><path d="M-12-12C-6-28 14-24 20-8Z" fill="#ffb060"/><path d="M-6 12C-2 25 12 25 15 10Z" fill="#ffb060"/><ellipse rx="26" ry="16" fill="#ff8a1f"/><path d="M2 3q-9 7-4 14q7-4 4-14Z" fill="#ffc080" opacity=".95"/><circle cx="14" cy="-3" r="4" fill="#fff"/><circle cx="15" cy="-3" r="2.2" fill="#111"/><path d="M-10-10q8 6 0 20" stroke="#e06a10" stroke-width="1.4" fill="none"/></g><g fill="none" stroke="#dff" stroke-width="1.2"><circle cx="92" cy="30" r="3"/><circle cx="96" cy="18" r="2"/><circle cx="90" cy="8" r="1.4"/></g></svg>';
 
         // projects: the featured one plus every card in the plain portfolio
         const thumbs = {
@@ -1365,7 +2162,7 @@ const CONFIG = {
         page.append(
           // banner
           h('div', { class: 'awc-banner' },
-            h('span', { class: 'awc-fish', html: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M14 20 2 8c2 8 2 16 0 24z" fill="#ffb060"/><ellipse cx="34" cy="20" rx="22" ry="13" fill="#ff8a1f"/><path d="M26 8c6-8 18-4 20 2" fill="#ffb060"/><circle cx="46" cy="17" r="3.2" fill="#fff"/><circle cx="47" cy="17" r="1.8" fill="#111"/></svg>' }),
+            h('span', { class: 'awc-fish', html: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M16 20 2 8c2 8 2 16 0 24z" fill="#ffb060"/><path d="M22 12C25 1 38-1 45 11Z" fill="#ffb060"/><path d="M26 28c2 8 10 9 14 3Z" fill="#ffb060"/><ellipse cx="34" cy="20" rx="22" ry="13" fill="#ff8a1f"/><path d="M33 21q-7 5-3 10q5-2 3-10Z" fill="#ffc080" opacity=".95"/><circle cx="46" cy="17" r="3.2" fill="#fff"/><circle cx="47" cy="17" r="1.8" fill="#111"/></svg>' }),
             h('h1', null, 'Aya\u2019s Web Corner'),
             h('p', null, 'Computer Science \u2022 Sacramento State')),
           h('marquee', { class: 'awc-marquee', scrollamount: '4' }, '\u2605 Welcome to my homepage on the World Wide Web! \u2605 Graduating Spring 2027 and looking for internships and new-grad roles \u2605 NEW: the Cougar Electric case study is up! \u2605 Sign my guestbook \u2605 Thanks for stopping by :) \u2605'),
@@ -1379,7 +2176,7 @@ const CONFIG = {
               h('hr'),
               h('ul', { class: 'awc-nav' },
                 navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills')),
-                navItem(act('Contact', () => openContact()))),
+                navItem(act('Games!', () => go(GAMES_PAGE)))),
               h('hr'),
               h('p', { class: 'awc-online' }, h('i'), ' Aya is ', h('b', null, 'online')),
               h('img', { src: 'assets/gif/mail.gif', alt: '', class: 'awc-gif' }), h('br'),
@@ -1410,7 +2207,7 @@ const CONFIG = {
               h('div', { class: 'awc-foot' },
                 h('div', { class: 'awc-counter', 'aria-label': `${Number(hits)} visitors` }, h('span', null, 'Visitors:'), ...hits.split('').map((d) => h('b', null, d))),
                 h('p', { class: 'awc-ring' }, '\u00ab ', act('prev', () => go(CONFIG.pairplayDemo)), ' | ', h('b', null, 'Sac State CS Webring'), ' | ', act('random', () => go(CONFIG.caseStudy)), ' | ', link('next', CONFIG.github), ' \u00bb'),
-                h('p', null, 'Built with HTML, CSS & JavaScript (and Notepad) \u00b7 Best viewed at 800\u00d7600 in NOGGET Web Navigator', h('br'),
+                h('p', null, 'Built with HTML, CSS & JavaScript (and Notepad) \u00b7 Best viewed at 800\u00d7600 in Internet Explorer 5', h('br'),
                   link('Plain portfolio', '#recruiter'), ' | ', act('Back to room', () => leave()), ' | ', link('GitHub', CONFIG.github), ' | ', link('LinkedIn', CONFIG.linkedin)),
                 h('p', { class: 'awc-copy' }, '\u00a9 1998\u20132026 Aya \u00b7 Last updated: ', new Date(document.lastModified || Date.now()).toLocaleDateString())))));
         return page;
@@ -1420,12 +2217,15 @@ const CONFIG = {
       fwdBtn.addEventListener('click', () => { if (index < history.length - 1) { index += 1; render(history[index]); } });
       homeBtn.addEventListener('click', () => go(START_PAGE));
       refreshBtn.addEventListener('click', () => render(history[index] || START_PAGE));
-      favBtn.addEventListener('click', () => { fav.hidden = !fav.hidden; favBtn.classList.toggle('on', !fav.hidden); });
-      foldersBtn.addEventListener('click', () => openDocuments());
+      stopBtn.addEventListener('click', () => { clearTimeout(root._spin); root.classList.remove('loading'); setStatus('Done'); });
+      favBtn.addEventListener('click', () => showSide('fav'));
+      histBtn.addEventListener('click', () => showSide('history'));
+      mailBtn.addEventListener('click', () => openContact());
+      printBtn.addEventListener('click', () => { Sound.play('error'); setStatus('No printer installed. (The printer is in the den, and it\u2019s out of ink.)'); });
+      addrDrop.addEventListener('click', () => { address.focus(); address.select(); });
       searchBtn.addEventListener('click', () => { gq.focus(); gq.select(); });
       goBtn.addEventListener('click', () => go(address.value.trim() || START_PAGE, true));
       address.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(address.value.trim() || START_PAGE, true); });
-      favBtn.classList.add('on');
 
       root.navigate = (url) => go(url);
       return root;
@@ -1547,10 +2347,11 @@ const CONFIG = {
       explorer('control', 'Control Panel', 'control', {
         path: 'Control Panel',
         tasks: [
-          { title: 'Control Panel', text: 'Pick something to change. Settings reset when you reload the page.' },
+          { title: 'Control Panel', text: 'Pick something to change. Customize settings are saved in this browser.' },
           OTHER_PLACES(),
         ],
         files: [
+          { label: 'Customize', icon: 'control', open: openCustomize },
           { label: 'Display', icon: 'display', open: openDisplayProps },
           { label: 'System', icon: 'computer', open: openSystemProps },
           { label: 'Add or Remove Programs', icon: 'addremove', open: openAddRemove },
@@ -1569,7 +2370,9 @@ const CONFIG = {
     ];
     let wallpaper = 'hills';
     function setWallpaper(id) {
+      if (!WALLPAPERS.some((w) => w.id === id)) id = 'hills';
       wallpaper = id;
+      if (Settings.get('wallpaper') !== id) Settings.set({ wallpaper: id });
       WALLPAPERS.forEach((w) => desktop.classList.remove('wall-' + w.id));
       if (id !== 'hills') desktop.classList.add('wall-' + id);
     }
@@ -1647,23 +2450,53 @@ const CONFIG = {
       });
     }
     function openDateTime() {
-      const now = new Date();
       WM.open('datetime', {
-        title: 'Date and Time Properties', icon: 'clock', w: 400, h: 400,
+        title: 'Date/Time Properties', icon: 'clock', w: 520, h: 560,
+        build: (id) => buildDateTime(() => WM.close(id)),
+      });
+    }
+
+    // ---------- Customize: everything here is saved in this browser ----------
+    function openCustomize() {
+      WM.open('customize', {
+        title: 'Customize', icon: 'control', w: 420, h: 470,
         build: (id) => {
-          const grid = h('div', { class: 'cal' });
-          ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d) => grid.append(h('b', null, d)));
-          const first = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
-          const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-          for (let i = 0; i < first; i++) grid.append(h('span'));
-          for (let d = 1; d <= days; d++) grid.append(h('span', { class: d === now.getDate() ? 'today' : null }, String(d)));
+          const cur = Settings.all();
+          const check = (key, label, hint, value) => {
+            const input = h('input', { type: 'checkbox' });
+            input.checked = value !== undefined ? value : !!cur[key];
+            return { input, row: h('label', { class: 'cz-row' }, input, h('span', null, h('b', null, label), h('small', null, hint))) };
+          };
+          const wp = h('select', { class: 'cz-select', 'aria-label': 'Wallpaper' }, ...WALLPAPERS.map((w) => h('option', { value: w.id }, w.label)));
+          wp.value = wallpaper;
+          const sound = check(null, 'Sound effects', 'Clicks, dings and the startup sound.', !Sound.muted);
+          const crt = check('crt', 'CRT effects', 'Scanlines, flicker and glass reflections on the monitor.');
+          const amb = check('ambience', 'Room ambience', 'Film grain, drifting dust and moonlight behind the clouds.');
+          const c24 = check('clock24', '24-hour clock', 'For the taskbar clock and Date/Time.');
+          const trails = check('trails', 'Mouse pointer trails', 'The classic one. You know you want it.');
+          const tod = h('select', { class: 'cz-select', 'aria-label': 'Room lighting' }, ...[['night', 'Night'], ['auto', 'Automatic (your local time)'], ['day', 'Day'], ['dusk', 'Dusk']].map(([v, l]) => h('option', { value: v }, l)));
+          tod.value = cur.tod || 'night';
+          const applyAll = () => {
+            setWallpaper(wp.value);
+            if (sound.input.checked === Sound.muted) Sound.toggle();
+            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value, tod: tod.value });
+          };
+          const btn = (label, run) => h('button', { type: 'button', class: 'xp-btn', onclick: run }, label);
           return h('div', { class: 'panel' },
-            h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Date & Time'), h('span', null, 'Time Zone')),
-            h('div', { class: 'tab-body' },
-              h('p', { class: 'small-label' }, now.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })),
-              grid,
-              h('p', { class: 'small-label' }, 'Coming up: graduating from Sacramento State, Spring 2027.')),
-            h('div', { class: 'dialog-actions right' }, h('button', { type: 'button', class: 'xp-btn', onclick: () => WM.close(id) }, 'OK')));
+            h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Customize')),
+            h('div', { class: 'tab-body customize' },
+              h('label', { class: 'cz-wp' }, h('b', null, 'Wallpaper'), wp),
+              h('label', { class: 'cz-wp' }, h('b', null, 'Room lighting'), tod),
+              sound.row, crt.row, amb.row, c24.row, trails.row,
+              h('button', { type: 'button', class: 'cz-reset', onclick: () => {
+                const d = Settings.DEFAULTS;
+                wp.value = d.wallpaper; crt.input.checked = d.crt; amb.input.checked = d.ambience;
+                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true; tod.value = d.tod;
+              } }, 'Restore defaults')),
+            h('div', { class: 'dialog-actions right' },
+              btn('OK', () => { applyAll(); WM.close(id); }),
+              btn('Cancel', () => WM.close(id)),
+              btn('Apply', applyAll)));
         },
       });
     }
@@ -2250,7 +3083,7 @@ const CONFIG = {
       return node;
     }
     const allPrograms = h('div', { class: 'all-programs', hidden: true, role: 'menu', 'aria-label': 'All Programs' },
-      smItem('globe', 'Web Navigator', null, () => openBrowser()),
+      smItem('ie', 'Internet Explorer', null, () => openBrowser()),
       smItem('mail', 'Contact (E-mail)', null, openContact),
       smItem('html', 'Cougar Electric case study', null, () => openBrowser(CONFIG.caseStudy)),
       smItem('resume', 'Resume', null, openResume),
@@ -2276,7 +3109,7 @@ const CONFIG = {
       h('div', { class: 'sm-head' }, avatarBox, CONFIG.userName),
       h('div', { class: 'sm-cols' },
         h('div', { class: 'sm-left' },
-          smItem('globe', 'Internet', 'NOGGET Web Navigator', () => openBrowser()),
+          smItem('ie', 'Internet', 'Internet Explorer', () => openBrowser()),
           smItem('mail', 'E-mail', 'Contact me', openContact),
           h('div', { class: 'sm-sep' }),
           smItem('html', 'Cougar Electric', 'Featured case study', () => openBrowser(CONFIG.caseStudy)),
@@ -2435,6 +3268,25 @@ const CONFIG = {
         later(finish, 2500);
       });
     }
+    // the power button on the tower: a hard switch. Off cuts everything at once (no
+    // shutdown screens); on brings the monitor back to standby, and the next click boots it
+    function pressPower() {
+      if (room.dataset.screen === 'off') {
+        Sound.play('click');
+        later(() => { if (room.dataset.screen === 'off') { setRoomScreen('standby'); Sound.play('startup'); } }, isReduced() ? 0 : 500);
+        return true;
+      }
+      Sound.play('click');
+      clearTimers();
+      WM.closeAll();
+      Helper.hide();
+      closeStart();
+      firstDesktop = true;
+      state = 'off';
+      if (!osRoot.hidden) leave(true);
+      setRoomScreen('off');
+      return false;
+    }
     function restart() {
       powerDown(['Nogget XP is restarting...'], () => {
         shutdown.classList.add('safe', 'blank');
@@ -2500,8 +3352,11 @@ const CONFIG = {
       osRoot.hidden = true;
       document.body.classList.remove('os-open');
       zoomOut(true);
-      const target = document.querySelector(hash || '#recruiter') || $('#recruiter');
-      if (location.hash !== (hash || '#recruiter')) history.pushState(null, '', hash || '#recruiter');
+      if (!hash || hash.length < 2) hash = '#recruiter';
+      let target = null;
+      try { target = document.querySelector(hash); } catch (e) { /* not a valid id */ }
+      if (!target) { hash = '#recruiter'; target = $('#recruiter'); }
+      if (location.hash !== hash) history.pushState(null, '', hash);
       requestAnimationFrame(() => {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
         const focusTarget = $('#recruiter');
@@ -2510,11 +3365,15 @@ const CONFIG = {
     }
 
     // links to recruiter sections from inside the OS
+    // (bare "#" links are buttons inside windows, like the Web Corner's About / Projects /
+    // Skills / Contact; they handle themselves and must not throw you out of the desktop)
     osRoot.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
+      if (!a || e.defaultPrevented) return;
+      const href = a.getAttribute('href');
+      if (href.length < 2) { e.preventDefault(); return; }
       e.preventDefault();
-      exitToRecruiter(a.getAttribute('href'));
+      exitToRecruiter(href);
     });
 
     // keyboard: skip boot, close start menu, restart from BSOD
@@ -2551,8 +3410,10 @@ const CONFIG = {
       }
     }
 
+    setWallpaper(Settings.get('wallpaper'));
+
     return {
-      open, leave, exitToRecruiter, party, openDesktopDirect, hooks,
+      open, leave, exitToRecruiter, party, openDesktopDirect, openResumeDirect, openDateTime, hooks, pressPower,
       get state() { return state; },
       openBrowser, openWelcome,
       helperHost: helper,
@@ -3062,6 +3923,8 @@ const CONFIG = {
     }
     Music.on(() => {
       room.classList.toggle('cd-playing', Music.playing);
+      room.classList.toggle('cd-loaded', !!Music.current);
+      if (drive) drive.setAttribute('aria-label', Music.current ? 'DVD/CD-ROM drive: eject the CD and stop the music' : 'DVD/CD-ROM drive: open or close the tray');
       if (Music.playing && !pulsing) { pulsing = true; requestAnimationFrame(pulse); }
     });
     // turning the computer off stops the drive
@@ -3170,6 +4033,322 @@ const CONFIG = {
       show() { el.hidden = false; paint(); },
       hide() { el.hidden = true; clearInterval(ticker); shownDisc = null; },
     };
+  })();
+
+  // =========================================================================
+  // The Welcome window over the room: drag it by the title bar, close it,
+  // bring it back from the little "Welcome" button, plus Log on / Resume / Calendar
+  // =========================================================================
+  (function () {
+    const box = $('#nameplate');
+    if (!box) return;
+    const handle = $('#np-drag');
+    const reopen = $('#np-reopen');
+    const KEY = 'nogget-welcome';
+    let st = {};
+    try { st = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { /* ignore */ }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } };
+    let drag = null;
+    const restorePos = () => {
+      if (!st.pos || !drag) return;
+      drag.place(st.pos.x * room.clientWidth, st.pos.y * room.clientHeight);
+    };
+    function setOpen(open, moveFocus) {
+      box.hidden = !open;
+      if (reopen) reopen.hidden = open;
+      st.closed = !open;
+      save();
+      if (open) restorePos();
+      if (moveFocus) (open ? handle : reopen || monitorLink).focus({ preventScroll: true });
+    }
+    if (handle) {
+      handle.tabIndex = 0;
+      handle.setAttribute('aria-label', 'Welcome window. Drag, or use the arrow keys, to move it.');
+      drag = dragWithin(box, handle, room, () => {
+        st.pos = { x: box.offsetLeft / room.clientWidth, y: box.offsetTop / room.clientHeight };
+        save();
+      });
+    }
+    if (st.closed) setOpen(false); else restorePos();
+    window.addEventListener('resize', () => { if (!box.hidden) restorePos(); });
+    const close = $('#np-close');
+    if (close) close.addEventListener('click', () => setOpen(false, true));
+    if (reopen) reopen.addEventListener('click', () => setOpen(true, true));
+    // Resume: straight to the resume window, no password puzzle (no JavaScript: the Experience section)
+    const resume = $('#np-resume');
+    if (resume) resume.addEventListener('click', (e) => { e.preventDefault(); OS.openResumeDirect(); });
+  })();
+
+  // =========================================================================
+  // Time of day: the room follows the visitor's local clock (night 8pm-6am,
+  // dusk around sunrise and sunset, day in between). Customize can pin it, and
+  // ?tod=day|dusk|night in the URL previews one.
+  (function () {
+    const room = $('#room');
+    if (!room) return;
+    const pinned = new URLSearchParams(location.search).get('tod');
+    function phase() {
+      const want = /^(day|dusk|night)$/.test(pinned || '') ? pinned : Settings.get('tod');
+      if (want === 'day' || want === 'dusk' || want === 'night') return want;
+      const hr = new Date().getHours();
+      if (hr >= 20 || hr < 6) return 'night';
+      if (hr < 8 || hr >= 17) return 'dusk';
+      return 'day';
+    }
+    const apply = () => { room.dataset.tod = phase(); };
+    apply();
+    Settings.on(apply);
+    setInterval(apply, 5 * 60 * 1000);
+  })();
+
+  // =========================================================================
+  // The wall calendar: opens my schedule (CONFIG.scheduleCalendars from Google Calendar)
+  // in a Windows 98 window over the room, with a Book a Meeting button
+  // =========================================================================
+  function scheduleUrl(mode) {
+    const q = new URLSearchParams({ ctz: CONFIG.calendarTimeZone || 'America/Los_Angeles', mode: mode || 'WEEK', showPrint: '0', showTitle: '0', showTz: '1' });
+    (CONFIG.scheduleCalendars || []).filter((c) => c && c.id).forEach((c) => { q.append('src', c.id); if (c.color) q.append('color', c.color); });
+    return 'https://calendar.google.com/calendar/embed?' + q;
+  }
+  function openSchedule() {
+    RoomWin.show('schedule', {
+      title: 'Aya\u2019s Schedule - Calendar', icon: CLOCK_ICON, width: 720, className: 'rw-sched',
+      build: (close) => {
+        const frame = h('iframe', { class: 'sched-frame', title: 'Aya\u2019s schedule (Google Calendar)', src: scheduleUrl('MONTH'), loading: 'lazy' });
+        // Win98 tabs to switch the view; Month first, it shows the most at a glance
+        const tabs = [['MONTH', 'Month'], ['WEEK', 'Week'], ['AGENDA', 'Agenda']].map(([mode, label], i) => {
+          const t = h('button', { type: 'button', class: 't98' + (i ? '' : ' on'), role: 'tab', 'aria-selected': String(!i) }, label);
+          t.addEventListener('click', () => {
+            tabs.forEach((o) => { o.classList.toggle('on', o === t); o.setAttribute('aria-selected', String(o === t)); });
+            frame.src = scheduleUrl(mode);
+          });
+          return t;
+        });
+        const ext = (href, label, title) => (href ? h('a', { href, target: '_blank', rel: 'noopener', title }, label) : null);
+        const links = [ext(scheduleUrl('MONTH'), 'Open in Google Calendar'),
+          ext(CONFIG.addCalendarUrl, 'Add to my Google Calendar', 'Add my calendar to your Google Calendar'),
+          ext(CONFIG.icalUrl, 'iCal', 'Subscribe in another calendar app')].filter(Boolean);
+        const book = h('button', { type: 'button', class: 'b98 dt-book', onclick: bookMeeting }, 'Book a Meeting');
+        const ok = h('button', { type: 'button', class: 'b98', onclick: close }, 'Close');
+        return h('div', { class: 'sched' },
+          h('div', { class: 't98-row', role: 'tablist', 'aria-label': 'Calendar view' }, ...tabs),
+          h('div', { class: 't98-body sched-body' }, frame,
+            h('p', { class: 'sched-links' }, ...links.flatMap((a, i) => (i ? [h('span', { 'aria-hidden': 'true' }, '\u00b7'), a] : [a])))),
+          h('div', { class: 'sched-actions' },
+            h('span', { class: 'sched-note' }, 'All times Pacific (Sacramento, CA)'), book, ok));
+      },
+    });
+  }
+  (function () {
+    const link = $('#calendar-link');
+    if (!link) return;
+    link.setAttribute('href', scheduleUrl('WEEK'));
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    link.addEventListener('click', (e) => { e.preventDefault(); Sound.play('click'); openSchedule(); });
+  })();
+
+  // =========================================================================
+  // Sticky notes on the wall: click one to read it up close
+  // =========================================================================
+  (function () {
+    const NOTE_ICON = '<svg viewBox="0 0 16 16"><path d="M2 2h12v9l-3 3H2z" fill="#fff38a" stroke="#8a7a00"/><path d="M11 14v-3h3" fill="#e8d860" stroke="#8a7a00"/></svg>';
+    const today = new Date().toDateString();
+    const waterKey = 'nogget-water';
+    const getCups = () => { try { const v = JSON.parse(localStorage.getItem(waterKey) || '{}'); return v.day === today ? v.cups : 0; } catch (e) { return 0; } };
+    const setCups = (n) => { try { localStorage.setItem(waterKey, JSON.stringify({ day: today, cups: n })); } catch (e) { /* ignore */ } };
+    const link = (href, label) => h('a', { href, class: 'note-link' }, label);
+    const NOTES = {
+      demo: {
+        title: 'demo fri!! - Sticky Note', color: 'yellow',
+        build: () => h('div', null,
+          h('p', { class: 'note-big' }, 'demo fri!!'),
+          h('p', null, 'CSC 190 senior project demo: the Cougar Electric mobile app (React Native / Expo).'),
+          h('p', null, link(CONFIG.caseStudy, 'Read the case study »')),
+          h('p', null, link(CONFIG.caseStudy + '#demo', 'Try the map demo »'))),
+      },
+      finals: {
+        title: 'CSC 139 - Sticky Note', color: 'green',
+        onOpen: () => Sound.play('tada'),
+        build: () => h('div', null,
+          h('p', { class: 'note-big' }, 'CSC 139: OS finals'),
+          h('p', { class: 'note-done' }, 'DONE! ✔'),
+          h('p', null, 'Operating Systems, survived. On to the next one.'),
+          h('p', null, link('#projects', 'See my projects »'))),
+      },
+      water: {
+        title: 'drink water :) - Sticky Note', color: 'pink',
+        build: () => {
+          const glasses = h('div', { class: 'note-glasses', 'aria-hidden': 'true' });
+          const count = h('p', { class: 'note-count' });
+          const paint = () => {
+            const n = getCups();
+            glasses.textContent = '';
+            for (let i = 0; i < 8; i += 1) glasses.append(h('span', { class: i < n ? 'full' : '' }));
+            count.textContent = n >= 8 ? `${n} cups today. Fully hydrated!` : `${n} of 8 cups today.`;
+          };
+          const drink = h('button', { type: 'button', class: 'b98' }, 'I drank a cup');
+          drink.addEventListener('click', () => { setCups(getCups() + 1); paint(); Sound.play('click'); roomSay(count.textContent); });
+          paint();
+          return h('div', null, h('p', { class: 'note-big' }, 'drink water :)'), glasses, count, drink);
+        },
+      },
+    };
+    $$('.note-btn').forEach((noteEl) => {
+      const n = NOTES[noteEl.dataset.note];
+      if (!n) return;
+      const open = () => {
+        Sound.play('click');
+        RoomWin.show('note-' + noteEl.dataset.note, {
+          title: n.title, icon: NOTE_ICON, width: 260, className: 'rw-note rw-note-' + n.color,
+          build: n.build,
+        });
+        if (n.onOpen) n.onOpen();
+      };
+      noteEl.addEventListener('click', open);
+      noteEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  })();
+
+  // =========================================================================
+  // The tower's power button
+  // =========================================================================
+  (function () {
+    const btn = $('#pwr-btn');
+    if (!btn) return;
+    const press = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const on = OS.pressPower();
+      btn.setAttribute('aria-label', on ? 'Power button: turn the computer off' : 'Power button: turn the computer on');
+    };
+    btn.addEventListener('click', press);
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') press(e); });
+  })();
+
+  // =========================================================================
+  // Fish tank: click (or Enter) to sprinkle food; the fish swim up and eat it
+  // =========================================================================
+  (function () {
+    const tank = $('#aquarium');
+    const food = $('#tank-food');
+    if (!tank || !food) return;
+    const water = food.parentNode;
+    const NS = 'http://www.w3.org/2000/svg';
+    const fishes = $$('.fish-feed', tank);
+    let flakes = [];
+    let raf = null;
+    let last = 0;
+    const toWater = (x, y) => {
+      const m = water.getScreenCTM ? water.getScreenCTM() : null;
+      return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null;
+    };
+    function step() {
+      flakes.forEach((f) => {
+        if (f.eaten) return;
+        if (f.y < f.floor) f.y = Math.min(f.floor, f.y + f.vy);
+        else if (!f.settled) { f.settled = true; setTimeout(() => { f.el.style.opacity = '0'; setTimeout(() => f.el.remove(), 900); }, 7000); }
+        f.sway += 0.04;
+        f.cx = f.x + (f.settled ? 0 : Math.sin(f.sway) * 1.4);
+        f.el.setAttribute('cx', f.cx.toFixed(1));
+        f.el.setAttribute('cy', f.y.toFixed(1));
+      });
+      flakes = flakes.filter((f) => f.el.isConnected);
+      raf = flakes.length ? requestAnimationFrame(step) : null;
+    }
+    function release(wrap) {
+      const fish = wrap.firstElementChild;
+      wrap.style.transition = 'transform 1.6s ease-in-out';
+      wrap.style.transform = 'translate(0px, 0px)';
+      wrap._off = { x: 0, y: 0 };
+      wrap._busy = false;
+      setTimeout(() => { if (!wrap._busy) fish.style.animationPlayState = ''; }, 1600);
+    }
+    function chase(wrap, bites) {
+      const target = flakes.find((f) => !f.claimed && !f.eaten && f.el.isConnected);
+      if (!target || bites >= 3) { release(wrap); return; }
+      target.claimed = true;
+      wrap._busy = true;
+      const fish = wrap.firstElementChild;
+      fish.style.animationPlayState = 'paused';
+      const r = fish.getBoundingClientRect();
+      const p = toWater(r.left + r.width / 2, r.top + r.height / 2);
+      if (!p) { release(wrap); return; }
+      const dur = isReduced() ? 300 : 1100;
+      // aim where the flake will be when the fish gets there
+      const aheadY = Math.min(target.floor, target.y + target.vy * (dur / 16.7));
+      const off = wrap._off || { x: 0, y: 0 };
+      off.x += target.x - p.x;
+      off.y += aheadY - p.y;
+      wrap._off = off;
+      wrap.style.transition = `transform ${dur}ms ease-in-out`;
+      wrap.style.transform = `translate(${off.x.toFixed(1)}px, ${off.y.toFixed(1)}px)`;
+      setTimeout(() => {
+        target.eaten = true;
+        target.el.remove();
+        pop('heart', target.x, aheadY - 4);
+        setTimeout(() => chase(wrap, bites + 1), 250);
+      }, dur);
+    }
+    // little effects in the water: a heart when a fish eats, bubbles, a speech line
+    function pop(kind, x, y, text) {
+      let el;
+      if (kind === 'heart') {
+        el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', 'M0 2.4C-4.8 -0.8 -3.2 -4.8 0 -2.4C3.2 -4.8 4.8 -0.8 0 2.4Z');
+        el.setAttribute('fill', '#ff5c9a');
+      } else if (kind === 'bubble') {
+        el = document.createElementNS(NS, 'circle');
+        el.setAttribute('r', (1 + Math.random() * 1.4).toFixed(1));
+        el.setAttribute('fill', 'none'); el.setAttribute('stroke', '#dff6ff'); el.setAttribute('stroke-width', '0.7');
+      } else {
+        el = document.createElementNS(NS, 'text');
+        el.setAttribute('text-anchor', 'middle'); el.setAttribute('font-size', '9');
+        el.setAttribute('font-family', "'Comic Sans MS', 'Segoe Print', cursive");
+        el.setAttribute('fill', '#fff'); el.setAttribute('stroke', '#0e2a4a'); el.setAttribute('stroke-width', '2'); el.setAttribute('paint-order', 'stroke');
+        el.textContent = text;
+      }
+      el.setAttribute('class', 'tank-pop tp-' + kind);
+      el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      food.append(el);
+      setTimeout(() => el.remove(), kind === 'say' ? 2600 : 1800);
+    }
+    // overfeeding: after a few sprinkles in a short while the fish are stuffed
+    let recent = [];
+    let fullUntil = 0;
+    const FULL_LINES = ['we\u2019re full!! \u{1F41F}', 'no more pls', '*burp*', 'ok we\u2019re good :)'];
+    function feed(e) {
+      const now = performance.now();
+      if (now - last < 800) return;
+      last = now;
+      Sound.play('click');
+      recent = recent.filter((t) => now - t < 30000).concat(now);
+      const full = now < fullUntil || recent.length > 4;
+      if (full && now >= fullUntil) fullUntil = now + 20000;
+      // sprinkle where you clicked (keyboard: anywhere along the top)
+      let cx = null;
+      if (e && e.clientX) { const p = toWater(e.clientX, e.clientY); if (p) cx = Math.max(246, Math.min(334, p.x)); }
+      const n = 5 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < 4; k += 1) setTimeout(() => pop('bubble', 250 + Math.random() * 80, 470 + Math.random() * 14), k * 180);
+      for (let i = 0; i < n; i += 1) {
+        const x = cx === null ? 238 + Math.random() * 104 : cx - 14 + Math.random() * 28;
+        const el = document.createElementNS(NS, 'circle');
+        el.setAttribute('r', (0.9 + Math.random() * 0.8).toFixed(2));
+        el.setAttribute('class', 'flake');
+        food.append(el);
+        flakes.push({ el, x, cx: x, y: 425 - Math.random() * 6, vy: isReduced() ? 0.6 : 0.09 + Math.random() * 0.07, sway: Math.random() * 6.3, floor: 484 + Math.random() * 4 });
+      }
+      if (!raf) raf = requestAnimationFrame(step);
+      if (full) {
+        pop('say', 290, 444, FULL_LINES[Math.floor(Math.random() * FULL_LINES.length)]);
+        roomSay('The fish are full. They ignore the food for now.');
+        return;
+      }
+      fishes.forEach((wrap, i) => { if (!wrap._busy) setTimeout(() => chase(wrap, 0), 450 + i * 380); });
+      roomSay('You sprinkled some food. The fish swim up to eat it.');
+    }
+    tank.addEventListener('click', feed);
+    tank.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feed(); } });
   })();
 
   // =========================================================================

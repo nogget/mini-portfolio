@@ -1,4 +1,7 @@
+import { DEMO_MODE, demoUploadToIPFS } from "./demo";
+
 export async function uploadToIPFS(file) {
+  if (DEMO_MODE) return demoUploadToIPFS(file);
   const jwt = import.meta.env.VITE_PINATA_JWT;
 
   if (!jwt) {
