@@ -1496,3 +1496,14 @@ select.f98 { padding: 2px 2px; }
 .nwn-addr-box input:focus { outline: none; }
 .nwn-addr-box:focus-within { outline: 1px dotted #000; outline-offset: 1px; }
 @media (max-width: 560px) { .nwn-top .nwn-btn > span:last-child { display: none; } .nwn-top .nwn-btn { min-width: 34px; } }
+
+/* on-screen arrow buttons for Flake Chase */
+.arc-pad { display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 34px); gap: 3px; margin: 4px 0; }
+.arc-pad[hidden] { display: none; }
+.arc-pad button { border: 0; background: #d4d0c8; color: #000; font-size: 14px; cursor: pointer; touch-action: none;
+  box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #ece9e2; }
+.arc-pad button:active { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff; }
+.arc-pad-up { grid-column: 2; grid-row: 1; }
+.arc-pad-left { grid-column: 1; grid-row: 2; }
+.arc-pad-down { grid-column: 2; grid-row: 2; }
+.arc-pad-right { grid-column: 3; grid-row: 2; }

@@ -520,14 +520,29 @@ const CONFIG = {
   }
   function arcadeInput(canvas, onKey, onPoint) {
     const keys = new Set();
-    const kd = (e) => { if (/^(Arrow|Space| )/.test(e.key) || /^[wasd ]$/i.test(e.key)) e.preventDefault(); keys.add(e.key); if (onKey) onKey(e.key, true); };
-    const ku = (e) => { keys.delete(e.key); if (onKey) onKey(e.key, false); };
-    const pt = (type) => (e) => { const r = canvas.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; if (onPoint && p) onPoint(type, ((p.clientX - r.left) / r.width) * canvas.width, ((p.clientY - r.top) / r.height) * canvas.height); if (e.cancelable && type !== 'move') e.preventDefault(); };
+    // keys count while the game's window is the active one (not while typing in a box)
+    const mine = (e) => {
+      if (!canvas.isConnected) return false;
+      const t = e.target;
+      if (t !== canvas && t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return false;
+      const win = canvas.closest('.win');
+      return !win || (!win.hidden && !win.classList.contains('inactive'));
+    };
+    const GAME_KEYS = /^(Arrow(Up|Down|Left|Right)| |Enter|[wasdWASD])$/;
+    const kd = (e) => { if (!mine(e) || !GAME_KEYS.test(e.key)) return; e.preventDefault(); keys.add(e.key); if (onKey) onKey(e.key, true); };
+    const ku = (e) => { if (!keys.has(e.key)) return; keys.delete(e.key); if (onKey) onKey(e.key, false); };
+    const pt = (type) => (e) => {
+      if (type === 'down') canvas.focus({ preventScroll: true });
+      const r = canvas.getBoundingClientRect();
+      const p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+      if (onPoint && p) onPoint(type, ((p.clientX - r.left) / r.width) * canvas.width, ((p.clientY - r.top) / r.height) * canvas.height);
+      if (e.cancelable && type === 'down' && e.type === 'touchstart') e.preventDefault();
+    };
     const down = pt('down'), move = pt('move'), up = pt('up');
-    canvas.addEventListener('keydown', kd); canvas.addEventListener('keyup', ku);
+    document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
     canvas.addEventListener('mousedown', down); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
     canvas.addEventListener('touchstart', down, { passive: false }); canvas.addEventListener('touchmove', move, { passive: true }); canvas.addEventListener('touchend', up);
-    return { keys, off: () => { canvas.removeEventListener('keydown', kd); canvas.removeEventListener('keyup', ku); canvas.removeEventListener('mousedown', down); canvas.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); canvas.removeEventListener('touchstart', down); canvas.removeEventListener('touchmove', move); canvas.removeEventListener('touchend', up); } };
+    return { keys, off: () => { document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); canvas.removeEventListener('mousedown', down); canvas.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); canvas.removeEventListener('touchstart', down); canvas.removeEventListener('touchmove', move); canvas.removeEventListener('touchend', up); } };
   }
   function arcadeText(ctx, lines, W, H) {
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, H / 2 - 30, W, 60);
@@ -536,24 +551,27 @@ const CONFIG = {
     ctx.fillStyle = '#fff'; ctx.font = '11px Tahoma, sans-serif'; ctx.fillText(lines[1], W / 2, H / 2 + 16);
   }
   const ARCADE = [
-    { id: 'flake', name: 'Flake Chase', blurb: 'Snake, but a goldfish', help: 'Arrow keys or WASD to swim. Tap the left or right side to turn. Eat flakes, grow a tail, don\u2019t bump the glass or yourself.',
+    { id: 'flake', name: 'Flake Chase', blurb: 'Snake, but a goldfish', help: 'Arrow keys or WASD to swim (or swipe, or use the arrow buttons). Eat flakes, grow a tail, don\u2019t bump the glass or yourself.', pad: true,
       icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#0e2a4a"/><circle cx="20" cy="16" r="5" fill="#ff8a1f"/><circle cx="13" cy="16" r="4" fill="#ff8a1f" opacity=".7"/><circle cx="7" cy="16" r="3" fill="#ff8a1f" opacity=".45"/><circle cx="27" cy="9" r="2" fill="#ffe46b"/></svg>',
       run(canvas, setScore) {
         const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, S = 16, CW = W / S, CH = H / S;
-        let snake, dir, next, food, acc, over, score, started;
+        let snake, dir, next, food, acc, over, score, started, swipe = null;
         const place = () => { do { food = { x: Math.floor(Math.random() * CW), y: Math.floor(Math.random() * CH) }; } while (snake.some((p) => p.x === food.x && p.y === food.y)); };
         const reset = () => { snake = [{ x: 8, y: 7 }, { x: 7, y: 7 }, { x: 6, y: 7 }]; dir = { x: 1, y: 0 }; next = dir; acc = 0; over = false; score = 0; started = false; setScore(0); place(); };
-        const turn = (x, y) => { if (x === -dir.x && y === -dir.y) return; next = { x, y }; started = true; };
+        const turn = (x, y) => { if (x === -dir.x && y === -dir.y) { started = true; return; } next = { x, y }; started = true; };
         const input = arcadeInput(canvas, (k, down) => {
           if (!down) return;
           if (over && (k === ' ' || k === 'Enter')) { reset(); return; }
           const m = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[k];
           if (m) turn(m[0], m[1]); else if (k === ' ') started = true;
-        }, (type, x) => {
-          if (type !== 'down') return;
-          if (over) { reset(); return; }
-          const left = x < W / 2; started = true;
-          next = left ? { x: dir.y, y: -dir.x } : { x: -dir.y, y: dir.x };
+        }, (type, x, y) => {
+          // swipe to steer; a plain tap just starts (or restarts) the game
+          if (type === 'down') { swipe = { x, y }; return; }
+          if (type !== 'up' || !swipe) return;
+          const dx = x - swipe.x, dy = y - swipe.y; swipe = null;
+          if (Math.hypot(dx, dy) < 12) { if (over) reset(); else started = true; return; }
+          if (over) return;
+          if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0); else turn(0, Math.sign(dy));
         });
         reset();
         const stop = arcadeLoop(canvas, (dt) => {
@@ -579,7 +597,7 @@ const CONFIG = {
           ctx.globalAlpha = 1; const hd = snake[0];
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3 + dir.y * 2, hd.y * S + 8 + dir.y * 3 - dir.x * 2, 2.4, 0, 7); ctx.fill();
           ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3.6 + dir.y * 2, hd.y * S + 8 + dir.y * 3.6 - dir.x * 2, 1.2, 0, 7); ctx.fill();
-          if (!started && !over) arcadeText(ctx, ['FLAKE CHASE', 'Press an arrow key (or tap) to start'], W, H);
+          if (!started && !over) arcadeText(ctx, ['FLAKE CHASE', 'Press an arrow key, or tap, to start'], W, H);
           if (over) arcadeText(ctx, ['GAME OVER', 'Score ' + score + ' \u2022 Space or tap to play again'], W, H);
         });
         return () => { stop(); input.off(); };
@@ -2011,6 +2029,7 @@ const CONFIG = {
           help.textContent = g.help;
           bestEl.textContent = best()[g.id] || 0;
           tiles.forEach((t) => t.classList.toggle('on', t.dataset.id === g.id));
+          pad.hidden = !g.pad;
           stop = g.run(screen, (s) => {
             scoreEl.textContent = s;
             const b = best();
@@ -2018,6 +2037,13 @@ const CONFIG = {
           });
           screen.focus({ preventScroll: true });
         }
+        // arrow buttons for phones and mouse players (they press the same keys)
+        const padBtn = (key, label, cls) => {
+          const b = h('button', { type: 'button', class: 'arc-pad-' + cls, 'aria-label': label }, { up: '\u25B2', down: '\u25BC', left: '\u25C0', right: '\u25B6' }[cls]);
+          b.addEventListener('pointerdown', (e) => { e.preventDefault(); screen.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); screen.focus({ preventScroll: true }); });
+          return b;
+        };
+        const pad = h('div', { class: 'arc-pad', hidden: true }, padBtn('ArrowUp', 'Up', 'up'), padBtn('ArrowLeft', 'Left', 'left'), padBtn('ArrowDown', 'Down', 'down'), padBtn('ArrowRight', 'Right', 'right'));
         const tiles = ARCADE.map((g) => {
           const t = h('button', { type: 'button', class: 'arc-tile', 'data-id': g.id, onclick: () => play(g) },
             h('span', { class: 'arc-ic', html: g.icon }), h('b', null, g.name), h('small', null, g.blurb));
@@ -2028,7 +2054,7 @@ const CONFIG = {
           h('marquee', { class: 'arc-marquee', scrollamount: '5' }, 'NEW: Brick Bash! \u2022 Beat my high scores \u2022 Click a game to play \u2022 Bookmark this page (Ctrl+D) \u2022 Games load faster on 56K than you think'),
           h('div', { class: 'arc-tiles' }, ...tiles),
           h('div', { class: 'arc-stage' }, titleEl, screen,
-            h('p', { class: 'arc-score' }, 'SCORE: ', scoreEl, '   HI-SCORE: ', bestEl), help),
+            h('p', { class: 'arc-score' }, 'SCORE: ', scoreEl, '   HI-SCORE: ', bestEl), pad, help),
           h('p', { class: 'arc-foot' }, 'Games made by me in Notepad \u2022 Best viewed in Internet Explorer 5 at 800\u00d7600 \u2022 ',
             h('a', { href: '#', onclick: (e) => { e.preventDefault(); go(START_PAGE); } }, 'Back to my homepage')));
         // stop the game loop when you leave the page
