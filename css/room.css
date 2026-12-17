@@ -1665,9 +1665,6 @@ select.f98 { padding: 2px 2px; }
 }
 
 /* ---------- CD insert / eject: smoother motion ---------- */
-/* the tray glides out with a little overshoot, and back in a touch quicker */
-#cd-tray { transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1); }
-.room:not(.tray-open) #cd-tray { transition: transform 0.42s cubic-bezier(0.5, 0, 0.75, 0); }
 /* the disc spins while it flies and slides */
 #disc-fly .fly-spin { transform-box: fill-box; transform-origin: center; }
 #disc-fly.flying .fly-spin { animation: discSpin 0.9s linear infinite; }
@@ -1677,6 +1674,5 @@ select.f98 { padding: 2px 2px; }
 /* the disc in the case fades back in as the flying one lands on it */
 .disc-btn { transition: opacity 0.18s ease; }
 @media (prefers-reduced-motion: reduce) {
-  #cd-tray, .room:not(.tray-open) #cd-tray { transition: none; }
   #disc-fly.flying .fly-spin, .room.cd-busy .cd-led { animation: none; }
 }
