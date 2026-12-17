@@ -3276,6 +3276,25 @@ const CONFIG = {
         later(finish, 2500);
       });
     }
+    // the power button on the tower: a hard switch. Off cuts everything at once (no
+    // shutdown screens); on brings the monitor back to standby, and the next click boots it
+    function pressPower() {
+      if (room.dataset.screen === 'off') {
+        Sound.play('click');
+        later(() => { if (room.dataset.screen === 'off') { setRoomScreen('standby'); Sound.play('startup'); } }, isReduced() ? 0 : 500);
+        return true;
+      }
+      Sound.play('click');
+      clearTimers();
+      WM.closeAll();
+      Helper.hide();
+      closeStart();
+      firstDesktop = true;
+      state = 'off';
+      if (!osRoot.hidden) leave(true);
+      setRoomScreen('off');
+      return false;
+    }
     function restart() {
       powerDown(['Nogget XP is restarting...'], () => {
         shutdown.classList.add('safe', 'blank');
@@ -3402,7 +3421,7 @@ const CONFIG = {
     setWallpaper(Settings.get('wallpaper'));
 
     return {
-      open, leave, exitToRecruiter, party, openDesktopDirect, openResumeDirect, openDateTime, hooks,
+      open, leave, exitToRecruiter, party, openDesktopDirect, openResumeDirect, openDateTime, hooks, pressPower,
       get state() { return state; },
       openBrowser, openWelcome,
       helperHost: helper,
@@ -3912,6 +3931,8 @@ const CONFIG = {
     }
     Music.on(() => {
       room.classList.toggle('cd-playing', Music.playing);
+      room.classList.toggle('cd-loaded', !!Music.current);
+      if (drive) drive.setAttribute('aria-label', Music.current ? 'DVD/CD-ROM drive: eject the CD and stop the music' : 'DVD/CD-ROM drive: open or close the tray');
       if (Music.playing && !pulsing) { pulsing = true; requestAnimationFrame(pulse); }
     });
     // turning the computer off stops the drive
@@ -4195,6 +4216,22 @@ const CONFIG = {
       noteEl.addEventListener('click', open);
       noteEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
+  })();
+
+  // =========================================================================
+  // The tower's power button
+  // =========================================================================
+  (function () {
+    const btn = $('#pwr-btn');
+    if (!btn) return;
+    const press = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const on = OS.pressPower();
+      btn.setAttribute('aria-label', on ? 'Power button: turn the computer off' : 'Power button: turn the computer on');
+    };
+    btn.addEventListener('click', press);
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') press(e); });
   })();
 
   // =========================================================================

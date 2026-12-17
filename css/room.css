@@ -1743,3 +1743,17 @@ select.f98 { padding: 2px 2px; }
 @media (prefers-reduced-motion: reduce) {
   .disco-dots .dd, .disco-spots, .disco-spots .ds, .disco-lt .ds, .party-glow, .glitter { animation: none !important; }
 }
+
+/* ---------- tower: eject the CD, power button ---------- */
+.drive-tag { opacity: 0; transition: opacity 0.2s; }
+.room.cd-loaded #cd-drive:hover .drive-tag, .room.cd-loaded #cd-drive:focus-visible .drive-tag { opacity: 1; animation: tagBob 1.6s ease-in-out infinite; }
+.room.cd-loaded .disc-glint { opacity: 0.85; }
+.room.cd-loaded .tray-slot { opacity: 0.15; }
+#pwr-btn:hover .pwr-tag, #pwr-btn:focus-visible .pwr-tag { opacity: 1; animation: tagBob 1.6s ease-in-out infinite; }
+.pwr-off-txt { display: none; }
+.room[data-screen="off"] .pwr-on-txt { display: none; }
+.room[data-screen="off"] .pwr-off-txt { display: inline; }
+.pwr-cap { transform-box: fill-box; transform-origin: center; transition: transform 0.08s; }
+#pwr-btn:active .pwr-cap { transform: scale(0.88); }
+@media (hover: none) { .room.cd-loaded #cd-drive:hover .drive-tag, #pwr-btn:hover .pwr-tag { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .drive-tag { animation: none !important; } }

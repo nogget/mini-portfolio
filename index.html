@@ -827,6 +827,13 @@
             <rect class="cd-led" x="1240" y="302" width="8" height="3" fill="#ffb020"/>
             <text x="1110" y="307" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="#8f876c" letter-spacing="1">DVD/CD-ROM 48x</text>
             <rect class="drive-ring" x="1095" y="269" width="188" height="46" rx="5" fill="none" stroke="#ffd36b" stroke-width="2.5"/>
+            <!-- a disc is in: a rainbow glint shows through the slot, and hovering offers to eject it -->
+            <rect class="disc-glint" x="1112" y="289" width="118" height="4" rx="1" fill="url(#g-disc)" opacity="0"/>
+            <g class="drive-tag" font-family="Tahoma, Verdana, sans-serif" pointer-events="none">
+              <rect x="1139" y="251" width="100" height="16" rx="8" fill="#2a1a08" fill-opacity="0.92" stroke="#ffd36b" stroke-width="1"/>
+              <path d="M1149 261.5 h9 M1149 259.5 l4.5 -4.5 l4.5 4.5 z" fill="#ffd36b" stroke="#ffd36b" stroke-width="1"/>
+              <text x="1196" y="262.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">EJECT CD</text>
+            </g>
           </g>
           <!-- the tray, slid out toward you (hidden until it opens) -->
           <g id="cd-tray">
@@ -851,8 +858,18 @@
           <!-- reset / power buttons and lights -->
           <rect x="1162" y="486" width="22" height="10" rx="3" fill="#cfc6aa" stroke="#8f876c"/>
           <text x="1173" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6" fill="#8f876c">RESET</text>
-          <circle cx="1216" cy="496" r="16" fill="#d9d1bb" stroke="#8f876c" stroke-width="3"/>
-          <path d="M1216 486 v9 M1209 490 a9 9 0 1 0 14 0" fill="none" stroke="#8f876c" stroke-width="2" stroke-linecap="round"/>
+          <!-- the power button: press it to switch the computer off (and on again) -->
+          <g id="pwr-btn" class="drive-btn" tabindex="0" role="button" aria-label="Power button: turn the computer off">
+            <circle cx="1216" cy="496" r="16" fill="#d9d1bb" stroke="#8f876c" stroke-width="3"/>
+            <g class="pwr-cap"><circle cx="1216" cy="496" r="12" fill="#d9d1bb"/>
+            <path d="M1216 486 v9 M1209 490 a9 9 0 1 0 14 0" fill="none" stroke="#8f876c" stroke-width="2" stroke-linecap="round"/></g>
+            <circle class="drive-ring" cx="1216" cy="496" r="20" fill="none" stroke="#ffd36b" stroke-width="2.5"/>
+            <g class="drive-tag pwr-tag" font-family="Tahoma, Verdana, sans-serif" pointer-events="none">
+              <rect x="1170" y="456" width="92" height="16" rx="8" fill="#2a1a08" fill-opacity="0.92" stroke="#ffd36b" stroke-width="1"/>
+              <text class="pwr-on-txt" x="1216" y="467.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN OFF</text>
+              <text class="pwr-off-txt" x="1216" y="467.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN ON</text>
+            </g>
+          </g>
           <circle cx="1166" cy="526" r="4" class="power-led" fill="#3ddc6a"/>
           <text x="1174" y="529" font-family="system-ui, sans-serif" font-size="6" fill="#8f876c">POWER</text>
           <circle cx="1216" cy="526" r="4" class="hdd-led" fill="#ff5c5c"/>
