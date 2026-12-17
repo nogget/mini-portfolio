@@ -301,6 +301,18 @@
           <use href="#cd-hub"/>
           <ellipse cx="-9" cy="-14" rx="18" ry="3.5" fill="#fff" opacity="0.32" transform="rotate(-32 -9 -14)"/>
         </g>
+        <!-- daytime and dusk skies, and warm sunlight (shown by time of day, see room.css) -->
+        <linearGradient id="g-sky-day" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5d9be0"/><stop offset="0.7" stop-color="#a9d2f2"/><stop offset="1" stop-color="#e6eef0"/>
+        </linearGradient>
+        <linearGradient id="g-sky-dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b2a6e"/><stop offset="0.45" stop-color="#c25a7a"/><stop offset="0.8" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd08a"/>
+        </linearGradient>
+        <linearGradient id="g-sun-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.32"/>
+          <stop offset="0.6" stop-color="#ffd9a0" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+        </linearGradient>
         <linearGradient id="g-moon-beam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#a9c8ff" stop-opacity="0.13"/>
           <stop offset="0.6" stop-color="#a9c8ff" stop-opacity="0.04"/>
@@ -349,6 +361,17 @@
               <g class="cloud c2"><ellipse cx="1120" cy="150" rx="38" ry="9"/><ellipse cx="1136" cy="143" rx="20" ry="9"/></g>
               <g class="cloud c3"><ellipse cx="1110" cy="250" rx="56" ry="10"/><ellipse cx="1134" cy="242" rx="28" ry="10"/></g>
             </g>
+            <!-- daytime / dusk sky (faded in by time of day) -->
+            <g class="sky-day">
+              <rect x="1090" y="100" width="360" height="360" fill="url(#g-sky-day)"/>
+              <circle cx="1360" cy="170" r="44" fill="#fff6d8" opacity="0.25"/>
+              <circle cx="1360" cy="170" r="22" fill="#fff8e0"/>
+              <g fill="#fff" opacity="0.9">
+                <g class="cloud c1"><ellipse cx="1130" cy="205" rx="48" ry="11"/><ellipse cx="1150" cy="196" rx="26" ry="11"/></g>
+                <g class="cloud c3"><ellipse cx="1110" cy="250" rx="56" ry="10"/><ellipse cx="1134" cy="242" rx="28" ry="10"/></g>
+              </g>
+            </g>
+            <rect class="sky-dusk" x="1090" y="100" width="360" height="360" fill="url(#g-sky-dusk)"/>
             <!-- a plane, blinking -->
             <g class="plane">
               <rect x="1080" y="226" width="14" height="2.4" rx="1.2" fill="#9aa4c8"/>
@@ -356,7 +379,7 @@
             </g>
             <!-- city skyline -->
             <path d="M1090 460 V380 h30 v-30 h24 v40 h20 v-70 h34 v60 h18 v-24 h30 v50 h22 v-90 h28 v70 h26 v-36 h30 v44 h26 v-20 h22 V460 z" fill="#0b0f26"/>
-            <g fill="#ffd36b" opacity="0.8">
+            <g class="city-lights" fill="#ffd36b" opacity="0.8">
               <rect x="1170" y="330" width="5" height="6"/><rect x="1182" y="346" width="5" height="6"/>
               <rect x="1300" y="310" width="5" height="6"/><rect x="1312" y="330" width="5" height="6"/>
               <rect x="1240" y="372" width="5" height="6"/><rect x="1400" y="372" width="5" height="6"/>
@@ -521,7 +544,7 @@
 
           <!-- aquarium with two fish and bubbles -->
           <g id="aquarium" class="room-hot" role="button" tabindex="0" aria-label="Fish tank: sprinkle some food for the fish">
-            <ellipse class="tank-glow" cx="290" cy="458" rx="110" ry="80" fill="url(#g-tank-glow)"/>
+            <ellipse class="tank-glow" cx="290" cy="458" rx="84" ry="56" fill="url(#g-tank-glow)" opacity="0.55"/>
             <rect x="222" y="416" width="136" height="84" rx="3" fill="#0e2a4a" stroke="#2c3e5a" stroke-width="3"/>
             <rect x="226" y="424" width="128" height="72" fill="url(#g-water)"/>
             <g clip-path="url(#clip-tank)">
@@ -561,13 +584,13 @@
           </g>
           <g>
             <rect x="380" y="456" width="54" height="44" rx="4" fill="#c46a3c"/>
-            <path d="M407 456 c-4 -30 -24 -44 -30 -60 c18 6 26 24 30 40 c2 -22 14 -40 26 -48 c-4 20 -10 40 -18 58 z" fill="#4caf6a"/>
+            <path class="shelf-plant" d="M407 456 c-4 -30 -24 -44 -30 -60 c18 6 26 24 30 40 c2 -22 14 -40 26 -48 c-4 20 -10 40 -18 58 z" fill="#4caf6a"/>
           </g>
           <!-- aquarium hood light: lights the water, the shelf and the wall above -->
           <rect x="226" y="424" width="128" height="72" fill="url(#g-hood-light)" style="mix-blend-mode:screen"/>
           <rect x="218" y="408" width="144" height="10" rx="3" fill="#1c2636"/>
           <rect x="226" y="416" width="128" height="3" fill="#e6f8ff" filter="url(#f-led)"/>
-          <ellipse cx="290" cy="503" rx="96" ry="7" fill="#6fd3ff" opacity="0.35" style="mix-blend-mode:screen" filter="url(#f-soft-sm)"/>
+          <ellipse cx="290" cy="503" rx="80" ry="6" fill="#6fd3ff" opacity="0.18" style="mix-blend-mode:screen" filter="url(#f-soft-sm)"/>
           <rect x="224" y="418" width="132" height="80" fill="none" stroke="#bfe9ff" stroke-opacity="0.25" stroke-width="1"/>
           <path d="M228 426 L234 494" stroke="#fff" stroke-opacity="0.25" stroke-width="3"/>
           <!-- desk globe: the ball is an animated GIF (original art, assets/gif/LICENSE.txt) -->
@@ -1352,7 +1375,22 @@
             <path d="M0 108 Q0 112 4 112 H108 Q112 112 112 108 V118 Q112 122 108 122 H4 Q0 122 0 118Z" fill="#b9c8da" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8"/>
             <!-- clear base and black backing card -->
             <rect x="0" y="0" width="112" height="112" rx="5" fill="#cfe2f5" fill-opacity="0.18"/>
-            <rect x="6" y="6" width="100" height="100" rx="2" fill="#08080c"/>
+            <rect x="6" y="6" width="100" height="100" rx="2" fill="#1b1533"/>
+            <!-- printed tray card (shows when the disc is in the drive) -->
+            <g class="cd-insert" font-family="'Comic Sans MS', 'Segoe Print', cursive" fill="#ffd36b">
+              <rect x="6" y="6" width="100" height="100" rx="2" fill="url(#g-sky-dusk)" opacity="0.35"/>
+              <text x="12" y="20" font-size="10" font-weight="700">AYA'S MIX #4</text>
+              <g fill="#f4f1e8" opacity="0.75"><rect x="12" y="88" width="30" height="2"/><rect x="12" y="93" width="24" height="2"/><rect x="12" y="98" width="28" height="2"/>
+                <rect x="72" y="88" width="28" height="2"/><rect x="76" y="93" width="24" height="2"/><rect x="70" y="98" width="30" height="2"/></g>
+              <path transform="translate(94 18) scale(5)" d="M0 -1 L0.29 -0.4 L0.95 -0.31 L0.47 0.15 L0.59 0.81 L0 0.5 L-0.59 0.81 L-0.47 0.15 L-0.95 -0.31 L-0.29 -0.4Z"/>
+            </g>
+            <!-- the tray's centre hub that grips the disc -->
+            <g transform="translate(58 56)">
+              <circle r="15" fill="#2a2448" stroke="#4a4270" stroke-width="1"/>
+              <g fill="#cfc8e8" opacity="0.8"><rect x="-1.5" y="-11" width="3" height="5"/><rect x="-1.5" y="6" width="3" height="5"/><rect x="-11" y="-1.5" width="5" height="3"/><rect x="6" y="-1.5" width="5" height="3"/>
+                <rect x="-1.5" y="-11" width="3" height="5" transform="rotate(45)"/><rect x="-1.5" y="6" width="3" height="5" transform="rotate(45)"/><rect x="-11" y="-1.5" width="5" height="3" transform="rotate(45)"/><rect x="6" y="-1.5" width="5" height="3" transform="rotate(45)"/></g>
+              <circle r="5" fill="#120e22"/>
+            </g>
             <!-- the disc (click it to play) -->
             <g transform="translate(58 56) scale(1.32)">
               <g class="disc-btn" id="disc-mix4" data-disc="mix4" data-art="#cd-clear" tabindex="0" role="button" aria-label="CD-R: Aya's Mix #4. Put it in the computer's CD drive and play it.">
@@ -1411,7 +1449,7 @@
            it falls on. Each group moves with the layer it belongs to. -->
       <g id="light-back" class="layer light-layer" data-depth="0.25" pointer-events="none" aria-hidden="true">
         <!-- aquarium: a cool cyan wash on the wall, poster, CDs and plant, with rippling caustics -->
-        <ellipse class="lt-aqua" cx="290" cy="446" rx="230" ry="160" fill="url(#g-lt-aqua)"/>
+        <ellipse class="lt-aqua" cx="290" cy="446" rx="170" ry="115" fill="url(#g-lt-aqua)"/>
         <g class="caustics" clip-path="url(#clip-caustic)" filter="url(#f-caustic)" stroke="#a8f4ff" stroke-width="2.2" fill="none" stroke-linecap="round">
           <path class="caustic" d="M120 352 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
           <path class="caustic k2" d="M100 366 q16 8 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0"/>
@@ -1425,10 +1463,16 @@
         <path d="M377 396 c18 6 26 24 30 40" fill="none" stroke="#7fe6ff" stroke-opacity="0.35" stroke-width="3" filter="url(#f-soft-sm)"/>
         <rect x="450" y="380" width="40" height="30" fill="url(#g-rim-aqua-l)" opacity="0.6"/>
         <path d="M453 456 a20 20 0 0 0 0 26" fill="none" stroke="#7fe6ff" stroke-opacity="0.5" stroke-width="3"/>
-        <ellipse cx="290" cy="506" rx="200" ry="9" fill="#5fe0ff" opacity="0.18" filter="url(#f-soft-sm)"/>
+        <ellipse cx="290" cy="506" rx="150" ry="8" fill="#5fe0ff" opacity="0.09" filter="url(#f-soft-sm)"/>
 
         <!-- window: cold moonlight falling into the room -->
         <path class="lt-moon" d="M1090 460 L1450 460 L1560 1000 L860 1000 Z" fill="url(#g-moon-beam)" filter="url(#f-soft)"/>
+        <!-- daytime: a warm sunbeam through the window, with the window bars' shadows across it -->
+        <g class="lt-sun">
+          <rect x="-400" y="-600" width="2400" height="2000" fill="#ffcf8a" opacity="0.06"/>
+          <path d="M1090 460 L1450 460 L1560 1000 L860 1000 Z" fill="url(#g-sun-beam)" filter="url(#f-soft)"/>
+          <path d="M1266 460 L1274 460 L1214 1000 L1180 1000 Z" fill="#000" opacity="0.25" filter="url(#f-soft-sm)" style="mix-blend-mode:normal"/>
+        </g>
         <!-- a few specks of dust drifting through the moonbeam -->
         <g class="dust" fill="#dfe9ff">
           <circle class="d1" cx="1180" cy="620" r="1.6"/><circle class="d2" cx="1260" cy="700" r="1.2"/>
@@ -1463,7 +1507,7 @@
       <!-- FRONT LAYER: plant leaves and chair edge, slightly blurred -->
       <g id="layer-front" class="layer" data-depth="1.1" pointer-events="none">
         <g filter="url(#f-blur)" opacity="0.9">
-          <g transform="translate(95 55)">
+          <g transform="translate(95 55) translate(1640 1000) scale(0.6) translate(-1640 -1000)">
           <path d="M1580 1000 c-60 -120 -40 -240 30 -330 c10 110 -10 220 -30 330 z" fill="#1f5a35"/>
           <path d="M1600 1000 c-140 -60 -220 -160 -230 -270 c90 60 170 150 230 270 z" fill="#2b7a49"/>
           <path d="M1640 1000 c-30 -150 20 -260 110 -320 c-20 120 -50 220 -110 320 z" fill="#1f5a35"/>

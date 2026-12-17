@@ -1090,7 +1090,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .light-layer { mix-blend-mode: screen; }
 .lt-aqua { animation: aquaShimmer 5.5s ease-in-out infinite alternate; }
 @keyframes aquaShimmer { from { opacity: 0.75; } 40% { opacity: 1; } 70% { opacity: 0.85; } to { opacity: 0.95; } }
-.caustics { opacity: 0.32; }
+.caustics { opacity: 0.2; }
 .caustic { animation: caustic 6s ease-in-out infinite alternate; }
 .caustic.k2 { animation-duration: 4.6s; animation-direction: alternate-reverse; }
 .caustic.k3 { animation-duration: 7.4s; animation-delay: -2s; }
@@ -1387,3 +1387,31 @@ select.f98 { padding: 2px 2px; }
 .sched-note { margin: 0; color: #333; }
 .sched-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .sched-actions a { margin-left: auto; color: #000080; }
+
+
+/* ======================= TIME OF DAY (day / dusk / night) =======================
+   js/main.js sets data-tod on .room from the visitor's local time (or Customize).
+   Night is the original look; day brings a blue sky, a warm sunbeam and lighter shadows. */
+.sky-day, .sky-dusk, .lt-sun { opacity: 0; transition: opacity 2.5s ease; }
+.room-dark, .stars, .city-lights, .porch-light, .lt-moon, .dust, .lava-glow, .tank-glow, .lt-aqua, .caustics, .crt-reflect { transition: opacity 2.5s ease; }
+.room[data-tod="day"] .sky-day { opacity: 1; }
+.room[data-tod="day"] .lt-sun { opacity: 1; }
+.room[data-tod="day"] .room-dark { opacity: 0.38; }
+.room[data-tod="day"] .stars, .room[data-tod="day"] .city-lights, .room[data-tod="day"] .porch-light,
+.room[data-tod="day"] .shooting-star, .room[data-tod="day"] .lt-moon { opacity: 0; animation: none; }
+.room[data-tod="day"] .lava-glow, .room[data-tod="day"] .tank-glow { animation: none; opacity: 0.3; }
+.room[data-tod="day"] .lt-aqua { animation: none; opacity: 0.45; }
+.room[data-tod="day"] .caustics { opacity: 0.1; }
+.room[data-tod="day"] .crt-reflect { opacity: 0.13; }
+.room[data-tod="dusk"] .sky-dusk { opacity: 0.9; }
+.room[data-tod="dusk"] .lt-sun { opacity: 0.5; }
+.room[data-tod="dusk"] .room-dark { opacity: 0.72; }
+.room[data-tod="dusk"] .stars { opacity: 0.3; }
+.room[data-tod="dusk"] .lt-moon { opacity: 0.3; animation: none; }
+.room[data-screen="off"] .room-dark { opacity: 1.25; }
+.room[data-tod="day"][data-screen="off"] .room-dark { opacity: 0.55; }
+
+/* subtle life: the shelf plant leans in the draft, the CD tray card when the disc is out */
+.shelf-plant { transform-box: fill-box; transform-origin: bottom center; animation: plantLean 7s ease-in-out infinite alternate; }
+@keyframes plantLean { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .shelf-plant { animation: none; } .sky-day, .sky-dusk, .lt-sun { transition: none; } }

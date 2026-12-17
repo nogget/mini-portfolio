@@ -504,7 +504,7 @@ const CONFIG = {
 
   const Settings = (function () {
     const KEY = 'nogget-settings';
-    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false };
+    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'auto' };
     const data = { ...DEFAULTS };
     try { Object.assign(data, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* ignore */ }
     const subs = [];
@@ -2177,21 +2177,24 @@ const CONFIG = {
           const amb = check('ambience', 'Room ambience', 'Film grain, drifting dust and moonlight behind the clouds.');
           const c24 = check('clock24', '24-hour clock', 'For the taskbar clock and Date/Time.');
           const trails = check('trails', 'Mouse pointer trails', 'The classic one. You know you want it.');
+          const tod = h('select', { class: 'cz-select', 'aria-label': 'Room lighting' }, ...[['auto', 'Automatic (your local time)'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']].map(([v, l]) => h('option', { value: v }, l)));
+          tod.value = cur.tod || 'auto';
           const applyAll = () => {
             setWallpaper(wp.value);
             if (sound.input.checked === Sound.muted) Sound.toggle();
-            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value });
+            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value, tod: tod.value });
           };
           const btn = (label, run) => h('button', { type: 'button', class: 'xp-btn', onclick: run }, label);
           return h('div', { class: 'panel' },
             h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Customize')),
             h('div', { class: 'tab-body customize' },
               h('label', { class: 'cz-wp' }, h('b', null, 'Wallpaper'), wp),
+              h('label', { class: 'cz-wp' }, h('b', null, 'Room lighting'), tod),
               sound.row, crt.row, amb.row, c24.row, trails.row,
               h('button', { type: 'button', class: 'cz-reset', onclick: () => {
                 const d = Settings.DEFAULTS;
                 wp.value = d.wallpaper; crt.input.checked = d.crt; amb.input.checked = d.ambience;
-                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true;
+                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true; tod.value = d.tod;
               } }, 'Restore defaults')),
             h('div', { class: 'dialog-actions right' },
               btn('OK', () => { applyAll(); WM.close(id); }),
@@ -3756,6 +3759,28 @@ const CONFIG = {
     // Resume: straight to the resume window, no password puzzle (no JavaScript: the Experience section)
     const resume = $('#np-resume');
     if (resume) resume.addEventListener('click', (e) => { e.preventDefault(); OS.openResumeDirect(); });
+  })();
+
+  // =========================================================================
+  // Time of day: the room follows the visitor's local clock (night 8pm-6am,
+  // dusk around sunrise and sunset, day in between). Customize can pin it, and
+  // ?tod=day|dusk|night in the URL previews one.
+  (function () {
+    const room = $('#room');
+    if (!room) return;
+    const pinned = new URLSearchParams(location.search).get('tod');
+    function phase() {
+      const want = /^(day|dusk|night)$/.test(pinned || '') ? pinned : Settings.get('tod');
+      if (want === 'day' || want === 'dusk' || want === 'night') return want;
+      const hr = new Date().getHours();
+      if (hr >= 20 || hr < 6) return 'night';
+      if (hr < 8 || hr >= 17) return 'dusk';
+      return 'day';
+    }
+    const apply = () => { room.dataset.tod = phase(); };
+    apply();
+    Settings.on(apply);
+    setInterval(apply, 5 * 60 * 1000);
   })();
 
   // =========================================================================
