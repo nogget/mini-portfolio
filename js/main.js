@@ -505,6 +505,169 @@ const CONFIG = {
     return { set };
   })();
 
+  // ===================== ARCADE: three small browser games =====================
+  // Original games in classic genres. Each run(canvas, setScore) returns stop().
+  function arcadeLoop(canvas, tick) {
+    let raf = 0, alive = true, lastT = 0;
+    const frame = (t) => {
+      if (!alive || !canvas.isConnected) return;
+      const dt = Math.min(50, t - (lastT || t)); lastT = t;
+      tick(dt);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }
+  function arcadeInput(canvas, onKey, onPoint) {
+    const keys = new Set();
+    const kd = (e) => { if (/^(Arrow|Space| )/.test(e.key) || /^[wasd ]$/i.test(e.key)) e.preventDefault(); keys.add(e.key); if (onKey) onKey(e.key, true); };
+    const ku = (e) => { keys.delete(e.key); if (onKey) onKey(e.key, false); };
+    const pt = (type) => (e) => { const r = canvas.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; if (onPoint && p) onPoint(type, ((p.clientX - r.left) / r.width) * canvas.width, ((p.clientY - r.top) / r.height) * canvas.height); if (e.cancelable && type !== 'move') e.preventDefault(); };
+    const down = pt('down'), move = pt('move'), up = pt('up');
+    canvas.addEventListener('keydown', kd); canvas.addEventListener('keyup', ku);
+    canvas.addEventListener('mousedown', down); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+    canvas.addEventListener('touchstart', down, { passive: false }); canvas.addEventListener('touchmove', move, { passive: true }); canvas.addEventListener('touchend', up);
+    return { keys, off: () => { canvas.removeEventListener('keydown', kd); canvas.removeEventListener('keyup', ku); canvas.removeEventListener('mousedown', down); canvas.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); canvas.removeEventListener('touchstart', down); canvas.removeEventListener('touchmove', move); canvas.removeEventListener('touchend', up); } };
+  }
+  function arcadeText(ctx, lines, W, H) {
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, H / 2 - 30, W, 60);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffe46b'; ctx.font = 'bold 16px "Comic Sans MS", cursive';
+    ctx.fillText(lines[0], W / 2, H / 2 - 4);
+    ctx.fillStyle = '#fff'; ctx.font = '11px Tahoma, sans-serif'; ctx.fillText(lines[1], W / 2, H / 2 + 16);
+  }
+  const ARCADE = [
+    { id: 'flake', name: 'Flake Chase', blurb: 'Snake, but a goldfish', help: 'Arrow keys or WASD to swim. Tap the left or right side to turn. Eat flakes, grow a tail, don\u2019t bump the glass or yourself.',
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#0e2a4a"/><circle cx="20" cy="16" r="5" fill="#ff8a1f"/><circle cx="13" cy="16" r="4" fill="#ff8a1f" opacity=".7"/><circle cx="7" cy="16" r="3" fill="#ff8a1f" opacity=".45"/><circle cx="27" cy="9" r="2" fill="#ffe46b"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, S = 16, CW = W / S, CH = H / S;
+        let snake, dir, next, food, acc, over, score, started;
+        const place = () => { do { food = { x: Math.floor(Math.random() * CW), y: Math.floor(Math.random() * CH) }; } while (snake.some((p) => p.x === food.x && p.y === food.y)); };
+        const reset = () => { snake = [{ x: 8, y: 7 }, { x: 7, y: 7 }, { x: 6, y: 7 }]; dir = { x: 1, y: 0 }; next = dir; acc = 0; over = false; score = 0; started = false; setScore(0); place(); };
+        const turn = (x, y) => { if (x === -dir.x && y === -dir.y) return; next = { x, y }; started = true; };
+        const input = arcadeInput(canvas, (k, down) => {
+          if (!down) return;
+          if (over && (k === ' ' || k === 'Enter')) { reset(); return; }
+          const m = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[k];
+          if (m) turn(m[0], m[1]); else if (k === ' ') started = true;
+        }, (type, x) => {
+          if (type !== 'down') return;
+          if (over) { reset(); return; }
+          const left = x < W / 2; started = true;
+          next = left ? { x: dir.y, y: -dir.x } : { x: -dir.y, y: dir.x };
+        });
+        reset();
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (started && !over) {
+            acc += dt;
+            const speed = Math.max(60, 120 - score * 2);
+            while (acc > speed) {
+              acc -= speed; dir = next;
+              const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+              if (head.x < 0 || head.y < 0 || head.x >= CW || head.y >= CH || snake.some((p) => p.x === head.x && p.y === head.y)) { over = true; Sound.play('error'); break; }
+              snake.unshift(head);
+              if (head.x === food.x && head.y === food.y) { score += 1; setScore(score); place(); } else snake.pop();
+            }
+          }
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1e5aa8'); g.addColorStop(1, '#0c2850');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#d9a35a'; ctx.fillRect(0, H - 4, W, 4);
+          ctx.fillStyle = '#ffe46b'; ctx.beginPath(); ctx.arc(food.x * S + 8, food.y * S + 8, 3.5, 0, 7); ctx.fill();
+          snake.forEach((p, i) => {
+            ctx.globalAlpha = i ? Math.max(0.35, 1 - i * 0.04) : 1; ctx.fillStyle = '#ff8a1f';
+            ctx.beginPath(); ctx.arc(p.x * S + 8, p.y * S + 8, i ? 6 : 7.5, 0, 7); ctx.fill();
+          });
+          ctx.globalAlpha = 1; const hd = snake[0];
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3 + dir.y * 2, hd.y * S + 8 + dir.y * 3 - dir.x * 2, 2.4, 0, 7); ctx.fill();
+          ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(hd.x * S + 8 + dir.x * 3.6 + dir.y * 2, hd.y * S + 8 + dir.y * 3.6 - dir.x * 2, 1.2, 0, 7); ctx.fill();
+          if (!started && !over) arcadeText(ctx, ['FLAKE CHASE', 'Press an arrow key (or tap) to start'], W, H);
+          if (over) arcadeText(ctx, ['GAME OVER', 'Score ' + score + ' \u2022 Space or tap to play again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+    { id: 'bricks', name: 'Brick Bash', blurb: 'Bounce the ball, smash bricks', help: 'Move the mouse (or drag, or use arrow keys) to slide the paddle. Click or Space to launch. 3 lives.',
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#111"/><g><rect x="2" y="4" width="8" height="4" fill="#ff5c9a"/><rect x="12" y="4" width="8" height="4" fill="#ffe46b"/><rect x="22" y="4" width="8" height="4" fill="#7fe6ff"/><rect x="7" y="10" width="8" height="4" fill="#b4ff6b"/><rect x="17" y="10" width="8" height="4" fill="#c07aff"/></g><circle cx="17" cy="21" r="2" fill="#fff"/><rect x="10" y="27" width="12" height="3" fill="#d4d0c8"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height;
+        const COLORS = ['#ff5c9a', '#ffb05c', '#ffe46b', '#b4ff6b', '#7fe6ff'];
+        let pad, ball, bricks, lives, score, held, over, won;
+        const newBricks = () => { bricks = []; for (let r = 0; r < 5; r += 1) for (let c = 0; c < 8; c += 1) bricks.push({ x: 8 + c * 38.5, y: 26 + r * 14, w: 34, h: 10, c: COLORS[r], hit: false }); };
+        const serve = () => { held = true; ball = { x: pad.x, y: H - 26, vx: 0, vy: 0, r: 4 }; };
+        const reset = () => { pad = { x: W / 2, w: 52 }; lives = 3; score = 0; over = false; won = false; setScore(0); newBricks(); serve(); };
+        const launch = () => { if (over || won) { reset(); return; } if (held) { held = false; ball.vx = (Math.random() - 0.5) * 0.25; ball.vy = -0.22; } };
+        const input = arcadeInput(canvas, (k, down) => { if (down && (k === ' ' || k === 'Enter')) launch(); }, (type, x) => { pad.x = Math.max(pad.w / 2, Math.min(W - pad.w / 2, x)); if (type === 'down') launch(); });
+        reset();
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (input.keys.has('ArrowLeft') || input.keys.has('a')) pad.x = Math.max(pad.w / 2, pad.x - dt * 0.35);
+          if (input.keys.has('ArrowRight') || input.keys.has('d')) pad.x = Math.min(W - pad.w / 2, pad.x + dt * 0.35);
+          if (held) { ball.x = pad.x; ball.y = H - 26; }
+          else if (!over && !won) {
+            ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+            if (ball.x < ball.r || ball.x > W - ball.r) { ball.vx *= -1; ball.x = Math.max(ball.r, Math.min(W - ball.r, ball.x)); }
+            if (ball.y < ball.r) { ball.vy = Math.abs(ball.vy); }
+            if (ball.vy > 0 && ball.y > H - 22 - ball.r && ball.y < H - 14 && Math.abs(ball.x - pad.x) < pad.w / 2 + ball.r) {
+              const off = (ball.x - pad.x) / (pad.w / 2); const sp = Math.min(0.42, Math.hypot(ball.vx, ball.vy) * 1.02);
+              ball.vx = off * sp * 0.85; ball.vy = -Math.sqrt(Math.max(0.01, sp * sp - ball.vx * ball.vx)); Sound.play('click');
+            }
+            for (const b of bricks) {
+              if (b.hit) continue;
+              if (ball.x > b.x - ball.r && ball.x < b.x + b.w + ball.r && ball.y > b.y - ball.r && ball.y < b.y + b.h + ball.r) {
+                b.hit = true; score += 10; setScore(score);
+                const fromSide = ball.x < b.x || ball.x > b.x + b.w; if (fromSide) ball.vx *= -1; else ball.vy *= -1; break;
+              }
+            }
+            if (bricks.every((b) => b.hit)) won = true;
+            if (ball.y > H + 10) { lives -= 1; if (lives <= 0) { over = true; Sound.play('error'); } else serve(); }
+          }
+          ctx.fillStyle = '#0a0a14'; ctx.fillRect(0, 0, W, H);
+          bricks.forEach((b) => { if (b.hit) return; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(b.x, b.y, b.w, 2); });
+          ctx.fillStyle = '#d4d0c8'; ctx.fillRect(pad.x - pad.w / 2, H - 22, pad.w, 7); ctx.fillStyle = '#fff'; ctx.fillRect(pad.x - pad.w / 2, H - 22, pad.w, 2);
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 7); ctx.fill();
+          ctx.fillStyle = '#ff5c9a'; ctx.font = '11px Tahoma, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('\u2665'.repeat(Math.max(0, lives)), 6, 14);
+          if (held && !over) arcadeText(ctx, ['BRICK BASH', 'Click or press Space to launch'], W, H);
+          if (over) arcadeText(ctx, ['GAME OVER', 'Score ' + score + ' \u2022 click to play again'], W, H);
+          if (won) arcadeText(ctx, ['YOU WIN!!', 'Score ' + score + ' \u2022 click to play again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+    { id: 'plane', name: 'Paper Plane', blurb: 'Fly through the cave', help: 'Hold the mouse button, Space or the up arrow to climb. Let go to glide down. Don\u2019t touch the walls.',
+      icon: '<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#2a1f5c"/><path d="M0 0h32v7c-6 3-10 1-16 3S5 8 0 10z" fill="#5c4a9e"/><path d="M0 32v-6c6-2 10 1 16-1s10-3 16 0v7z" fill="#5c4a9e"/><path d="M6 17l18-5-10 9-2-3z" fill="#fff"/></svg>',
+      run(canvas, setScore) {
+        const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, SEG = 8;
+        let cave, plane, dist, over, started, holding, gap;
+        const reset = () => { cave = []; gap = 150; let mid = H / 2; for (let x = 0; x <= W + SEG; x += SEG) cave.push({ top: mid - gap / 2, bot: mid + gap / 2 }); plane = { y: H / 2, vy: 0 }; dist = 0; over = false; started = false; holding = false; setScore(0); };
+        const press = (on) => { if (on && over) { reset(); return; } if (on) started = true; holding = on; };
+        const input = arcadeInput(canvas, (k, down) => { if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'Enter') press(down); }, (type) => { if (type === 'down') press(true); if (type === 'up') press(false); });
+        reset();
+        let scroll = 0;
+        const stop = arcadeLoop(canvas, (dt) => {
+          if (started && !over) {
+            plane.vy += (holding ? -0.0009 : 0.0008) * dt; plane.vy = Math.max(-0.22, Math.min(0.26, plane.vy)); plane.y += plane.vy * dt;
+            const speed = 0.11 + Math.min(0.08, dist / 40000);
+            scroll += speed * dt; dist += speed * dt;
+            while (scroll >= SEG) {
+              scroll -= SEG; cave.shift();
+              const last = cave[cave.length - 1]; gap = Math.max(84, 150 - dist / 60);
+              let mid = (last.top + last.bot) / 2 + (Math.random() - 0.5) * 14; mid = Math.max(gap / 2 + 8, Math.min(H - gap / 2 - 8, mid));
+              cave.push({ top: mid - gap / 2, bot: mid + gap / 2 });
+            }
+            const s = Math.floor(dist / 10); setScore(s);
+            const col = cave[Math.floor((70 + scroll) / SEG)];
+            if (col && (plane.y - 5 < col.top || plane.y + 5 > col.bot)) { over = true; Sound.play('error'); }
+          }
+          ctx.fillStyle = '#2a1f5c'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#5c4a9e';
+          ctx.beginPath(); ctx.moveTo(0, 0); cave.forEach((c, i) => ctx.lineTo(i * SEG - scroll, c.top)); ctx.lineTo(W + SEG, 0); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, H); cave.forEach((c, i) => ctx.lineTo(i * SEG - scroll, c.bot)); ctx.lineTo(W + SEG, H); ctx.fill();
+          ctx.save(); ctx.translate(70, plane.y); ctx.rotate(Math.max(-0.5, Math.min(0.5, plane.vy * 3)));
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-10, -7); ctx.lineTo(-4, 0); ctx.lineTo(-10, 6); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#b9b2d6'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-4, 0); ctx.stroke(); ctx.restore();
+          if (!started) arcadeText(ctx, ['PAPER PLANE', 'Hold Space or the mouse to climb'], W, H);
+          if (over) arcadeText(ctx, ['CRASH!', Math.floor(dist / 10) + ' m \u2022 click to fly again'], W, H);
+        });
+        return () => { stop(); input.off(); };
+      } },
+  ];
+
   const Settings = (function () {
     const KEY = 'nogget-settings';
     const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night' };
@@ -1419,7 +1582,7 @@ const CONFIG = {
             else if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
             pre.append(a, '\n');
           });
-          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n\nPsst: Resume.doc is password protected. The password is hiding somewhere on this computer.\n');
+          pre.append('\nTip: double-click the icons on the left (or tap them on a phone).\nDrag windows by their blue title bars.\n');
           frag.append(h('div', { class: 'scroll' }, pre));
           return frag;
         },
@@ -1679,6 +1842,7 @@ const CONFIG = {
 
     // ---------- browser ----------
     const START_PAGE = 'about:home';
+    const GAMES_PAGE = 'about:games';
     function openBrowser(url) {
       const existing = WM.get('browser');
       if (existing) { WM.restore('browser'); existing.navigate(url || START_PAGE); return; }
@@ -1727,7 +1891,7 @@ const CONFIG = {
 
       // Links bar (Favorites shows and hides it)
       const fav = h('div', { class: 'favbar', 'aria-label': 'Favorites' }, h('strong', null, 'Links:'));
-      [['Aya\u2019s Web Corner', START_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(([label, href]) => {
+      [['Aya\u2019s Web Corner', START_PAGE], ['Arcade', GAMES_PAGE], ['Case study', CONFIG.caseStudy], ['PairPlay demo', CONFIG.pairplayDemo], ['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(([label, href]) => {
         const ext = href.startsWith('http');
         const a = h('a', { href: ext ? href : '#', target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, label);
         if (!ext) a.addEventListener('click', (e) => { e.preventDefault(); go(href); });
@@ -1758,10 +1922,11 @@ const CONFIG = {
 
       function absolute(url) {
         if (url === START_PAGE || /^(https?:\/\/)?(www\.)?(nogget|ayanne)\.net\/?$/i.test(url)) return START_PAGE;
+        if (url === GAMES_PAGE || /^(https?:\/\/)?(www\.)?ayanne\.net\/(arcade|games)(\.html?)?$/i.test(url)) return GAMES_PAGE;
         try { return new URL(url, location.href).href; } catch (e) { return url; }
       }
       function isInternal(url) {
-        if (absolute(url) === START_PAGE) return true;
+        if (absolute(url) === START_PAGE || absolute(url) === GAMES_PAGE) return true;
         try {
           const u = new URL(url, location.href);
           return u.origin === location.origin || (location.protocol === 'file:' && u.protocol === 'file:');
@@ -1777,11 +1942,13 @@ const CONFIG = {
         root._spin = setTimeout(() => root.classList.remove('loading'), 800);
         view.textContent = '';
         if (absolute(url) === START_PAGE) url = START_PAGE;
+        if (absolute(url) === GAMES_PAGE) url = GAMES_PAGE;
         address.value = url === START_PAGE ? 'http://www.ayanne.net/' : absolute(url);
         if (![...typed.options].some((o) => o.value === address.value)) typed.append(h('option', { value: address.value }));
         backBtn.disabled = index <= 0;
         fwdBtn.disabled = index >= history.length - 1;
         if (url === START_PAGE) { view.append(homePage()); setTitle('Aya\u2019s Web Corner'); setStatus('Done'); return; }
+        if (url === GAMES_PAGE) { address.value = 'http://www.ayanne.net/arcade.htm'; view.append(gamesPage()); setTitle('Aya\u2019s Arcade - Free Online Games!'); setStatus('Done'); return; }
         if (isInternal(url)) {
           setStatus('Opening page ' + address.value + '...');
           setTitle(address.value);
@@ -1821,6 +1988,48 @@ const CONFIG = {
         history.push(url);
         index = history.length - 1;
         render(url);
+      }
+
+      // ---------- Aya's Arcade: a free-games page like the ones everyone had bookmarked ----------
+      function gamesPage() {
+        const page = h('div', { class: 'arc' });
+        const screen = h('canvas', { class: 'arc-canvas', width: 320, height: 240, tabindex: '0', 'aria-label': 'Game screen' });
+        const scoreEl = h('span', null, '0');
+        const bestEl = h('span', null, '0');
+        const help = h('p', { class: 'arc-help' });
+        const titleEl = h('h2', null);
+        let stop = null;
+        const best = () => { try { return JSON.parse(localStorage.getItem('nogget-arcade') || '{}'); } catch (e) { return {}; } };
+        function play(g) {
+          if (stop) stop();
+          titleEl.textContent = g.name;
+          help.textContent = g.help;
+          bestEl.textContent = best()[g.id] || 0;
+          tiles.forEach((t) => t.classList.toggle('on', t.dataset.id === g.id));
+          stop = g.run(screen, (s) => {
+            scoreEl.textContent = s;
+            const b = best();
+            if (s > (b[g.id] || 0)) { b[g.id] = s; bestEl.textContent = s; try { localStorage.setItem('nogget-arcade', JSON.stringify(b)); } catch (e) { /* ignore */ } }
+          });
+          screen.focus({ preventScroll: true });
+        }
+        const tiles = ARCADE.map((g) => {
+          const t = h('button', { type: 'button', class: 'arc-tile', 'data-id': g.id, onclick: () => play(g) },
+            h('span', { class: 'arc-ic', html: g.icon }), h('b', null, g.name), h('small', null, g.blurb));
+          return t;
+        });
+        page.append(
+          h('div', { class: 'arc-head' }, h('h1', null, '\u2605 Aya\u2019s Arcade \u2605'), h('p', null, 'FREE online games!! No download needed!!')),
+          h('marquee', { class: 'arc-marquee', scrollamount: '5' }, 'NEW: Brick Bash! \u2022 Beat my high scores \u2022 Click a game to play \u2022 Bookmark this page (Ctrl+D) \u2022 Games load faster on 56K than you think'),
+          h('div', { class: 'arc-tiles' }, ...tiles),
+          h('div', { class: 'arc-stage' }, titleEl, screen,
+            h('p', { class: 'arc-score' }, 'SCORE: ', scoreEl, '   HI-SCORE: ', bestEl), help),
+          h('p', { class: 'arc-foot' }, 'Games made by me in Notepad \u2022 Best viewed in Internet Explorer 5 at 800\u00d7600 \u2022 ',
+            h('a', { href: '#', onclick: (e) => { e.preventDefault(); go(START_PAGE); } }, 'Back to my homepage')));
+        // stop the game loop when you leave the page
+        const watch = setInterval(() => { if (!page.isConnected) { if (stop) stop(); clearInterval(watch); } }, 500);
+        setTimeout(() => play(ARCADE[0]), 0);
+        return page;
       }
 
       // ---------- Aya's Web Corner: a personal homepage from around 2001 ----------
@@ -1895,7 +2104,8 @@ const CONFIG = {
               h('p', { class: 'awc-grad' }, h('span', { 'aria-hidden': 'true' }, '\u{1F393}'), ' Graduation:', h('br'), 'Spring 2027'),
               h('hr'),
               h('ul', { class: 'awc-nav' },
-                navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills'))),
+                navItem(jump('about')), navItem(jump('projects')), navItem(jump('skills')),
+                navItem(act('Games!', () => go(GAMES_PAGE)))),
               h('hr'),
               h('p', { class: 'awc-online' }, h('i'), ' Aya is ', h('b', null, 'online')),
               h('img', { src: 'assets/gif/mail.gif', alt: '', class: 'awc-gif' }), h('br'),

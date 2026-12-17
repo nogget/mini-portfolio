@@ -1458,3 +1458,28 @@ select.f98 { padding: 2px 2px; }
 @keyframes tagBob { 50% { translate: 0 -2px; } }
 @media (hover: none) { #aquarium.room-hot:hover { filter: none; } #aquarium:hover ~ g .tank-tag { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #aquarium:hover ~ g .tank-tag, #aquarium:focus-visible ~ g .tank-tag { animation: none; } }
+
+/* ---------- Aya's Arcade (an IE page): loud 2001 free-games site ---------- */
+.arc { flex: 1; overflow: auto; padding: 10px 14px 16px; background: #000 radial-gradient(circle at 20% 10%, #1a1050, #000 60%); color: #fff; font: 13px Tahoma, Verdana, sans-serif; }
+.arc-head { text-align: center; }
+.arc-head h1 { margin: 4px 0 0; font: 900 30px/1.1 "Comic Sans MS", "Trebuchet MS", cursive; color: #ffe46b; text-shadow: 3px 3px 0 #c2306a, 0 0 12px #ff5c9a; }
+.arc-head p { margin: 2px 0 6px; color: #7dff4a; font-weight: bold; }
+.arc-marquee { display: block; background: #c2306a; color: #fff; font-weight: bold; padding: 2px 0; margin-bottom: 10px; }
+.arc-tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.arc-tile { display: grid; grid-template-columns: 32px auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 6px 10px; min-width: 170px;
+  background: #d4d0c8; color: #000; border: 0; cursor: pointer; font: 12px Tahoma, sans-serif;
+  box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #ece9e2; }
+.arc-tile .arc-ic { grid-row: span 2; }
+.arc-tile .arc-ic svg { width: 32px; height: 32px; display: block; image-rendering: pixelated; }
+.arc-tile small { color: #444; }
+.arc-tile.on { background: #000080; color: #fff; box-shadow: inset 1px 1px #404040, inset -1px -1px #fff; }
+.arc-tile.on small { color: #cfe0ff; }
+.arc-tile:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.arc-stage { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.arc-stage h2 { margin: 0; font: bold 16px "Comic Sans MS", cursive; color: #7fe6ff; }
+.arc-canvas { width: min(100%, 480px); aspect-ratio: 4 / 3; image-rendering: pixelated; border: 4px ridge #808080; background: #000; touch-action: none; }
+.arc-canvas:focus-visible { outline: 2px dotted #ffe46b; outline-offset: 2px; }
+.arc-score { margin: 2px 0 0; font: bold 13px ui-monospace, Consolas, monospace; color: #7dff4a; white-space: pre; }
+.arc-help { margin: 0; max-width: 480px; text-align: center; color: #cfcfe8; font-size: 12px; }
+.arc-foot { margin: 12px 0 0; text-align: center; font-size: 11px; color: #aaa; }
+.arc-foot a { color: #7fe6ff; }
