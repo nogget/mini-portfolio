@@ -44,6 +44,8 @@ const CONFIG = {
   ],
   // Public iCal feed of the same calendar: the schedule window's "Subscribe (iCal)" link.
   icalUrl: 'https://calendar.google.com/calendar/ical/xnogget%40gmail.com/public/basic.ics',
+  // Google Calendar "add this calendar" link: the schedule window's "Add to Google Calendar" button.
+  addCalendarUrl: 'https://calendar.google.com/calendar/u/0?cid=eG5vZ2dldEBnbWFpbC5jb20',
   publicCalendars: [
     { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'US Holidays', color: '#0B8043' },
   ],
@@ -3810,6 +3812,7 @@ const CONFIG = {
         return h('div', { class: 'sched' },
           h('div', { class: 'sched-actions' }, view('WEEK', 'Week'), view('MONTH', 'Month'), view('AGENDA', 'Agenda'),
             h('a', { href: scheduleUrl('WEEK'), target: '_blank', rel: 'noopener' }, 'Open in Google Calendar'),
+            CONFIG.addCalendarUrl ? h('a', { href: CONFIG.addCalendarUrl, target: '_blank', rel: 'noopener', title: 'Add my calendar to your Google Calendar' }, 'Add to Google Calendar') : null,
             CONFIG.icalUrl ? h('a', { href: CONFIG.icalUrl, target: '_blank', rel: 'noopener', title: 'Add my schedule to your own calendar app (iCal)' }, 'Subscribe (iCal)') : null),
           frame,
           h('p', { class: 'sched-note' }, 'Times are Pacific Time (Sacramento, CA). Busy blocks are times I\u2019m not free.'),

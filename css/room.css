@@ -1386,7 +1386,8 @@ select.f98 { padding: 2px 2px; }
 .sched-frame { width: 100%; height: min(420px, 55vh); border: 0; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; padding: 2px; }
 .sched-note { margin: 0; color: #333; }
 .sched-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.sched-actions a { margin-left: auto; color: #000080; }
+.sched-actions a { color: #000080; margin-left: 10px; }
+.sched-actions a:first-of-type { margin-left: auto; }
 
 
 /* ======================= TIME OF DAY (day / dusk / night) =======================
