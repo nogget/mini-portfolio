@@ -1809,3 +1809,48 @@ input[type="file"]::file-selector-button {
   .role-tabs { grid-template-columns: 1fr; }
   .tab-btn { grid-template-columns: 30px 1fr; }
 }
+
+/* ── Demo mode ───────────────────────────────────────── */
+.demo-banner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.75rem auto 0;
+  max-width: 1280px;
+  width: calc(100% - 2rem);
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(167,139,250,0.35);
+  border-radius: 14px;
+  background: rgba(124,58,237,0.14);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+.demo-banner strong { color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+.demo-banner span { flex: 1; min-width: 14rem; color: var(--text-secondary); }
+.demo-banner button {
+  border: 1px solid rgba(167,139,250,0.45);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-banner button:hover { background: rgba(167,139,250,0.18); }
+/* video thumbnails behind the play button on cards */
+.card-preview-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.85;
+  border-radius: inherit;
+}
+.card-preview-placeholder { isolation: isolate; }
+.card-preview-placeholder:has(.card-preview-thumb) small,
+.card-preview-placeholder:has(.card-preview-thumb) > span { text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
