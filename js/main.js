@@ -34,6 +34,14 @@ const CONFIG = {
   // Google Calendars only. Never list a personal calendar here: anything listed is
   // readable by visitors. To show your own events, make a separate calendar just for
   // the portfolio, set it to public, and add its "Calendar ID" below.
+  // The wall calendar opens my schedule: these Google Calendars, shown together.
+  // Visitors can only see a calendar that is public: Google Calendar > Settings > the
+  // calendar > "Make available to public". Pick "See only free/busy (hide details)" there
+  // to show when you're busy without showing what the events are.
+  scheduleCalendars: [
+    { id: 'xnogget@gmail.com', color: '#039BE5' },
+    { id: 'en.usa#holiday@group.v.calendar.google.com', color: '#0B8043' },
+  ],
   publicCalendars: [
     { id: 'en.usa#holiday@group.v.calendar.google.com', name: 'US Holidays', color: '#0B8043' },
   ],
@@ -3743,25 +3751,44 @@ const CONFIG = {
     const close = $('#np-close');
     if (close) close.addEventListener('click', () => setOpen(false, true));
     if (reopen) reopen.addEventListener('click', () => setOpen(true, true));
-    const login = $('#np-login');
-    if (login) login.addEventListener('click', () => monitorLink.click());
     // Resume: straight to the resume window, no password puzzle (no JavaScript: the Experience section)
     const resume = $('#np-resume');
     if (resume) resume.addEventListener('click', (e) => { e.preventDefault(); OS.openResumeDirect(); });
-    const cal = $('#np-cal');
-    if (cal) cal.addEventListener('click', () => openRoomDateTime());
   })();
 
   // =========================================================================
-  // The wall calendar: opens Date/Time Properties over the room
+  // The wall calendar: opens my schedule (CONFIG.scheduleCalendars from Google Calendar)
+  // in a Windows 98 window over the room, with a Book a Meeting button
   // =========================================================================
-  function openRoomDateTime() {
-    RoomWin.show('datetime', { title: 'Date/Time Properties', icon: CLOCK_ICON, width: 500, className: 'rw-dt', build: buildDateTime });
+  function scheduleUrl(mode) {
+    const q = new URLSearchParams({ ctz: CONFIG.calendarTimeZone || 'America/Los_Angeles', mode: mode || 'WEEK', showPrint: '0', showTitle: '0', showTz: '1' });
+    (CONFIG.scheduleCalendars || []).filter((c) => c && c.id).forEach((c) => { q.append('src', c.id); if (c.color) q.append('color', c.color); });
+    return 'https://calendar.google.com/calendar/embed?' + q;
+  }
+  function openSchedule() {
+    RoomWin.show('schedule', {
+      title: 'Aya\u2019s Schedule - Calendar', icon: CLOCK_ICON, width: 720, className: 'rw-sched',
+      build: (close) => {
+        const frame = h('iframe', { class: 'sched-frame', title: 'Aya\u2019s schedule (Google Calendar)', src: scheduleUrl('WEEK'), loading: 'lazy' });
+        const view = (mode, label) => h('button', { type: 'button', class: 'b98', onclick: () => { frame.src = scheduleUrl(mode); } }, label);
+        const book = h('button', { type: 'button', class: 'b98 dt-book', onclick: bookMeeting }, 'Book a Meeting');
+        const ok = h('button', { type: 'button', class: 'b98', onclick: close }, 'Close');
+        return h('div', { class: 'sched' },
+          h('div', { class: 'sched-actions' }, view('WEEK', 'Week'), view('MONTH', 'Month'), view('AGENDA', 'Agenda'),
+            h('a', { href: scheduleUrl('WEEK'), target: '_blank', rel: 'noopener' }, 'Open in Google Calendar')),
+          frame,
+          h('p', { class: 'sched-note' }, 'Times are Pacific Time (Sacramento, CA). Busy blocks are times I\u2019m not free.'),
+          h('div', { class: 'sched-actions' }, book, h('span', { class: 'dt-gap' }), ok));
+      },
+    });
   }
   (function () {
     const link = $('#calendar-link');
     if (!link) return;
-    link.addEventListener('click', (e) => { e.preventDefault(); Sound.play('click'); openRoomDateTime(); });
+    link.setAttribute('href', scheduleUrl('WEEK'));
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    link.addEventListener('click', (e) => { e.preventDefault(); Sound.play('click'); openSchedule(); });
   })();
 
   // =========================================================================

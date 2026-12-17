@@ -172,7 +172,7 @@ html:not(.js) .js-only { display: none !important; }
    desktop-style shortcut icons (44px+ targets, labels always visible, dotted focus) */
 .nameplate {
   position: absolute; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 4;
-  width: 20rem; max-width: calc(100% - 2rem); padding: 3px;
+  width: 17.5rem; max-width: calc(100% - 2rem); padding: 3px;
   background: #d4d0c8; color: #000; font: 11px/1.3 Tahoma, Verdana, sans-serif;
   box-shadow: inset -1px -1px #404040, inset 1px 1px #d4d0c8, inset -2px -2px #808080, inset 2px 2px #fff, 4px 4px 0 rgba(0,0,0,0.4);
   transition: opacity 0.3s;
@@ -194,7 +194,7 @@ html:not(.js) .js-only { display: none !important; }
 .np-kicker small { display: block; font: bold 10px Tahoma, sans-serif; font-style: normal; color: #ffd36b; text-shadow: none; letter-spacing: 1px; }
 .np-caret { color: #ffd36b; animation: npBlink 1s steps(1) infinite; }
 @keyframes npBlink { 50% { opacity: 0; } }
-.np-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; list-style: none; margin: 0; padding: 6px 4px 4px; }
+.np-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; list-style: none; margin: 0; padding: 6px 4px 4px; }
 .np-links a, .np-links a:visited, .np-login {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   width: 100%; min-height: 52px; padding: 4px 2px; border: 0; background: transparent;
@@ -223,8 +223,8 @@ html:not(.js) .js-only { display: none !important; }
 }
 @media (max-height: 30rem) and (orientation: landscape) {
   .np-banner { display: none; }
-  .np-links { grid-template-columns: repeat(8, 1fr); }
-  .nameplate { width: 32rem; }
+  .np-links { grid-template-columns: repeat(4, 1fr); }
+  .nameplate { width: 26rem; }
 }
 
 .recruiter:focus { outline: none; }
@@ -849,8 +849,6 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 @media (max-width: 700px) {
   .tray .tray-label.keep { display: inline; }
   .tray { gap: 8px; padding: 0 8px; }
-  /* simpler room on phones: fewer props, smaller glow */
-  #wall-notes, #shelf, #poster-fish, #layer-front, #cds, .lava-glow { display: none; }
   .login-foot .login-brand { display: none; }
   .login-foot { padding: 0 10px; }
   .power-link span:last-child { display: none; }
@@ -1385,3 +1383,10 @@ select.f98 { padding: 2px 2px; }
 
 /* Date/Time Properties inside a desktop window */
 .win-body > .dt98 { flex: 1; overflow: auto; padding: 8px 10px 10px; background: #d4d0c8; color: #000; font: 12px/1.35 Tahoma, Verdana, sans-serif; }
+
+/* the schedule window: Google Calendar inside a Windows 98 frame */
+.rw-sched .rw-body { display: flex; flex-direction: column; gap: 6px; }
+.sched-frame { width: 100%; height: min(420px, 55vh); border: 0; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; padding: 2px; }
+.sched-note { margin: 0; color: #333; }
+.sched-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.sched-actions a { margin-left: auto; color: #000080; }
