@@ -595,11 +595,25 @@
           <path d="M228 426 L234 494" stroke="#fff" stroke-opacity="0.25" stroke-width="3"/>
           <!-- desk globe: the ball is an animated GIF (original art, assets/gif/LICENSE.txt) -->
           <g id="desk-globe" transform="translate(471 497) scale(2) translate(-471 -497)">
-            <path d="M448 470 a26 26 0 0 0 46 10" fill="none" stroke="#c9a54a" stroke-width="3"/>
-            <rect x="469" y="482" width="4" height="12" fill="#6b4a36"/>
+            <clipPath id="clip-globe"><circle cx="471" cy="466" r="20"/></clipPath>
+            <radialGradient id="g-globe-shade" cx="0.35" cy="0.3" r="0.75">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+              <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+            </radialGradient>
+            <!-- stand: base, stem -->
             <ellipse cx="471" cy="497" rx="16" ry="4" fill="#3a2a20"/>
-            <image href="assets/gif/globe.gif" x="451" y="446" width="40" height="40" style="image-rendering: pixelated"/>
-          </g>
+            <rect x="469" y="487" width="4" height="10" fill="#6b4a36"/>
+            <!-- the ball: ocean, land that slowly turns, then light and shade -->
+            <g clip-path="url(#clip-globe)">
+              <circle cx="471" cy="466" r="20" fill="#2f78d6"/>
+              <g transform="translate(451 450)"><g class="globe-land" fill="#4caf6a"><path d="M4 8c6-4 12-2 14 3s-2 9-6 9-4 5-8 4S-1 12 4 8z"/><path d="M26 4c5 0 8 3 7 6s-5 3-6 6-4 1-5-2 0-10 4-10z"/><path d="M40 18c4-2 9 0 10 4s-3 8-6 9-6-2-6-6 0-6 2-7z"/><path d="M58 6c6-2 14 1 15 6s-4 6-7 5-4 4-8 3-5-5-4-8 2-5 4-6z"/><path d="M66 26c3-1 6 1 6 4s-3 4-5 3-3-6-1-7z"/><g transform="translate(80 0)"><path d="M4 8c6-4 12-2 14 3s-2 9-6 9-4 5-8 4S-1 12 4 8z"/><path d="M26 4c5 0 8 3 7 6s-5 3-6 6-4 1-5-2 0-10 4-10z"/><path d="M40 18c4-2 9 0 10 4s-3 8-6 9-6-2-6-6 0-6 2-7z"/><path d="M58 6c6-2 14 1 15 6s-4 6-7 5-4 4-8 3-5-5-4-8 2-5 4-6z"/><path d="M66 26c3-1 6 1 6 4s-3 4-5 3-3-6-1-7z"/></g></g></g>
+              <circle cx="471" cy="466" r="20" fill="url(#g-globe-shade)"/>
+            </g>
+            <circle cx="471" cy="466" r="20" fill="none" stroke="#1d4fa8" stroke-width="1"/>
+            <!-- brass half-meridian holding the ball at its tilted poles -->
+            <path d="M471 442 a24 24 0 0 1 0 48" transform="rotate(-23 471 466)" fill="none" stroke="#c9a54a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M471 442 a24 24 0 0 1 0 48" transform="rotate(-23 471 466)" fill="none" stroke="#fff3c0" stroke-opacity="0.4" stroke-width="1"/>
         </g>
 
         <!-- wall calendar, still on December 2001 -->
@@ -1473,7 +1487,6 @@
         <rect x="380" y="456" width="20" height="44" rx="4" fill="url(#g-rim-aqua-l)"/>
         <path d="M377 396 c18 6 26 24 30 40" fill="none" stroke="#7fe6ff" stroke-opacity="0.35" stroke-width="3" filter="url(#f-soft-sm)"/>
         <rect x="450" y="380" width="40" height="30" fill="url(#g-rim-aqua-l)" opacity="0.6"/>
-        <path d="M453 456 a20 20 0 0 0 0 26" fill="none" stroke="#7fe6ff" stroke-opacity="0.5" stroke-width="3"/>
         <ellipse cx="290" cy="506" rx="150" ry="8" fill="#5fe0ff" opacity="0.09" filter="url(#f-soft-sm)"/>
 
         <!-- window: cold moonlight falling into the room -->

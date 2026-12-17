@@ -1433,3 +1433,8 @@ select.f98 { padding: 2px 2px; }
 .phone-led { animation: phoneBlink 2.4s steps(1) infinite; }
 @keyframes phoneBlink { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.15; } }
 @media (prefers-reduced-motion: reduce) { .pet-px, .phone-led { animation: none; } }
+
+/* desk globe: the land drifts across the ball, looping every 40s */
+.globe-land { animation: globeTurn 40s linear infinite; }
+@keyframes globeTurn { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+@media (prefers-reduced-motion: reduce) { .globe-land { animation: none; } }
