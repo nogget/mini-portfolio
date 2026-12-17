@@ -4270,9 +4270,9 @@ const CONFIG = {
       // only when someone is looking at the room
       if (document.hidden || !osRoot.hidden) { scheduleNext(8000); return; }
       setUp(true);
-      upUntil = Date.now() + 9000;
+      upUntil = Date.now() + 35000;
       clearTimeout(peekTimer);
-      peekTimer = setTimeout(duck, 9000);
+      peekTimer = setTimeout(duck, 35000);
     }
     scheduleNext(6000 + Math.random() * 6000);
     const pat = (e) => {
