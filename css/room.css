@@ -1107,7 +1107,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .drive-btn:hover .drive-ring, .drive-btn:focus-visible .drive-ring { opacity: 0.9; }
 .disc-btn { transition: opacity 0.15s; }
 .disc-btn.is-out { opacity: 0; pointer-events: none; }
-#cd-tray { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+#cd-tray { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1); }
 .room.tray-open #cd-tray { transform: scaleY(1); }
 #disc-fly { display: none; pointer-events: none; }
 #disc-fly.flying { display: inline; }
@@ -1572,3 +1572,94 @@ select.f98 { padding: 2px 2px; }
 #pwr-btn:active .pwr-cap { transform: scale(0.88); }
 @media (hover: none) { .room.cd-loaded #cd-drive:hover .drive-tag, #pwr-btn:hover .pwr-tag { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .drive-tag { animation: none !important; } }
+
+/* ---------- ambience: rolling scanlines, CRT sheen, lava pink/orange, twinkling stars ---------- */
+.scan-roll { animation: scanRoll 7s linear infinite; mix-blend-mode: screen; }
+@keyframes scanRoll { from { transform: translateY(-40px); } to { transform: translateY(282px); } }
+.room[data-screen="off"] .scan-roll, .fx-no-crt .scan-roll { display: none; }
+.crt-sheen { mix-blend-mode: screen; }
+.lava-orange { mix-blend-mode: screen; opacity: 0; animation: lavaOrange 13s ease-in-out infinite; }
+@keyframes lavaOrange { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.95; } }
+.glow-stars > * { animation: starTwinkle 3.6s ease-in-out infinite; }
+.glow-stars > :nth-child(2n) { animation-delay: -1.2s; animation-duration: 4.4s; }
+.glow-stars > :nth-child(3n) { animation-delay: -2.3s; animation-duration: 5.1s; }
+@keyframes starTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.floppy-ring { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+#resume-floppy:hover .floppy-ring, #resume-floppy:focus-visible .floppy-ring { opacity: 0.9; }
+#resume-floppy { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .scan-roll { display: none; }
+  .lava-orange, .glow-stars > * { animation: none !important; }
+}
+
+/* ---------- lava lamp: click to change color or switch off ---------- */
+#lava-lamp, .lava-glow, .lava-orange { transition: filter 0.6s ease, opacity 0.6s ease; }
+.room.lava-c1 #lava-lamp, .room.lava-c1 .lava-glow, .room.lava-c1 .lava-orange { filter: hue-rotate(120deg); }
+.room.lava-c2 #lava-lamp, .room.lava-c2 .lava-glow, .room.lava-c2 .lava-orange { filter: hue-rotate(210deg); }
+.room.lava-c3 #lava-lamp, .room.lava-c3 .lava-glow, .room.lava-c3 .lava-orange { filter: hue-rotate(275deg); }
+.room.lava-off .lava-glow, .room.lava-off .lava-orange { opacity: 0 !important; animation: none; }
+.room.lava-off #lava-lamp { filter: saturate(0.35) brightness(0.45); }
+.room.lava-off .lava-blobs .blob { animation-play-state: paused; }
+.room.lava-c1 #lava-lamp:hover { filter: hue-rotate(120deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-c2 #lava-lamp:hover { filter: hue-rotate(210deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-c3 #lava-lamp:hover { filter: hue-rotate(275deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-off #lava-lamp:hover { filter: saturate(0.35) brightness(0.6) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+
+/* ---------- Potchi peeking over the desk (only now and then, see js/main.js) ---------- */
+#dog { transform: translateY(170px); transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); pointer-events: none; }
+.room.potchi-up #dog { transform: translateY(0); pointer-events: auto; }
+#dog-paws { opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.4s; }
+.room.potchi-up #dog-paws { opacity: 1; transform: none; transition-delay: 0.6s; }
+@media (prefers-reduced-motion: reduce) { #dog, #dog-paws { transition: none; } }
+#dog { cursor: pointer; }
+.dog-head { transform-box: fill-box; transform-origin: 50% 100%; animation: dogPeek 5.5s ease-in-out infinite; }
+@keyframes dogPeek { 0%, 100% { transform: translateY(4px); } 45%, 60% { transform: translateY(-3px); } }
+.dog-ear { transform-box: fill-box; transform-origin: 50% 100%; animation: earTwitch 7s ease-in-out infinite; }
+.ear-r { animation-delay: -3.2s; }
+@keyframes earTwitch { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-7deg); } 96% { transform: rotate(4deg); } }
+.dog-tag { opacity: 0; transition: opacity 0.2s; }
+#dog:hover .dog-tag, #dog:focus-visible .dog-tag { opacity: 1; animation: tagBob 1.6s ease-in-out infinite; }
+#dog.patted .dog-head { animation: dogWiggle 0.5s ease-in-out 2; }
+@keyframes dogWiggle { 25% { transform: rotate(-5deg) translateY(-4px); } 75% { transform: rotate(5deg) translateY(-4px); } }
+#dog.patted .dog-eye { opacity: 0; }
+#dog.patted .dog-squint, #dog.patted .dog-tongue { opacity: 1; }
+#dog.patted .dog-tag { opacity: 0; }
+.dog-heart { animation: dogHeart 1.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes dogHeart { from { opacity: 1; transform: translateY(0) scale(0.6); } to { opacity: 0; transform: translateY(-46px) scale(1.15); } }
+@media (hover: none) { #dog:hover .dog-tag { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dog-head, .dog-ear, #dog:hover .dog-tag, #dog.patted .dog-head { animation: none !important; }
+  .dog-heart { animation-duration: 0.01s; }
+}
+
+/* Potchi's peek, in stages: ears and eyes over the edge, a curious pause and head tilt,
+   then all the way up with a little bounce; paws land last. Ducking is a soft slide down. */
+#dog { transition: none; transform: translateY(170px); }
+.dog-peek { transform-box: fill-box; transform-origin: 50% 100%; }
+.room.potchi-up #dog { animation: potchiPeek 2.2s cubic-bezier(0.33, 1, 0.68, 1) both; }
+.room.potchi-up #dog .dog-peek { animation: potchiTilt 2.2s ease-in-out both; }
+.room.potchi-down #dog { animation: potchiDuck 1s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes potchiPeek {
+  0%   { transform: translateY(170px); }
+  30%  { transform: translateY(78px); }
+  52%  { transform: translateY(74px); }
+  82%  { transform: translateY(-7px); }
+  92%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes potchiTilt {
+  0%, 30% { transform: rotate(0); }
+  38%     { transform: rotate(-7deg); }
+  48%     { transform: rotate(5deg); }
+  56%, 100% { transform: rotate(0); }
+}
+@keyframes potchiDuck { from { transform: translateY(0); } to { transform: translateY(170px); } }
+.room.potchi-up .ear-l, .room.potchi-up .ear-r { animation: earPerk 0.5s ease-out 1.75s 1 both, earTwitch 7s ease-in-out 2.4s infinite; }
+@keyframes earPerk { 0% { transform: rotate(0); } 40% { transform: rotate(-9deg) translateY(-2px); } 100% { transform: rotate(0); } }
+#dog-paws { transition: opacity 0.25s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.room.potchi-up #dog-paws { transition-delay: 1.75s; }
+.room.potchi-down #dog-paws { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .room.potchi-up #dog, .room.potchi-down #dog, .room.potchi-up #dog .dog-peek, .room.potchi-up .ear-l, .room.potchi-up .ear-r { animation: none !important; }
+  .room.potchi-up #dog { transform: none; }
+}

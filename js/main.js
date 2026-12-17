@@ -3809,7 +3809,7 @@ const CONFIG = {
     const cones = $$('.spk-cone', scene);
     const discEl = (id) => $(`.disc-btn[data-disc="${id}"]`, scene);
     // where each disc sits on the desk (and how to stretch the flying disc to match it)
-    const HOME = { mix4: { x: 1348, y: 768, sx: 1.32, sy: 1.32 } };
+    const HOME = { mix4: { x: 1348.6, y: 767.4, sx: 1.72, sy: 1.72 } }; // the case is drawn at 1.3x (#cd-case-3d)
     const TRAY = { x: 1171, y: 301, sx: 1.3, sy: 0.4 };
     let loaded = null;
     let busy = false;
@@ -3851,13 +3851,14 @@ const CONFIG = {
         const fast = quick();
         const home = HOME[id];
         tray(true);
-        if (!fast) await wait(480);
+        if (!fast) await wait(780); // let the tray finish opening
         setArt(id);
         discEl(id).classList.add('is-out');
         if (!fast) {
-          await move([at(home), at(midway(home)), at(TRAY)], 820);
+          await move([at(home), at(midway(home)), at(TRAY)], 1400);
+          await wait(250);
           tray(false);
-          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 460);
+          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 800);
         } else {
           tray(false);
         }
@@ -3865,7 +3866,7 @@ const CONFIG = {
         loaded = id;
         Music.load(id);
         Player.show();
-        if (!fast) await wait(450); // spin up
+        if (!fast) await wait(700); // spin up
         Music.track(0);
       } finally {
         busy = false;
@@ -3880,14 +3881,14 @@ const CONFIG = {
       setArt(id);
       tray(true);
       if (!fast) {
-        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 460);
-        await wait(200);
-        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 760);
+        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 800);
+        await wait(400);
+        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 1300);
       }
       discEl(id).classList.remove('is-out');
       hideFly();
       tray(false);
-      if (!fast) await wait(300);
+      if (!fast) await wait(500);
     }
     async function eject() {
       if (busy || !loaded) return;
@@ -4208,6 +4209,95 @@ const CONFIG = {
       noteEl.addEventListener('click', open);
       noteEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
+  })();
+
+  // =========================================================================
+  // The PAIRPLAY floppy on the desk: click (or Enter / Space) to open the PairPlay live demo
+  // =========================================================================
+  (function () {
+    const floppy = $('#resume-floppy');
+    if (!floppy) return;
+    const open = (e) => { e.preventDefault(); Sound.play('click'); setTimeout(() => { location.href = 'demos/pairplay/'; }, 120); };
+    floppy.addEventListener('click', open);
+    floppy.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+  })();
+
+  // =========================================================================
+  // The lava lamp: each click changes the wax color (pink, green, blue, purple), then off, then pink again
+  // =========================================================================
+  (function () {
+    const lamp = $('#lava-lamp');
+    if (!lamp) return;
+    const MODES = [['', 'pink'], ['lava-c1', 'green'], ['lava-c2', 'blue'], ['lava-c3', 'purple'], ['lava-off', 'off']];
+    let i = 0;
+    const next = (e) => {
+      e.preventDefault();
+      if (MODES[i][0]) room.classList.remove(MODES[i][0]);
+      i = (i + 1) % MODES.length;
+      if (MODES[i][0]) room.classList.add(MODES[i][0]);
+      Sound.play('click');
+      lamp.setAttribute('aria-label', 'Lava lamp (' + MODES[i][1] + '): click to change its color or switch it off');
+    };
+    lamp.addEventListener('click', next);
+    lamp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') next(e); });
+  })();
+
+  // =========================================================================
+  // Potchi, the dog: peeks over the desk now and then; click (or Enter / Space) for pats and hearts
+  // =========================================================================
+  (function () {
+    const dog = $('#dog');
+    const hearts = $('#dog-hearts');
+    if (!dog || !hearts) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    let timer = null;
+    // peek up every so often, stay a little while, then duck back down behind the desk
+    let upUntil = 0, peekTimer = null;
+    const setUp = (up) => {
+      room.classList.toggle('potchi-up', up);
+      room.classList.toggle('potchi-down', !up && room.classList.contains('potchi-seen'));
+      if (up) room.classList.add('potchi-seen');
+      dog.setAttribute('tabindex', up ? '0' : '-1');
+      dog.setAttribute('aria-hidden', String(!up));
+    };
+    const scheduleNext = (ms) => { clearTimeout(peekTimer); peekTimer = setTimeout(peek, ms); };
+    function duck() {
+      if (Date.now() < upUntil) { scheduleNext(upUntil - Date.now()); return; }
+      if (dog.contains(document.activeElement)) document.activeElement.blur();
+      setUp(false);
+      scheduleNext(25000 + Math.random() * 30000);
+    }
+    function peek() {
+      // only when someone is looking at the room
+      if (document.hidden || !osRoot.hidden) { scheduleNext(8000); return; }
+      setUp(true);
+      upUntil = Date.now() + 35000;
+      clearTimeout(peekTimer);
+      peekTimer = setTimeout(duck, 35000);
+    }
+    scheduleNext(6000 + Math.random() * 6000);
+    const pat = (e) => {
+      e.preventDefault();
+      if (!room.classList.contains('potchi-up')) return;
+      upUntil = Math.max(upUntil, Date.now() + 5000); // pats make Potchi stay a bit longer
+      dog.classList.remove('patted'); void dog.getBoundingClientRect();
+      dog.classList.add('patted');
+      clearTimeout(timer);
+      timer = setTimeout(() => dog.classList.remove('patted'), 1300);
+      Sound.play('ding');
+      for (let i = 0; i < 3; i++) {
+        const heart = document.createElementNS(NS, 'path');
+        const x = 300 + i * 20 + (Math.random() * 10 - 5), y = 590 - i * 6;
+        heart.setAttribute('d', `M${x} ${y + 6} c-9 -6 -6 -13 0 -8 c6 -5 9 2 0 8z`);
+        heart.setAttribute('fill', ['#ff5c9a', '#ff8ab5', '#ff3b6b'][i]);
+        heart.setAttribute('class', 'dog-heart');
+        heart.style.animationDelay = (i * 0.15) + 's';
+        hearts.append(heart);
+        setTimeout(() => heart.remove(), 1800 + i * 150);
+      }
+    };
+    dog.addEventListener('click', pat);
+    dog.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pat(e); });
   })();
 
   // =========================================================================
