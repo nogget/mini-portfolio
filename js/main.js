@@ -3851,13 +3851,14 @@ const CONFIG = {
         const fast = quick();
         const home = HOME[id];
         tray(true);
-        if (!fast) await wait(480);
+        if (!fast) await wait(780); // let the tray finish opening
         setArt(id);
         discEl(id).classList.add('is-out');
         if (!fast) {
-          await move([at(home), at(midway(home)), at(TRAY)], 820);
+          await move([at(home), at(midway(home)), at(TRAY)], 1400);
+          await wait(250);
           tray(false);
-          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 460);
+          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 800);
         } else {
           tray(false);
         }
@@ -3865,7 +3866,7 @@ const CONFIG = {
         loaded = id;
         Music.load(id);
         Player.show();
-        if (!fast) await wait(450); // spin up
+        if (!fast) await wait(700); // spin up
         Music.track(0);
       } finally {
         busy = false;
@@ -3880,14 +3881,14 @@ const CONFIG = {
       setArt(id);
       tray(true);
       if (!fast) {
-        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 460);
-        await wait(200);
-        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 760);
+        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 800);
+        await wait(400);
+        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 1300);
       }
       discEl(id).classList.remove('is-out');
       hideFly();
       tray(false);
-      if (!fast) await wait(300);
+      if (!fast) await wait(500);
     }
     async function eject() {
       if (busy || !loaded) return;

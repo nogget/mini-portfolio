@@ -1107,7 +1107,7 @@ iframe.browser-frame { flex: 1; width: 100%; border: 0; background: #fff; min-he
 .drive-btn:hover .drive-ring, .drive-btn:focus-visible .drive-ring { opacity: 0.9; }
 .disc-btn { transition: opacity 0.15s; }
 .disc-btn.is-out { opacity: 0; pointer-events: none; }
-#cd-tray { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+#cd-tray { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1); }
 .room.tray-open #cd-tray { transform: scaleY(1); }
 #disc-fly { display: none; pointer-events: none; }
 #disc-fly.flying { display: inline; }
