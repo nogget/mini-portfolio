@@ -1663,16 +1663,3 @@ select.f98 { padding: 2px 2px; }
   .room.potchi-up #dog, .room.potchi-down #dog, .room.potchi-up #dog .dog-peek, .room.potchi-up .ear-l, .room.potchi-up .ear-r { animation: none !important; }
   .room.potchi-up #dog { transform: none; }
 }
-
-/* ---------- CD insert / eject: smoother motion ---------- */
-/* the disc spins while it flies and slides */
-#disc-fly .fly-spin { transform-box: fill-box; transform-origin: center; }
-#disc-fly.flying .fly-spin { animation: discSpin 0.9s linear infinite; }
-@keyframes discSpin { to { transform: rotate(360deg); } }
-/* the drive light flickers while it reads */
-.room.cd-busy .cd-led { opacity: 1; animation: cdRead 0.12s steps(1) infinite; }
-/* the disc in the case fades back in as the flying one lands on it */
-.disc-btn { transition: opacity 0.18s ease; }
-@media (prefers-reduced-motion: reduce) {
-  #disc-fly.flying .fly-spin, .room.cd-busy .cd-led { animation: none; }
-}

@@ -3823,11 +3823,11 @@ const CONFIG = {
       const el = discEl(id), art = $('#disc-fly-art');
       if (art) art.setAttribute('href', (el && el.dataset.art) || '#cd-base');
     }
-    function move(frames, ms, easing) {
+    function move(frames, ms) {
       if (flyAnim) flyAnim.cancel();
       fly.classList.add('flying');
       if (!fly.animate) return Promise.resolve();
-      flyAnim = fly.animate(frames, { duration: ms, easing: easing || 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' });
+      flyAnim = fly.animate(frames, { duration: ms, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' });
       return flyAnim.finished.catch(() => {});
     }
     function hideFly() {
@@ -3840,16 +3840,6 @@ const CONFIG = {
     }
     // the arc between the desk and the tray: up and a little toward you
     const midway = (home) => ({ x: (home.x + TRAY.x) / 2 + 40, y: (home.y + TRAY.y) / 2 + 30, sx: 1.2, sy: 1.2 });
-    // a keyframe with its place in the timeline
-    const key = (p, offset, sx, sy) => Object.assign(at(p, sx, sy), { offset });
-    // lifted off the case, a little bigger (closer to you)
-    const lifted = (home) => ({ x: home.x + 6, y: home.y - 26, sx: home.sx * 1.08, sy: home.sy * 1.08 });
-    const inDrive = { x: TRAY.x, y: TRAY.y - 9 };
-    // the drive's light flickers while it reads the disc
-    function busyLight(ms) {
-      room.classList.add('cd-busy');
-      setTimeout(() => room.classList.remove('cd-busy'), ms);
-    }
 
     async function insert(id) {
       if (busy || !HOME[id]) return;
@@ -3865,12 +3855,9 @@ const CONFIG = {
         setArt(id);
         discEl(id).classList.add('is-out');
         if (!fast) {
-          // lift off the case, sweep up in an arc, then ease down onto the open tray
-          await move([key(home, 0), key(lifted(home), 0.2), key(midway(home), 0.58), key(TRAY, 1)], 1050, 'cubic-bezier(0.37, 0, 0.2, 1)');
+          await move([at(home), at(midway(home)), at(TRAY)], 820);
           tray(false);
-          // ride the tray into the drive
-          await move([at(TRAY), at(inDrive, TRAY.sx, 0)], 520, 'cubic-bezier(0.55, 0, 0.45, 1)');
-          busyLight(1400);
+          await move([at(TRAY), at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0)], 460);
         } else {
           tray(false);
         }
@@ -3893,14 +3880,9 @@ const CONFIG = {
       setArt(id);
       tray(true);
       if (!fast) {
-        busyLight(500);
-        // slide out of the drive on the tray
-        await move([at(inDrive, TRAY.sx, 0), at(TRAY)], 520, 'cubic-bezier(0.22, 1, 0.36, 1)');
-        await wait(220);
-        // arc back to the case and settle in with a soft bounce
-        const home = HOME[id];
-        await move([key(TRAY, 0), key(midway(home), 0.42), key(lifted(home), 0.78),
-          key(home, 0.9, home.sx * 0.97, home.sy * 0.97), key(home, 1)], 1100, 'cubic-bezier(0.33, 0, 0.25, 1)');
+        await move([at({ x: TRAY.x, y: TRAY.y - 9 }, TRAY.sx, 0), at(TRAY)], 460);
+        await wait(200);
+        await move([at(TRAY), at(midway(HOME[id])), at(HOME[id])], 760);
       }
       discEl(id).classList.remove('is-out');
       hideFly();
