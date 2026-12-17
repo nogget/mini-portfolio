@@ -1421,7 +1421,7 @@ select.f98 { padding: 2px 2px; }
 @media (prefers-reduced-motion: reduce) { .shelf-plant { animation: none; } .sky-day, .sky-dusk, .lt-sun { transition: none; } }
 
 /* IE5's throbber: the "e" box at the right end of the toolbar, spinning while a page loads */
-.nwn-throbber { margin-left: auto; width: 38px; height: 34px; display: grid; place-items: center; background: #000; border: 1px solid #808080; box-shadow: inset 1px 1px #404040; }
+.nwn-throbber { margin-left: auto; width: 38px; height: 34px; display: grid; place-items: center; background: transparent; }
 .nwn-throbber svg { width: 26px; height: 26px; }
 .nwn.loading .nwn-throbber svg { animation: ieSpin 0.9s linear infinite; }
 @keyframes ieSpin { to { transform: rotateY(360deg); } }
