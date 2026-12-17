@@ -4254,6 +4254,8 @@ const CONFIG = {
     let upUntil = 0, peekTimer = null;
     const setUp = (up) => {
       room.classList.toggle('potchi-up', up);
+      room.classList.toggle('potchi-down', !up && room.classList.contains('potchi-seen'));
+      if (up) room.classList.add('potchi-seen');
       dog.setAttribute('tabindex', up ? '0' : '-1');
       dog.setAttribute('aria-hidden', String(!up));
     };

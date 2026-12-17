@@ -1631,3 +1631,35 @@ select.f98 { padding: 2px 2px; }
   .dog-head, .dog-ear, #dog:hover .dog-tag, #dog.patted .dog-head { animation: none !important; }
   .dog-heart { animation-duration: 0.01s; }
 }
+
+/* Potchi's peek, in stages: ears and eyes over the edge, a curious pause and head tilt,
+   then all the way up with a little bounce; paws land last. Ducking is a soft slide down. */
+#dog { transition: none; transform: translateY(170px); }
+.dog-peek { transform-box: fill-box; transform-origin: 50% 100%; }
+.room.potchi-up #dog { animation: potchiPeek 2.2s cubic-bezier(0.33, 1, 0.68, 1) both; }
+.room.potchi-up #dog .dog-peek { animation: potchiTilt 2.2s ease-in-out both; }
+.room.potchi-down #dog { animation: potchiDuck 1s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes potchiPeek {
+  0%   { transform: translateY(170px); }
+  30%  { transform: translateY(78px); }
+  52%  { transform: translateY(74px); }
+  82%  { transform: translateY(-7px); }
+  92%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes potchiTilt {
+  0%, 30% { transform: rotate(0); }
+  38%     { transform: rotate(-7deg); }
+  48%     { transform: rotate(5deg); }
+  56%, 100% { transform: rotate(0); }
+}
+@keyframes potchiDuck { from { transform: translateY(0); } to { transform: translateY(170px); } }
+.room.potchi-up .ear-l, .room.potchi-up .ear-r { animation: earPerk 0.5s ease-out 1.75s 1 both, earTwitch 7s ease-in-out 2.4s infinite; }
+@keyframes earPerk { 0% { transform: rotate(0); } 40% { transform: rotate(-9deg) translateY(-2px); } 100% { transform: rotate(0); } }
+#dog-paws { transition: opacity 0.25s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.room.potchi-up #dog-paws { transition-delay: 1.75s; }
+.room.potchi-down #dog-paws { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .room.potchi-up #dog, .room.potchi-down #dog, .room.potchi-up #dog .dog-peek, .room.potchi-up .ear-l, .room.potchi-up .ear-r { animation: none !important; }
+  .room.potchi-up #dog { transform: none; }
+}
