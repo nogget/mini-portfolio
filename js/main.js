@@ -1913,11 +1913,16 @@ const CONFIG = {
         h('span', { class: 'gg-extra' }, '\u2605 PageRank: ', h('i', { class: 'gg-rank' }, h('i')), '  \u{1F6AB} 0 pop-ups blocked'));
 
       root.append(
-        menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
-        h('div', { class: 'nwn-toolbar' },
-          backBtn, fwdBtn, stopBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
-          h('label', { class: 'nwn-addr' }, h('span', { class: 'nwn-st-ic', html: BI.ie }), h('span', null, 'Address:'), address, typed, goBtn),
-          h('span', { class: 'nwn-sep' }), favBtn, foldersBtn, searchBtn, h('span', { class: 'nwn-throbber', 'aria-hidden': 'true', html: BI.ie })),
+        // IE5 layout: menu bar and button bar stacked, the spinning-e box beside both,
+        // then the address bar on its own full-width row
+        h('div', { class: 'nwn-top' },
+          menubar('File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'),
+          h('div', { class: 'nwn-toolbar' },
+            backBtn, fwdBtn, stopBtn, refreshBtn, homeBtn, h('span', { class: 'nwn-sep' }),
+            searchBtn, favBtn, foldersBtn),
+          h('span', { class: 'nwn-throbber', 'aria-hidden': 'true', html: BI.ie })),
+        h('div', { class: 'nwn-addrbar' },
+          h('label', { class: 'nwn-addr' }, h('span', null, 'Address'), h('span', { class: 'nwn-addr-box' }, h('span', { class: 'nwn-st-ic', html: BI.ie }), address), typed, goBtn)),
         gbar, fav, view, status);
 
       function absolute(url) {

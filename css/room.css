@@ -1483,3 +1483,16 @@ select.f98 { padding: 2px 2px; }
 .arc-help { margin: 0; max-width: 480px; text-align: center; color: #cfcfe8; font-size: 12px; }
 .arc-foot { margin: 12px 0 0; text-align: center; font-size: 11px; color: #aaa; }
 .arc-foot a { color: #7fe6ff; }
+
+/* IE5 layout fixes: buttons never wrap, the throbber sits beside menu + buttons, address gets its own row */
+.nwn-top { position: relative; padding-right: 50px; background: #ece9d8; }
+.nwn-top .nwn-toolbar { flex-wrap: nowrap; overflow: hidden; }
+.nwn-throbber { position: absolute; top: 3px; right: 4px; bottom: 3px; width: 42px; height: auto; margin: 0; }
+.nwn-throbber svg { width: 30px; height: 30px; }
+.nwn-addrbar { display: flex; padding: 3px 6px; background: linear-gradient(#f7f6f0, #e4e1d2); border-bottom: 1px solid #b8b4a2; }
+.nwn-addrbar .nwn-addr { flex: 1; min-width: 0; gap: 6px; }
+.nwn-addr-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; padding: 0 4px; background: #fff; border: 1px solid #7f9db9; }
+.nwn-addr-box input { border: 0; padding: 3px 0; }
+.nwn-addr-box input:focus { outline: none; }
+.nwn-addr-box:focus-within { outline: 1px dotted #000; outline-offset: 1px; }
+@media (max-width: 560px) { .nwn-top .nwn-btn > span:last-child { display: none; } .nwn-top .nwn-btn { min-width: 34px; } }
