@@ -4222,6 +4222,26 @@ const CONFIG = {
   })();
 
   // =========================================================================
+  // The lava lamp: each click changes the wax color (pink, green, blue, purple), then off, then pink again
+  // =========================================================================
+  (function () {
+    const lamp = $('#lava-lamp');
+    if (!lamp) return;
+    const MODES = [['', 'pink'], ['lava-c1', 'green'], ['lava-c2', 'blue'], ['lava-c3', 'purple'], ['lava-off', 'off']];
+    let i = 0;
+    const next = (e) => {
+      e.preventDefault();
+      if (MODES[i][0]) room.classList.remove(MODES[i][0]);
+      i = (i + 1) % MODES.length;
+      if (MODES[i][0]) room.classList.add(MODES[i][0]);
+      Sound.play('click');
+      lamp.setAttribute('aria-label', 'Lava lamp (' + MODES[i][1] + '): click to change its color or switch it off');
+    };
+    lamp.addEventListener('click', next);
+    lamp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') next(e); });
+  })();
+
+  // =========================================================================
   // The tower's power button
   // =========================================================================
   (function () {

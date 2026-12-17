@@ -1591,3 +1591,16 @@ select.f98 { padding: 2px 2px; }
   .scan-roll { display: none; }
   .lava-orange, .glow-stars > * { animation: none !important; }
 }
+
+/* ---------- lava lamp: click to change color or switch off ---------- */
+#lava-lamp, .lava-glow, .lava-orange { transition: filter 0.6s ease, opacity 0.6s ease; }
+.room.lava-c1 #lava-lamp, .room.lava-c1 .lava-glow, .room.lava-c1 .lava-orange { filter: hue-rotate(120deg); }
+.room.lava-c2 #lava-lamp, .room.lava-c2 .lava-glow, .room.lava-c2 .lava-orange { filter: hue-rotate(210deg); }
+.room.lava-c3 #lava-lamp, .room.lava-c3 .lava-glow, .room.lava-c3 .lava-orange { filter: hue-rotate(275deg); }
+.room.lava-off .lava-glow, .room.lava-off .lava-orange { opacity: 0 !important; animation: none; }
+.room.lava-off #lava-lamp { filter: saturate(0.35) brightness(0.45); }
+.room.lava-off .lava-blobs .blob { animation-play-state: paused; }
+.room.lava-c1 #lava-lamp:hover { filter: hue-rotate(120deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-c2 #lava-lamp:hover { filter: hue-rotate(210deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-c3 #lava-lamp:hover { filter: hue-rotate(275deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+.room.lava-off #lava-lamp:hover { filter: saturate(0.35) brightness(0.6) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
