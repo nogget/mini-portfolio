@@ -287,7 +287,7 @@ const CONFIG = {
   const osRoot = $('#os');
 
   // zoom > 1 pulls the camera back a little so more of the room fits
-  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1.12 };
+  const VIEW = { w: 1600, h: 1000, monitorX: 800, monitorY: 470, panX: 0, zoom: 1.04 };
   let pointer = { x: 0, y: 0 };
   let target = { x: 0, y: 0 };
   let zoomed = false;
