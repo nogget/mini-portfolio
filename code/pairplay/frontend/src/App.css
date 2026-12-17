@@ -1854,3 +1854,15 @@ input[type="file"]::file-selector-button {
 .card-preview-placeholder { isolation: isolate; }
 .card-preview-placeholder:has(.card-preview-thumb) small,
 .card-preview-placeholder:has(.card-preview-thumb) > span { text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+.demo-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.demo-back:hover { filter: brightness(1.1); }

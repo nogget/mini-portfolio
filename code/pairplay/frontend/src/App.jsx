@@ -447,6 +447,9 @@ function App() {
     <div className="app-shell">
       {DEMO_MODE && (
         <div className="demo-banner" role="note">
+          {window.self === window.top && (
+            <a className="demo-back" href="../../#card-pairplay">← Back to Aya’s portfolio</a>
+          )}
           <strong>Demo mode</strong>
           <span>Pretend wallet and sample videos, nothing touches a real blockchain. Tips, uploads and moderation are saved in this browser.</span>
           <button type="button" onClick={() => { resetDemo(); window.location.reload(); }}>Reset demo</button>

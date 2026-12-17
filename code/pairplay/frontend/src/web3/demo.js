@@ -8,7 +8,7 @@ import { ethers } from "ethers";
 export const DEMO_MODE =
   typeof window !== "undefined" && !new URLSearchParams(window.location.search).has("live");
 
-const KEY = "pairplay-demo-v1";
+const KEY = "pairplay-demo-v2";
 const ME = "0xA7a5D3e1b2C4f60718293aBcDeF0123456789aB1";
 const CREATORS = {
   ayanne: "0x5e1A9c3B7d2E4f6a8B0c1D2e3F4a5B6c7D8e9F01",
@@ -20,12 +20,12 @@ const CREATORS = {
 
 // sample clips shipped with the demo (media/), keyed by a made-up IPFS CID
 const SEED_MEDIA = {
-  bafybeineondrive7x2k4q: "neon-drive",
+  bafybeiy2kcountdown99a: "y2k",
   bafybeimandelzoom3p9v1: "mandel",
   bafybeigameoflife5r8m2: "life",
   bafybeicampussunset1t6: "sunset",
-  bafybeirule110fall2w4n: "rule110",
-  bafybeiplasmasaver8c3d: "plasma",
+  bafybeinewfamilypc98bx: "new-computer",
+  bafybeidialup2001scrch: "dialup",
   bafybeifirstupload0a1b: "first-upload",
 };
 const uploaded = new Map(); // CIDs of files uploaded this session -> blob: URLs
@@ -44,12 +44,12 @@ function seed() {
       [CREATORS.ayanne]: { isRegistered: true, totalEarned: wei("0.09") },
     },
     videos: [
-      v(1, "ayanne", "Neon Drive (lo-fi loop)", "bafybeineondrive7x2k4q", 1, 0, "0.065"),
+      v(1, "ayanne", "New Year’s Eve 1999, counting down to Y2K!!", "bafybeiy2kcountdown99a", 1, 0, "0.065"),
       v(2, "mathcat", "Mandelbrot zoom, 8 seconds of infinity", "bafybeimandelzoom3p9v1", 1, 0, "0.031"),
       v(3, "pixelpusher", "Conway Game of Life speedrun", "bafybeigameoflife5r8m2", 1, 1, "0.12"),
       v(4, "ayanne", "Campus sunset timelapse", "bafybeicampussunset1t6", 1, 0, "0.025"),
-      v(5, "pixelpusher", "Rule 110 waterfall", "bafybeirule110fall2w4n", 1, 2, "0.008"),
-      v(6, "retrodev", "Screensaver plasma, 2001 edition", "bafybeiplasmasaver8c3d", 1, 0, "0.054"),
+      v(5, "pixelpusher", "Unboxing our new family computer (1998)", "bafybeinewfamilypc98bx", 1, 2, "0.008"),
+      v(6, "retrodev", "Dial-up sound, for the kids who missed it (2001)", "bafybeidialup2001scrch", 1, 0, "0.054"),
       v(7, "newcreator", "my first upload!! testing 1 2 3", "bafybeifirstupload0a1b", 0, 0, "0"),
     ],
   };
