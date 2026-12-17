@@ -586,13 +586,16 @@
             <rect x="380" y="456" width="54" height="44" rx="4" fill="#c46a3c"/>
             <path class="shelf-plant" d="M407 456 c-4 -30 -24 -44 -30 -60 c18 6 26 24 30 40 c2 -22 14 -40 26 -48 c-4 20 -10 40 -18 58 z" fill="#4caf6a"/>
           </g>
-          <!-- aquarium hood light: lights the water, the shelf and the wall above -->
+          <!-- aquarium hood light: lights the water, the shelf and the wall above.
+               Clicks pass through to the tank (it's clickable to feed the fish). -->
+          <g pointer-events="none">
           <rect x="226" y="424" width="128" height="72" fill="url(#g-hood-light)" style="mix-blend-mode:screen"/>
           <rect x="218" y="408" width="144" height="10" rx="3" fill="#1c2636"/>
           <rect x="226" y="416" width="128" height="3" fill="#e6f8ff" filter="url(#f-led)"/>
           <ellipse cx="290" cy="503" rx="80" ry="6" fill="#6fd3ff" opacity="0.18" style="mix-blend-mode:screen" filter="url(#f-soft-sm)"/>
           <rect x="224" y="418" width="132" height="80" fill="none" stroke="#bfe9ff" stroke-opacity="0.25" stroke-width="1"/>
           <path d="M228 426 L234 494" stroke="#fff" stroke-opacity="0.25" stroke-width="3"/>
+          </g>
           <!-- desk globe: the ball is an animated GIF (original art, assets/gif/LICENSE.txt) -->
           <g id="desk-globe" transform="translate(471 497) scale(2) translate(-471 -497)">
             <clipPath id="clip-globe"><circle cx="471" cy="466" r="20"/></clipPath>
@@ -614,6 +617,7 @@
             <!-- brass half-meridian holding the ball at its tilted poles -->
             <path d="M471 442 a24 24 0 0 1 0 48" transform="rotate(-23 471 466)" fill="none" stroke="#c9a54a" stroke-width="3" stroke-linecap="round"/>
             <path d="M471 442 a24 24 0 0 1 0 48" transform="rotate(-23 471 466)" fill="none" stroke="#fff3c0" stroke-opacity="0.4" stroke-width="1"/>
+          </g>
         </g>
 
         <!-- wall calendar, still on December 2001 -->

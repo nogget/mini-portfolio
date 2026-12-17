@@ -3920,7 +3920,7 @@ const CONFIG = {
     let raf = null;
     let last = 0;
     const toWater = (x, y) => {
-      const m = water.getScreenCTM();
+      const m = water.getScreenCTM ? water.getScreenCTM() : null;
       return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null;
     };
     function step() {
@@ -3966,17 +3966,52 @@ const CONFIG = {
       setTimeout(() => {
         target.eaten = true;
         target.el.remove();
+        pop('heart', target.x, aheadY - 4);
         setTimeout(() => chase(wrap, bites + 1), 250);
       }, dur);
     }
-    function feed() {
+    // little effects in the water: a heart when a fish eats, bubbles, a speech line
+    function pop(kind, x, y, text) {
+      let el;
+      if (kind === 'heart') {
+        el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', 'M0 2.4C-4.8 -0.8 -3.2 -4.8 0 -2.4C3.2 -4.8 4.8 -0.8 0 2.4Z');
+        el.setAttribute('fill', '#ff5c9a');
+      } else if (kind === 'bubble') {
+        el = document.createElementNS(NS, 'circle');
+        el.setAttribute('r', (1 + Math.random() * 1.4).toFixed(1));
+        el.setAttribute('fill', 'none'); el.setAttribute('stroke', '#dff6ff'); el.setAttribute('stroke-width', '0.7');
+      } else {
+        el = document.createElementNS(NS, 'text');
+        el.setAttribute('text-anchor', 'middle'); el.setAttribute('font-size', '9');
+        el.setAttribute('font-family', "'Comic Sans MS', 'Segoe Print', cursive");
+        el.setAttribute('fill', '#fff'); el.setAttribute('stroke', '#0e2a4a'); el.setAttribute('stroke-width', '2'); el.setAttribute('paint-order', 'stroke');
+        el.textContent = text;
+      }
+      el.setAttribute('class', 'tank-pop tp-' + kind);
+      el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      food.append(el);
+      setTimeout(() => el.remove(), kind === 'say' ? 2600 : 1800);
+    }
+    // overfeeding: after a few sprinkles in a short while the fish are stuffed
+    let recent = [];
+    let fullUntil = 0;
+    const FULL_LINES = ['we\u2019re full!! \u{1F41F}', 'no more pls', '*burp*', 'ok we\u2019re good :)'];
+    function feed(e) {
       const now = performance.now();
       if (now - last < 800) return;
       last = now;
       Sound.play('click');
+      recent = recent.filter((t) => now - t < 30000).concat(now);
+      const full = now < fullUntil || recent.length > 4;
+      if (full && now >= fullUntil) fullUntil = now + 20000;
+      // sprinkle where you clicked (keyboard: anywhere along the top)
+      let cx = null;
+      if (e && e.clientX) { const p = toWater(e.clientX, e.clientY); if (p) cx = Math.max(246, Math.min(334, p.x)); }
       const n = 5 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < 4; k += 1) setTimeout(() => pop('bubble', 250 + Math.random() * 80, 470 + Math.random() * 14), k * 180);
       for (let i = 0; i < n; i += 1) {
-        const x = 238 + Math.random() * 104;
+        const x = cx === null ? 238 + Math.random() * 104 : cx - 14 + Math.random() * 28;
         const el = document.createElementNS(NS, 'circle');
         el.setAttribute('r', (0.9 + Math.random() * 0.8).toFixed(2));
         el.setAttribute('class', 'flake');
@@ -3984,6 +4019,11 @@ const CONFIG = {
         flakes.push({ el, x, cx: x, y: 425 - Math.random() * 6, vy: isReduced() ? 0.6 : 0.09 + Math.random() * 0.07, sway: Math.random() * 6.3, floor: 484 + Math.random() * 4 });
       }
       if (!raf) raf = requestAnimationFrame(step);
+      if (full) {
+        pop('say', 290, 444, FULL_LINES[Math.floor(Math.random() * FULL_LINES.length)]);
+        roomSay('The fish are full. They ignore the food for now.');
+        return;
+      }
       fishes.forEach((wrap, i) => { if (!wrap._busy) setTimeout(() => chase(wrap, 0), 450 + i * 380); });
       roomSay('You sprinkled some food. The fish swim up to eat it.');
     }
