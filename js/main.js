@@ -4242,7 +4242,7 @@ const CONFIG = {
   })();
 
   // =========================================================================
-  // The dog peeking over the desk: click (or Enter / Space) for pats and hearts
+  // Potchi, the dog: peeks over the desk now and then; click (or Enter / Space) for pats and hearts
   // =========================================================================
   (function () {
     const dog = $('#dog');
@@ -4250,8 +4250,33 @@ const CONFIG = {
     if (!dog || !hearts) return;
     const NS = 'http://www.w3.org/2000/svg';
     let timer = null;
+    // peek up every so often, stay a little while, then duck back down behind the desk
+    let upUntil = 0, peekTimer = null;
+    const setUp = (up) => {
+      room.classList.toggle('potchi-up', up);
+      dog.setAttribute('tabindex', up ? '0' : '-1');
+      dog.setAttribute('aria-hidden', String(!up));
+    };
+    const scheduleNext = (ms) => { clearTimeout(peekTimer); peekTimer = setTimeout(peek, ms); };
+    function duck() {
+      if (Date.now() < upUntil) { scheduleNext(upUntil - Date.now()); return; }
+      if (dog.contains(document.activeElement)) document.activeElement.blur();
+      setUp(false);
+      scheduleNext(25000 + Math.random() * 30000);
+    }
+    function peek() {
+      // only when someone is looking at the room
+      if (document.hidden || !osRoot.hidden) { scheduleNext(8000); return; }
+      setUp(true);
+      upUntil = Date.now() + 9000;
+      clearTimeout(peekTimer);
+      peekTimer = setTimeout(duck, 9000);
+    }
+    scheduleNext(6000 + Math.random() * 6000);
     const pat = (e) => {
       e.preventDefault();
+      if (!room.classList.contains('potchi-up')) return;
+      upUntil = Math.max(upUntil, Date.now() + 5000); // pats make Potchi stay a bit longer
       dog.classList.remove('patted'); void dog.getBoundingClientRect();
       dog.classList.add('patted');
       clearTimeout(timer);
