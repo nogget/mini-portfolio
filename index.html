@@ -19,8 +19,8 @@
     <svg id="scene" class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="false" role="group" aria-label="A late-90s bedroom at night with a beige computer on the desk">
       <defs>
         <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1a1426"/>
-          <stop offset="1" stop-color="#2a1e33"/>
+          <stop offset="0" stop-color="#151a33"/>
+          <stop offset="1" stop-color="#232947"/>
         </linearGradient>
         <pattern id="p-stripes" width="40" height="40" patternUnits="userSpaceOnUse">
           <rect width="40" height="40" fill="none"/>
@@ -51,15 +51,15 @@
           <stop class="glow-stop" offset="1" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="g-lava" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#8cff6a" stop-opacity="0.26"/>
-          <stop offset="0.25" stop-color="#6aff8a" stop-opacity="0.14"/>
-          <stop offset="0.5" stop-color="#4fe08f" stop-opacity="0.05"/>
-          <stop offset="0.8" stop-color="#4fe08f" stop-opacity="0.012"/>
+          <stop offset="0" stop-color="#ff8c78" stop-opacity="0.26"/>
+          <stop offset="0.25" stop-color="#ff7a86" stop-opacity="0.14"/>
+          <stop offset="0.5" stop-color="#ff6f8f" stop-opacity="0.05"/>
+          <stop offset="0.8" stop-color="#ff6f8f" stop-opacity="0.012"/>
           <stop offset="1" stop-color="#ff6f8f" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="g-lava-liquid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2f74ff"/>
-          <stop offset="1" stop-color="#0d2a9a"/>
+          <stop offset="0" stop-color="#ff4f8b"/>
+          <stop offset="1" stop-color="#b8226a"/>
         </linearGradient>
         <linearGradient id="g-can-shine" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
@@ -220,32 +220,16 @@
         </linearGradient>
         <clipPath id="clip-caustic"><ellipse cx="290" cy="384" rx="150" ry="36"/></clipPath>
         <filter id="f-caustic" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
-        <radialGradient id="g-disco-dome" cx="0.4" cy="0.35" r="0.7">
-          <stop offset="0" stop-color="#3a3a44"/><stop offset="0.7" stop-color="#16161c"/><stop offset="1" stop-color="#07070a"/>
-        </radialGradient>
-        <radialGradient id="g-disco-shine" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0.7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/>
-        </radialGradient>
-        <linearGradient id="g-glitter" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#5a8cff"/><stop offset="1" stop-color="#1238c8"/>
-        </linearGradient>
-        <radialGradient id="g-lt-amber" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#ffb35a" stop-opacity="0.3"/><stop offset="0.5" stop-color="#ff7ab0" stop-opacity="0.1"/><stop offset="1" stop-color="#ff7ab0" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="g-lt-blue" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#4f8cff" stop-opacity="0.32"/><stop offset="0.5" stop-color="#3b6bff" stop-opacity="0.1"/><stop offset="1" stop-color="#3b6bff" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="f-spot" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
         <radialGradient id="g-lt-pink" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#9cff7a" stop-opacity="0.32"/>
-          <stop offset="0.3" stop-color="#7aff8a" stop-opacity="0.16"/>
-          <stop offset="0.6" stop-color="#5fe08e" stop-opacity="0.05"/>
-          <stop offset="1" stop-color="#5fe08e" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ff9a80" stop-opacity="0.34"/>
+          <stop offset="0.3" stop-color="#ff8a86" stop-opacity="0.17"/>
+          <stop offset="0.6" stop-color="#ff7a8e" stop-opacity="0.05"/>
+          <stop offset="1" stop-color="#ff7a8e" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="g-lava-bloom" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#c8ff8a" stop-opacity="0.32"/>
-          <stop offset="0.5" stop-color="#6aff8a" stop-opacity="0.1"/>
-          <stop offset="1" stop-color="#6aff8a" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ffb08a" stop-opacity="0.32"/>
+          <stop offset="0.5" stop-color="#ff7a90" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#ff7a90" stop-opacity="0"/>
         </radialGradient>
         <!-- ===== CDs: drawn flat (radius 34) and laid onto the desk with scale(1 0.5) ===== -->
         <radialGradient id="g-cd-silver" cx="0.5" cy="0.5" r="0.5">
@@ -433,38 +417,6 @@
           <rect x="1030" y="60" width="480" height="12" rx="6" fill="#8a7a5c"/>
           <rect x="1030" y="60" width="480" height="4" rx="2" fill="#fff" opacity="0.18"/>
           <rect x="1030" y="70" width="480" height="5" fill="#000" opacity="0.3" filter="url(#f-soft-sm)"/>
-        </g>
-
-        <!-- 2000s wall collage (original art, made-up bands): a checkered strip, a black tour
-             poster half-covered by sticky notes, and a loud orange gig poster by the window -->
-        <g id="wall-collage" filter="url(#f-paper)">
-          <g transform="rotate(1.5 50 300)">
-            <rect x="22" y="80" width="52" height="426" fill="#ffd23b"/>
-            <g fill="#141018"><rect x="37" y="84" width="11" height="11"/><rect x="59" y="84" width="11" height="11"/><rect x="26" y="95" width="11" height="11"/><rect x="48" y="95" width="11" height="11"/><rect x="37" y="106" width="11" height="11"/><rect x="59" y="106" width="11" height="11"/><rect x="26" y="117" width="11" height="11"/><rect x="48" y="117" width="11" height="11"/><rect x="37" y="128" width="11" height="11"/><rect x="59" y="128" width="11" height="11"/><rect x="26" y="139" width="11" height="11"/><rect x="48" y="139" width="11" height="11"/><rect x="37" y="150" width="11" height="11"/><rect x="59" y="150" width="11" height="11"/><rect x="26" y="161" width="11" height="11"/><rect x="48" y="161" width="11" height="11"/><rect x="37" y="172" width="11" height="11"/><rect x="59" y="172" width="11" height="11"/><rect x="26" y="183" width="11" height="11"/><rect x="48" y="183" width="11" height="11"/><rect x="37" y="194" width="11" height="11"/><rect x="59" y="194" width="11" height="11"/><rect x="26" y="205" width="11" height="11"/><rect x="48" y="205" width="11" height="11"/><rect x="37" y="216" width="11" height="11"/><rect x="59" y="216" width="11" height="11"/><rect x="26" y="227" width="11" height="11"/><rect x="48" y="227" width="11" height="11"/><rect x="37" y="238" width="11" height="11"/><rect x="59" y="238" width="11" height="11"/><rect x="26" y="249" width="11" height="11"/><rect x="48" y="249" width="11" height="11"/><rect x="37" y="260" width="11" height="11"/><rect x="59" y="260" width="11" height="11"/><rect x="26" y="271" width="11" height="11"/><rect x="48" y="271" width="11" height="11"/><rect x="37" y="282" width="11" height="11"/><rect x="59" y="282" width="11" height="11"/><rect x="26" y="293" width="11" height="11"/><rect x="48" y="293" width="11" height="11"/><rect x="37" y="304" width="11" height="11"/><rect x="59" y="304" width="11" height="11"/><rect x="26" y="315" width="11" height="11"/><rect x="48" y="315" width="11" height="11"/><rect x="37" y="326" width="11" height="11"/><rect x="59" y="326" width="11" height="11"/><rect x="26" y="337" width="11" height="11"/><rect x="48" y="337" width="11" height="11"/><rect x="37" y="348" width="11" height="11"/><rect x="59" y="348" width="11" height="11"/><rect x="26" y="359" width="11" height="11"/><rect x="48" y="359" width="11" height="11"/><rect x="37" y="370" width="11" height="11"/><rect x="59" y="370" width="11" height="11"/><rect x="26" y="381" width="11" height="11"/><rect x="48" y="381" width="11" height="11"/><rect x="37" y="392" width="11" height="11"/><rect x="59" y="392" width="11" height="11"/><rect x="26" y="403" width="11" height="11"/><rect x="48" y="403" width="11" height="11"/><rect x="37" y="414" width="11" height="11"/><rect x="59" y="414" width="11" height="11"/><rect x="26" y="425" width="11" height="11"/><rect x="48" y="425" width="11" height="11"/><rect x="37" y="436" width="11" height="11"/><rect x="59" y="436" width="11" height="11"/><rect x="26" y="447" width="11" height="11"/><rect x="48" y="447" width="11" height="11"/><rect x="37" y="458" width="11" height="11"/><rect x="59" y="458" width="11" height="11"/><rect x="26" y="469" width="11" height="11"/><rect x="48" y="469" width="11" height="11"/><rect x="37" y="480" width="11" height="11"/><rect x="59" y="480" width="11" height="11"/><rect x="26" y="491" width="11" height="11"/><rect x="48" y="491" width="11" height="11"/></g>
-            <rect x="22" y="80" width="52" height="426" fill="none" stroke="#e8e1cf" stroke-width="3"/>
-          </g>
-          <g id="poster-tour" transform="translate(0 16) rotate(1.2 760 150)">
-            <rect x="540" y="62" width="440" height="198" fill="#111015"/>
-            <rect x="540" y="62" width="440" height="198" fill="none" stroke="#d9d2c0" stroke-width="5"/>
-            <g fill="#2a2730"><circle cx="556" cy="226" r="8"/><rect x="546" y="232" width="20" height="30" rx="7"/><circle cx="578" cy="220" r="8"/><rect x="568" y="226" width="20" height="30" rx="7"/><circle cx="600" cy="226" r="8"/><rect x="590" y="232" width="20" height="30" rx="7"/><circle cx="613" cy="220" r="8"/><rect x="603" y="226" width="20" height="30" rx="7"/><circle cx="635" cy="226" r="8"/><rect x="625" y="232" width="20" height="30" rx="7"/><circle cx="657" cy="220" r="8"/><rect x="647" y="226" width="20" height="30" rx="7"/><circle cx="670" cy="226" r="8"/><rect x="660" y="232" width="20" height="30" rx="7"/><circle cx="692" cy="220" r="8"/><rect x="682" y="226" width="20" height="30" rx="7"/><circle cx="714" cy="226" r="8"/><rect x="704" y="232" width="20" height="30" rx="7"/><circle cx="727" cy="220" r="8"/><rect x="717" y="226" width="20" height="30" rx="7"/><circle cx="749" cy="226" r="8"/><rect x="739" y="232" width="20" height="30" rx="7"/><circle cx="771" cy="220" r="8"/><rect x="761" y="226" width="20" height="30" rx="7"/><circle cx="784" cy="226" r="8"/><rect x="774" y="232" width="20" height="30" rx="7"/><circle cx="806" cy="220" r="8"/><rect x="796" y="226" width="20" height="30" rx="7"/><circle cx="828" cy="226" r="8"/><rect x="818" y="232" width="20" height="30" rx="7"/><circle cx="841" cy="220" r="8"/><rect x="831" y="226" width="20" height="30" rx="7"/><circle cx="863" cy="226" r="8"/><rect x="853" y="232" width="20" height="30" rx="7"/><circle cx="885" cy="220" r="8"/><rect x="875" y="226" width="20" height="30" rx="7"/><circle cx="898" cy="226" r="8"/><rect x="888" y="232" width="20" height="30" rx="7"/><circle cx="920" cy="220" r="8"/><rect x="910" y="226" width="20" height="30" rx="7"/><circle cx="942" cy="226" r="8"/><rect x="932" y="232" width="20" height="30" rx="7"/><circle cx="955" cy="220" r="8"/><rect x="945" y="226" width="20" height="30" rx="7"/></g>
-            <g fill="#f4efe2" opacity="0.08"><circle cx="760" cy="118" r="110"/></g>
-            <text x="760" y="114" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#f4efe2" letter-spacing="3" transform="rotate(-2 760 114)">STATIC HEARTS</text>
-            <text x="760" y="140" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#ff4f6a" letter-spacing="5">THE NIGHT DRIVE TOUR · 2002</text>
-            <text x="760" y="160" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#9b95a6" letter-spacing="3">ALL AGES · DOORS 7PM · NO REFUNDS</text>
-          </g>
-          <g id="poster-gig" transform="translate(1468 494) rotate(3) scale(0.6) translate(-1386 -86)">
-            <rect x="1386" y="86" width="196" height="310" fill="#ff5a1f"/>
-            <rect x="1386" y="86" width="196" height="310" fill="url(#p-stripes)"/>
-            <path d="M1484 150 c-14 -22 -50 -14 -46 14 c3 22 34 38 46 52 c12 -14 43 -30 46 -52 c4 -28 -32 -36 -46 -14z" fill="#141018"/>
-            <path d="M1438 160 c-22 -8 -40 4 -44 20 c14 -6 24 -4 32 2 c-12 2 -20 10 -22 20 c12 -6 22 -6 32 -2z M1530 160 c22 -8 40 4 44 20 c-14 -6 -24 -4 -32 2 c12 2 20 10 22 20 c-12 -6 -22 -6 -32 -2z" fill="#141018"/>
-            <path d="M1490 162 l-12 22 h10 l-8 20 l20 -28 h-10 l8 -14z" fill="#ffd23b"/>
-            <text x="1484" y="262" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="34" fill="#141018" letter-spacing="1">NEON</text>
-            <text x="1484" y="298" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="34" fill="#141018" letter-spacing="1">RECESS</text>
-            <text x="1484" y="322" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#fff4d6" letter-spacing="2">LIVE · FRI · $8 AT THE DOOR</text>
-            <text x="1484" y="352" text-anchor="middle" font-family="'Comic Sans MS', 'Segoe Print', cursive" font-size="12" fill="#141018">w/ the paper satellites</text>
-            <g fill="#141018"><rect x="1400.6" y="372" width="10.6" height="10"/><rect x="1421.8" y="372" width="10.6" height="10"/><rect x="1443" y="372" width="10.6" height="10"/><rect x="1464.2" y="372" width="10.6" height="10"/><rect x="1485.4" y="372" width="10.6" height="10"/><rect x="1506.6" y="372" width="10.6" height="10"/><rect x="1527.8" y="372" width="10.6" height="10"/><rect x="1549" y="372" width="10.6" height="10"/><rect x="1570.2" y="372" width="10.6" height="10"/><rect x="1390" y="382" width="10.6" height="10"/><rect x="1411.2" y="382" width="10.6" height="10"/><rect x="1432.4" y="382" width="10.6" height="10"/><rect x="1453.6" y="382" width="10.6" height="10"/><rect x="1474.8" y="382" width="10.6" height="10"/><rect x="1496" y="382" width="10.6" height="10"/><rect x="1517.2" y="382" width="10.6" height="10"/><rect x="1538.4" y="382" width="10.6" height="10"/><rect x="1559.6" y="382" width="10.6" height="10"/></g>
-            <rect x="1386" y="86" width="196" height="310" fill="none" stroke="#e8e1cf" stroke-width="5"/>
-          </g>
         </g>
 
         <!-- poster 1: pixel star (original art) -->
@@ -742,49 +694,7 @@
         </g>
 
 
-        <!-- party lights on the left of the desk: stacked light-up blocks, a disco dome that throws
-             colored spots around the room (click it to switch it off), and a blue glitter lamp -->
-        <g fill="#02030a" filter="url(#f-soft-sm)">
-          <ellipse cx="129" cy="720" rx="44" ry="6" opacity="0.6"/>
-          <ellipse cx="270" cy="720" rx="66" ry="7" opacity="0.6"/>
-          <ellipse cx="402" cy="720" rx="26" ry="5" opacity="0.6"/>
-        </g>
-        <g id="block-lamp" class="party-lt">
-          <ellipse cx="140" cy="610" rx="70" ry="110" fill="url(#g-lt-amber)" class="blk-glow"/>
-          <g class="blk"><rect x="97" y="697" width="20" height="20" rx="2.5" fill="#b04cff"/><rect x="100" y="700" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="119" y="697" width="20" height="20" rx="2.5" fill="#b04cff"/><rect x="122" y="700" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="141" y="697" width="20" height="20" rx="2.5" fill="#2fe0ff"/><rect x="144" y="700" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="97" y="675" width="20" height="20" rx="2.5" fill="#ff4f9a"/><rect x="100" y="678" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="119" y="675" width="20" height="20" rx="2.5" fill="#3bff6a"/><rect x="122" y="678" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="141" y="675" width="20" height="20" rx="2.5" fill="#2fe0ff"/><rect x="144" y="678" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="119" y="653" width="20" height="20" rx="2.5" fill="#3bff6a"/><rect x="122" y="656" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="141" y="653" width="20" height="20" rx="2.5" fill="#2fe0ff"/><rect x="144" y="656" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="119" y="631" width="20" height="20" rx="2.5" fill="#ffb12e"/><rect x="122" y="634" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="141" y="631" width="20" height="20" rx="2.5" fill="#ffb12e"/><rect x="144" y="634" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g><g class="blk"><rect x="119" y="609" width="20" height="20" rx="2.5" fill="#ffe23b"/><rect x="122" y="612" width="14" height="14" rx="1.5" fill="#fff" opacity="0.35"/></g>
-        </g>
-        <g id="disco" class="room-hot" role="button" tabindex="0" aria-pressed="true" aria-label="Disco light: switch it on or off">
-          <path d="M222 690 h96 l12 26 h-120 z" fill="#2b2b33"/>
-          <path d="M222 690 h96 l3 6 h-102 z" fill="#4a4a55"/>
-          <rect x="246" y="700" width="10" height="6" rx="1" fill="#16161b"/><circle cx="294" cy="703" r="2.4" class="disco-led" fill="#3bff6a"/>
-          <circle cx="270" cy="630" r="60" fill="url(#g-disco-dome)"/>
-          <g class="disco-dots"><ellipse class="dd d0" cx="216.4" cy="654.4" rx="2" ry="6.8" fill="#7a5cff"/><ellipse class="dd d1" cx="223.3" cy="654.4" rx="4.2" ry="6.8" fill="#3bff6a"/><ellipse class="dd d2" cx="235.5" cy="654.4" rx="5.9" ry="6.8" fill="#ff9a2e"/><ellipse class="dd d3" cx="251.7" cy="654.4" rx="7" ry="6.8" fill="#ff3b3b"/><ellipse class="dd d0" cx="270" cy="654.4" rx="7.4" ry="6.8" fill="#3bb4ff"/><ellipse class="dd d1" cx="288.3" cy="654.4" rx="7" ry="6.8" fill="#a8ff3b"/><ellipse class="dd d2" cx="304.5" cy="654.4" rx="5.9" ry="6.8" fill="#ffd23b"/><ellipse class="dd d3" cx="316.7" cy="654.4" rx="4.2" ry="6.8" fill="#ff4fd8"/><ellipse class="dd d0" cx="323.6" cy="654.4" rx="2" ry="6.8" fill="#7a5cff"/><ellipse class="dd d1" cx="211.5" cy="635.2" rx="2" ry="7.4" fill="#3bb4ff"/><ellipse class="dd d2" cx="219" cy="635.2" rx="4.2" ry="7.4" fill="#a8ff3b"/><ellipse class="dd d3" cx="232.4" cy="635.2" rx="5.9" ry="7.4" fill="#ffd23b"/><ellipse class="dd d0" cx="250" cy="635.2" rx="7" ry="7.4" fill="#ff4fd8"/><ellipse class="dd d1" cx="270" cy="635.2" rx="7.4" ry="7.4" fill="#7a5cff"/><ellipse class="dd d2" cx="290" cy="635.2" rx="7" ry="7.4" fill="#3bff6a"/><ellipse class="dd d3" cx="307.6" cy="635.2" rx="5.9" ry="7.4" fill="#ff9a2e"/><ellipse class="dd d0" cx="321" cy="635.2" rx="4.2" ry="7.4" fill="#ff3b3b"/><ellipse class="dd d1" cx="328.5" cy="635.2" rx="2" ry="7.4" fill="#3bb4ff"/><ellipse class="dd d2" cx="213.1" cy="615.5" rx="2" ry="7.2" fill="#7a5cff"/><ellipse class="dd d3" cx="220.4" cy="615.5" rx="4.2" ry="7.2" fill="#3bff6a"/><ellipse class="dd d0" cx="233.4" cy="615.5" rx="5.9" ry="7.2" fill="#ff9a2e"/><ellipse class="dd d1" cx="250.6" cy="615.5" rx="7" ry="7.2" fill="#ff3b3b"/><ellipse class="dd d2" cx="270" cy="615.5" rx="7.4" ry="7.2" fill="#3bb4ff"/><ellipse class="dd d3" cx="289.4" cy="615.5" rx="7" ry="7.2" fill="#a8ff3b"/><ellipse class="dd d0" cx="306.6" cy="615.5" rx="5.9" ry="7.2" fill="#ffd23b"/><ellipse class="dd d1" cx="319.6" cy="615.5" rx="4.2" ry="7.2" fill="#ff4fd8"/><ellipse class="dd d2" cx="326.9" cy="615.5" rx="2" ry="7.2" fill="#7a5cff"/><ellipse class="dd d3" cx="220.8" cy="597.3" rx="2" ry="6.3" fill="#3bb4ff"/><ellipse class="dd d0" cx="227.1" cy="597.3" rx="4.2" ry="6.3" fill="#a8ff3b"/><ellipse class="dd d1" cx="238.3" cy="597.3" rx="5.9" ry="6.3" fill="#ffd23b"/><ellipse class="dd d2" cx="253.2" cy="597.3" rx="7" ry="6.3" fill="#ff4fd8"/><ellipse class="dd d3" cx="270" cy="597.3" rx="7.4" ry="6.3" fill="#7a5cff"/><ellipse class="dd d0" cx="286.8" cy="597.3" rx="7" ry="6.3" fill="#3bff6a"/><ellipse class="dd d1" cx="301.7" cy="597.3" rx="5.9" ry="6.3" fill="#ff9a2e"/><ellipse class="dd d2" cx="312.9" cy="597.3" rx="4.2" ry="6.3" fill="#ff3b3b"/><ellipse class="dd d3" cx="319.2" cy="597.3" rx="2" ry="6.3" fill="#3bb4ff"/><ellipse class="dd d0" cx="233.9" cy="582.7" rx="2" ry="4.8" fill="#7a5cff"/><ellipse class="dd d1" cx="238.5" cy="582.7" rx="4.2" ry="4.8" fill="#3bff6a"/><ellipse class="dd d2" cx="246.8" cy="582.7" rx="5.9" ry="4.8" fill="#ff9a2e"/><ellipse class="dd d3" cx="257.7" cy="582.7" rx="7" ry="4.8" fill="#ff3b3b"/><ellipse class="dd d0" cx="270" cy="582.7" rx="7.4" ry="4.8" fill="#3bb4ff"/><ellipse class="dd d1" cx="282.3" cy="582.7" rx="7" ry="4.8" fill="#a8ff3b"/><ellipse class="dd d2" cx="293.2" cy="582.7" rx="5.9" ry="4.8" fill="#ffd23b"/><ellipse class="dd d3" cx="301.5" cy="582.7" rx="4.2" ry="4.8" fill="#ff4fd8"/><ellipse class="dd d0" cx="306.1" cy="582.7" rx="2" ry="4.8" fill="#7a5cff"/></g>
-          <circle cx="270" cy="630" r="60" fill="url(#g-disco-shine)"/>
-          <ellipse cx="248" cy="600" rx="16" ry="9" fill="#fff" opacity="0.28" transform="rotate(-30 248 600)"/>
-          <ellipse cx="270" cy="686" rx="54" ry="6" fill="#1c1c22"/>
-        </g>
-        <g id="glitter-lamp">
-          <clipPath id="clip-glitter"><path d="M388 680 L394 590 Q402 576 410 590 L416 680 z"/></clipPath>
-          <path d="M392 590 Q402 548 412 590 z" fill="#c9ccd6"/>
-          <path d="M388 680 L394 590 Q402 576 410 590 L416 680 z" fill="#1b4dff"/>
-          <g clip-path="url(#clip-glitter)">
-            <rect x="380" y="576" width="44" height="106" fill="url(#g-glitter)"/>
-            <g class="glitter" fill="#d8f2ff">
-              <circle cx="396" cy="600" r="1.1"/><circle cx="405" cy="612" r="0.9"/><circle cx="399" cy="628" r="1.2"/><circle cx="409" cy="640" r="0.9"/>
-              <circle cx="394" cy="652" r="1"/><circle cx="403" cy="664" r="1.3"/><circle cx="410" cy="672" r="0.9"/><circle cx="397" cy="676" r="1"/>
-            </g>
-            <g class="glitter g2" fill="#ffffff">
-              <circle cx="401" cy="606" r="0.9"/><circle cx="395" cy="620" r="1"/><circle cx="407" cy="626" r="1.1"/><circle cx="400" cy="646" r="0.9"/>
-              <circle cx="408" cy="658" r="1"/><circle cx="392" cy="668" r="1.1"/>
-            </g>
-            <path d="M396 592 L391 678" stroke="#fff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <path d="M386 680 h32 l8 38 h-48 z" fill="#c9ccd6"/>
-          <path d="M386 680 h32 l1 4 h-34 z" fill="#eef0f6"/>
-          <path d="M408 680 l8 38 h-6 l-6 -38z" fill="#8c90a0" opacity="0.7"/>
-        </g>
-
-        <!-- lava lamp: a soft green glow, much dimmer than the monitor -->
+        <!-- lava lamp: a soft pink glow, much dimmer than the monitor -->
         <g transform="translate(1066 0)">
         <!-- warm light on the wall behind, strongest right behind the glass -->
         <ellipse class="lava-glow" cx="330" cy="560" rx="175" ry="200" fill="url(#g-lava)"/>
@@ -794,10 +704,10 @@
           <path d="M310 446 h40 l6 26 h-52 z" fill="#3c3f52"/>
           <rect x="306" y="440" width="48" height="8" rx="3" fill="#575b72"/>
           <!-- glass and liquid -->
-          <path d="M306 470 L354 470 L376 640 L284 640 z" fill="#3f7aff" opacity="0.55"/>
+          <path d="M306 470 L354 470 L376 640 L284 640 z" fill="#ff7aa8" opacity="0.55"/>
           <g clip-path="url(#clip-lava)">
             <rect x="280" y="470" width="100" height="170" fill="url(#g-lava-liquid)"/>
-            <g class="lava-blobs" fill="#9dff3a">
+            <g class="lava-blobs" fill="#ffd36b">
               <ellipse class="blob b1" cx="322" cy="610" rx="18" ry="22"/>
               <ellipse class="blob b2" cx="342" cy="560" rx="12" ry="16"/>
               <ellipse class="blob b3" cx="326" cy="510" rx="9" ry="12"/>
@@ -1593,14 +1503,6 @@
         <path d="M377 396 c18 6 26 24 30 40" fill="none" stroke="#7fe6ff" stroke-opacity="0.35" stroke-width="3" filter="url(#f-soft-sm)"/>
         <ellipse cx="290" cy="506" rx="150" ry="8" fill="#5fe0ff" opacity="0.09" filter="url(#f-soft-sm)"/>
 
-        <!-- disco dome: colored spots sweeping slowly across the wall and ceiling -->
-        <g class="disco-lt" transform="translate(270 630)">
-          <g class="disco-spots" filter="url(#f-spot)"><circle cx="-168.3" cy="-20.1" r="12" fill="#ff3b3b" class="ds s0"/><circle cx="-244.3" cy="-75.6" r="16" fill="#ffd23b" class="ds s1"/><circle cx="-301.9" cy="-166.7" r="20" fill="#3bff6a" class="ds s2"/><circle cx="-300.1" cy="-273.5" r="24" fill="#3bb4ff" class="ds s0"/><circle cx="-113.3" cy="-160.3" r="12" fill="#ff4fd8" class="ds s1"/><circle cx="-102" cy="-266.8" r="16" fill="#ff9a2e" class="ds s2"/><circle cx="-49.1" cy="-397.3" r="20" fill="#a8ff3b" class="ds s0"/><circle cx="34.1" cy="-236.2" r="24" fill="#7a5cff" class="ds s1"/><circle cx="136.8" cy="-319.5" r="12" fill="#ff3b3b" class="ds s2"/><circle cx="103.5" cy="-135.4" r="16" fill="#ffd23b" class="ds s0"/><circle cx="212.1" cy="-180.3" r="20" fill="#3bff6a" class="ds s1"/><circle cx="-415.7" cy="-204" r="24" fill="#3bb4ff" class="ds s2"/><circle cx="-219.8" cy="-400.6" r="12" fill="#ff4fd8" class="ds s0"/><circle cx="18.8" cy="-458.7" r="16" fill="#ff9a2e" class="ds s1"/><circle cx="234.7" cy="-375.3" r="20" fill="#a8ff3b" class="ds s2"/><circle cx="-369.4" cy="-401.9" r="24" fill="#7a5cff" class="ds s0"/><circle cx="-72.9" cy="-351.6" r="12" fill="#ff3b3b" class="ds s1"/></g>
-        </g>
-        <!-- glitter lamp and light blocks: a blue and an amber wash on the wall behind them -->
-        <ellipse class="party-glow" cx="402" cy="620" rx="70" ry="120" fill="url(#g-lt-blue)"/>
-        <ellipse class="party-glow" cx="140" cy="640" rx="120" ry="140" fill="url(#g-lt-amber)"/>
-
         <!-- window: cold moonlight falling into the room -->
         <path class="lt-moon" d="M1090 460 L1450 460 L1560 1000 L860 1000 Z" fill="url(#g-moon-beam)" filter="url(#f-soft)"/>
         <!-- daytime: a warm sunbeam through the window, with the window bars' shadows across it -->
@@ -1616,7 +1518,7 @@
         <rect class="glow crt-lt" x="1100" y="798" width="16" height="48" rx="8" fill="url(#g-edge-l)"/>
         <ellipse class="glow crt-lt" cx="800" cy="840" rx="380" ry="80" fill="url(#g-glow)" opacity="0.6"/>
         <path class="glow crt-lt" d="M540 588 L546 588 L546 720 L540 720 Z" fill="url(#g-edge-r)"/>
-        <!-- lava lamp: green light on the curtain hem, the desk around its base and the CDs -->
+        <!-- lava lamp: warm pink on the curtain hem, the desk around its base and the CDs -->
         <!-- lava lamp: the glass glows, and the light falls off softly onto the desk around the base,
              a faint reflection in the varnish, the jewel case nearby and the curtain hem above -->
         <ellipse class="lava-glow" cx="1396" cy="556" rx="62" ry="106" fill="url(#g-lava-bloom)"/>
@@ -1624,14 +1526,6 @@
         <ellipse class="lava-glow" cx="1396" cy="772" rx="26" ry="46" fill="url(#g-lt-pink)" opacity="0.45"/>
         <ellipse class="lava-glow" cx="1300" cy="800" rx="110" ry="60" fill="url(#g-lt-pink)" opacity="0.4"/>
         <ellipse class="lava-glow" cx="1425" cy="472" rx="70" ry="38" fill="url(#g-lt-pink)" opacity="0.4"/>
-        <!-- party lights on the desk -->
-        <ellipse class="party-glow" cx="402" cy="726" rx="90" ry="22" fill="url(#g-lt-blue)"/>
-        <ellipse class="party-glow" cx="135" cy="726" rx="110" ry="24" fill="url(#g-lt-amber)"/>
-        <g class="disco-lt">
-          <ellipse class="ds s0" cx="230" cy="732" rx="40" ry="8" fill="#ff4fd8" opacity="0.35" filter="url(#f-spot)"/>
-          <ellipse class="ds s1" cx="318" cy="736" rx="44" ry="8" fill="#3bff6a" opacity="0.3" filter="url(#f-spot)"/>
-          <ellipse class="ds s2" cx="270" cy="748" rx="50" ry="9" fill="#ffd23b" opacity="0.25" filter="url(#f-spot)"/>
-        </g>
         <!-- moonlight catching the edges that face the window -->
         <g stroke="#a9c8ff" fill="none" stroke-linecap="round" filter="url(#f-soft-sm)" class="lt-moon">
           <path d="M1372 472 L1351 638" stroke-opacity="0.35" stroke-width="4"/>

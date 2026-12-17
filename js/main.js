@@ -214,9 +214,6 @@ const CONFIG = {
     fwd: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#3ba53b"/><path d="M21 14l10 10-10 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     room: '<svg viewBox="0 0 48 48"><path d="M8 22L24 9l16 13v18H8z" fill="#f2c94c" stroke="#9a6b1a" stroke-width="2"/><rect x="20" y="28" width="8" height="12" fill="#9a6b1a"/></svg>',
     warn: '<svg viewBox="0 0 48 48"><path d="M24 5l21 37H3z" fill="#ffd22e" stroke="#9a7a00" stroke-width="2"/><path d="M24 17v12" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.5"/></svg>',
-    info98: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M16 2C8 2 3 6.5 3 12.5c0 4 2.3 7.3 6 9.2L7 29l7.3-5.2c.6.1 1.1.1 1.7.1 8 0 13-4.5 13-11.4S24 2 16 2z" fill="#fff" stroke="#000" stroke-width="1"/><rect x="14" y="6" width="4" height="3" fill="#00f"/><path d="M12 11h6v8h2v2h-8v-2h2v-6h-2z" fill="#00f"/></svg>',
-    warn98: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M16 2L30.5 29H1.5z" fill="#ff0" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/><path d="M17 4.5L30 28.5H18" fill="none" stroke="#808080" stroke-width="1"/><rect x="14" y="10" width="4" height="10" fill="#000"/><rect x="14" y="22" width="4" height="4" fill="#000"/></svg>',
-    error98: '<svg viewBox="0 0 32 32"><circle cx="17" cy="17" r="13" fill="#808080"/><circle cx="15.5" cy="15.5" r="13" fill="#f00" stroke="#800000" stroke-width="1"/><path d="M10 10l11 11M21 10L10 21" stroke="#fff" stroke-width="3.2"/></svg>',
     info: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#2f6fe0"/><circle cx="24" cy="14" r="3" fill="#fff"/><path d="M24 21v15" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
     start: '<svg viewBox="0 0 48 48"><path d="M24 4l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#ffd36b" stroke="#fff" stroke-width="2"/></svg>',
     error: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#e2341d" stroke="#8a1a0c" stroke-width="2"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
@@ -691,7 +688,7 @@ const CONFIG = {
 
   const Settings = (function () {
     const KEY = 'nogget-settings';
-    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night', winStyle: 'classic' };
+    const DEFAULTS = { wallpaper: 'hills', crt: true, ambience: true, clock24: false, trails: false, tod: 'night' };
     // Only settings the visitor actually changed are saved, so new defaults reach
     // everyone. Version 1 saved every value; its 'tod' was never a real choice.
     let saved = {};
@@ -704,7 +701,6 @@ const CONFIG = {
       const r = document.documentElement;
       r.classList.toggle('fx-no-crt', !data.crt);
       r.classList.toggle('fx-no-ambience', !data.ambience);
-      r.classList.toggle('win-classic', data.winStyle !== 'xp');
       Trails.set(!!data.trails);
     }
     function set(patch) {
@@ -1434,9 +1430,9 @@ const CONFIG = {
         cascade = (cascade + 1) % 7;
 
         const titleIcon = icon(opts.icon || 'notepad'); titleIcon.setAttribute('class', 't-icon');
-        const btnMin = h('button', { type: 'button', 'aria-label': 'Minimize', html: '<svg viewBox="0 0 12 12"><rect x="2" y="8" width="6" height="2" fill="currentColor"/></svg>' });
-        const btnMax = h('button', { type: 'button', 'aria-label': 'Maximize', html: '<svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="1.5" width="9" height="2.5" fill="currentColor"/></svg>' });
-        const btnClose = h('button', { type: 'button', class: 'close', 'aria-label': 'Close', html: '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2"/></svg>' });
+        const btnMin = h('button', { type: 'button', 'aria-label': 'Minimize', html: '<svg viewBox="0 0 12 12"><rect x="2" y="8" width="6" height="2" fill="#fff"/></svg>' });
+        const btnMax = h('button', { type: 'button', 'aria-label': 'Maximize', html: '<svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="1.5" y="1.5" width="9" height="2.5" fill="#fff"/></svg>' });
+        const btnClose = h('button', { type: 'button', class: 'close', 'aria-label': 'Close', html: '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2"/></svg>' });
         const titlebar = h('div', { class: 'titlebar' }, titleIcon, h('span', { class: 't-title' }, opts.title), btnMin, btnMax, btnClose);
         const body = h('div', { class: 'win-body' });
         const grip = h('div', { class: 'resize-grip', 'aria-hidden': 'true' });
@@ -2480,25 +2476,22 @@ const CONFIG = {
           const trails = check('trails', 'Mouse pointer trails', 'The classic one. You know you want it.');
           const tod = h('select', { class: 'cz-select', 'aria-label': 'Room lighting' }, ...[['night', 'Night'], ['auto', 'Automatic (your local time)'], ['day', 'Day'], ['dusk', 'Dusk']].map(([v, l]) => h('option', { value: v }, l)));
           tod.value = cur.tod || 'night';
-          const ws = h('select', { class: 'cz-select', 'aria-label': 'Windows style' }, h('option', { value: 'classic' }, 'Classic (Windows 95/98)'), h('option', { value: 'xp' }, 'XP'));
-          ws.value = cur.winStyle === 'xp' ? 'xp' : 'classic';
           const applyAll = () => {
             setWallpaper(wp.value);
             if (sound.input.checked === Sound.muted) Sound.toggle();
-            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value, tod: tod.value, winStyle: ws.value });
+            Settings.set({ crt: crt.input.checked, ambience: amb.input.checked, clock24: c24.input.checked, trails: trails.input.checked, wallpaper: wp.value, tod: tod.value });
           };
           const btn = (label, run) => h('button', { type: 'button', class: 'xp-btn', onclick: run }, label);
           return h('div', { class: 'panel' },
             h('div', { class: 'tabs', 'aria-hidden': 'true' }, h('span', { class: 'on' }, 'Customize')),
             h('div', { class: 'tab-body customize' },
               h('label', { class: 'cz-wp' }, h('b', null, 'Wallpaper'), wp),
-              h('label', { class: 'cz-wp' }, h('b', null, 'Windows style'), ws),
               h('label', { class: 'cz-wp' }, h('b', null, 'Room lighting'), tod),
               sound.row, crt.row, amb.row, c24.row, trails.row,
               h('button', { type: 'button', class: 'cz-reset', onclick: () => {
                 const d = Settings.DEFAULTS;
                 wp.value = d.wallpaper; crt.input.checked = d.crt; amb.input.checked = d.ambience;
-                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true; tod.value = d.tod; ws.value = d.winStyle;
+                c24.input.checked = d.clock24; trails.input.checked = d.trails; sound.input.checked = true; tod.value = d.tod;
               } }, 'Restore defaults')),
             h('div', { class: 'dialog-actions right' },
               btn('OK', () => { applyAll(); WM.close(id); }),
@@ -2543,7 +2536,7 @@ const CONFIG = {
         },
       });
       const rec = WM.get(id);
-      if (rec) { rec.el.classList.remove('maximized'); rec.el.classList.add('msgbox'); }
+      if (rec) rec.el.classList.remove('maximized');
     }
 
     // ---------- Run... ----------
@@ -2737,13 +2730,12 @@ const CONFIG = {
             if (i === 0) setTimeout(() => btn.focus(), 30);
           });
           const msg = typeof text === 'string' ? h('p', { style: 'margin:0;white-space:pre-line' }, text) : text;
-          const classicIcon = document.documentElement.classList.contains('win-classic') && ICON[iconName + '98'];
-          const box = h('div', { class: 'dialog-box' }, h('div', { class: 'dialog-body' }, icon(classicIcon ? iconName + '98' : iconName), msg), actions);
+          const box = h('div', { style: 'background:#ece9d8;flex:1;display:flex;flex-direction:column;justify-content:space-between' }, h('div', { class: 'dialog-body' }, icon(iconName), msg), actions);
           return box;
         },
       });
       const rec = WM.get(id);
-      if (rec) { rec.el.classList.remove('maximized'); rec.el.classList.add('msgbox'); }
+      if (rec) rec.el.classList.remove('maximized');
     }
 
     // ---------- Calculator: the old standard calculator ----------
@@ -4232,22 +4224,6 @@ const CONFIG = {
     };
     btn.addEventListener('click', press);
     btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') press(e); });
-  })();
-
-  // =========================================================================
-  // Disco dome: click (or Enter / Space) to switch the party lights on and off
-  // =========================================================================
-  (function () {
-    const disco = $('#disco');
-    const room = $('#room');
-    if (!disco || !room) return;
-    const toggle = () => {
-      const off = room.classList.toggle('disco-off');
-      disco.setAttribute('aria-pressed', String(!off));
-      if (typeof Sound !== 'undefined') Sound.play('click');
-    };
-    disco.addEventListener('click', toggle);
-    disco.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   })();
 
   // =========================================================================
