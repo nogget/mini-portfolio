@@ -775,9 +775,9 @@
             <path d="M1216 486 v9 M1209 490 a9 9 0 1 0 14 0" fill="none" stroke="#8f876c" stroke-width="2" stroke-linecap="round"/></g>
             <circle class="drive-ring" cx="1216" cy="496" r="20" fill="none" stroke="#ffd36b" stroke-width="2.5"/>
             <g class="drive-tag pwr-tag" font-family="Tahoma, Verdana, sans-serif" pointer-events="none">
-              <rect x="1170" y="456" width="92" height="16" rx="8" fill="#2a1a08" fill-opacity="0.92" stroke="#ffd36b" stroke-width="1"/>
-              <text class="pwr-on-txt" x="1216" y="467.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN OFF</text>
-              <text class="pwr-off-txt" x="1216" y="467.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN ON</text>
+              <rect x="1160" y="436" width="92" height="16" rx="8" fill="#2a1a08" fill-opacity="0.92" stroke="#ffd36b" stroke-width="1"/>
+              <text class="pwr-on-txt" x="1206" y="447.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN OFF</text>
+              <text class="pwr-off-txt" x="1206" y="447.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">TURN ON</text>
             </g>
           </g>
           <circle cx="1166" cy="526" r="4" class="power-led" fill="#3ddc6a"/>
@@ -821,12 +821,14 @@
             <line x1="1110" y1="676" x2="1268" y2="676"/><line x1="1110" y1="690" x2="1268" y2="690"/>
           </g>
           <rect x="1086" y="724" width="30" height="8" rx="2" fill="#6d6650"/><rect x="1262" y="724" width="30" height="8" rx="2" fill="#6d6650"/>
-          <!-- light and shade on the case -->
+          <!-- light and shade on the case (they must not catch clicks meant for the drive and power button) -->
+          <g pointer-events="none">
           <rect class="glow" x="1076" y="240" width="70" height="492" rx="10" fill="url(#g-edge-l)"/>
           <rect class="lava-glow" x="1232" y="300" width="70" height="432" rx="10" fill="url(#g-lava-spill)"/>
           <rect x="1076" y="240" width="226" height="492" rx="10" fill="url(#g-edge-shade)" opacity="0.6"/>
           <path d="M1088 241 H1290" stroke="#cfe0ff" stroke-opacity="0.35" stroke-width="2"/>
           <path d="M1078 252 V720" stroke="#fffaea" stroke-opacity="0.45" stroke-width="2"/>
+          </g>
           <!-- case screws and seam -->
           <g fill="#a39b80" stroke="#7d765e" stroke-width="0.8"><circle cx="1088" cy="256" r="3"/><circle cx="1290" cy="256" r="3"/><circle cx="1088" cy="712" r="3"/><circle cx="1290" cy="712" r="3"/></g>
           <path d="M1084 600 H1294" stroke="#8f876c" stroke-opacity="0.5" stroke-width="1"/>
