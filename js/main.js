@@ -4242,6 +4242,37 @@ const CONFIG = {
   })();
 
   // =========================================================================
+  // The dog peeking over the desk: click (or Enter / Space) for pats and hearts
+  // =========================================================================
+  (function () {
+    const dog = $('#dog');
+    const hearts = $('#dog-hearts');
+    if (!dog || !hearts) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    let timer = null;
+    const pat = (e) => {
+      e.preventDefault();
+      dog.classList.remove('patted'); void dog.getBoundingClientRect();
+      dog.classList.add('patted');
+      clearTimeout(timer);
+      timer = setTimeout(() => dog.classList.remove('patted'), 1300);
+      Sound.play('ding');
+      for (let i = 0; i < 3; i++) {
+        const heart = document.createElementNS(NS, 'path');
+        const x = 300 + i * 20 + (Math.random() * 10 - 5), y = 590 - i * 6;
+        heart.setAttribute('d', `M${x} ${y + 6} c-9 -6 -6 -13 0 -8 c6 -5 9 2 0 8z`);
+        heart.setAttribute('fill', ['#ff5c9a', '#ff8ab5', '#ff3b6b'][i]);
+        heart.setAttribute('class', 'dog-heart');
+        heart.style.animationDelay = (i * 0.15) + 's';
+        hearts.append(heart);
+        setTimeout(() => heart.remove(), 1800 + i * 150);
+      }
+    };
+    dog.addEventListener('click', pat);
+    dog.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pat(e); });
+  })();
+
+  // =========================================================================
   // The tower's power button
   // =========================================================================
   (function () {

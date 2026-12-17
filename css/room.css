@@ -1604,3 +1604,25 @@ select.f98 { padding: 2px 2px; }
 .room.lava-c2 #lava-lamp:hover { filter: hue-rotate(210deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
 .room.lava-c3 #lava-lamp:hover { filter: hue-rotate(275deg) brightness(1.12) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
 .room.lava-off #lava-lamp:hover { filter: saturate(0.35) brightness(0.6) drop-shadow(0 0 3px rgba(255, 211, 107, 0.55)); }
+
+/* ---------- the dog peeking over the desk ---------- */
+#dog { cursor: pointer; }
+.dog-head { transform-box: fill-box; transform-origin: 50% 100%; animation: dogPeek 5.5s ease-in-out infinite; }
+@keyframes dogPeek { 0%, 100% { transform: translateY(4px); } 45%, 60% { transform: translateY(-3px); } }
+.dog-ear { transform-box: fill-box; transform-origin: 50% 100%; animation: earTwitch 7s ease-in-out infinite; }
+.ear-r { animation-delay: -3.2s; }
+@keyframes earTwitch { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-7deg); } 96% { transform: rotate(4deg); } }
+.dog-tag { opacity: 0; transition: opacity 0.2s; }
+#dog:hover .dog-tag, #dog:focus-visible .dog-tag { opacity: 1; animation: tagBob 1.6s ease-in-out infinite; }
+#dog.patted .dog-head { animation: dogWiggle 0.5s ease-in-out 2; }
+@keyframes dogWiggle { 25% { transform: rotate(-5deg) translateY(-4px); } 75% { transform: rotate(5deg) translateY(-4px); } }
+#dog.patted .dog-eye { opacity: 0; }
+#dog.patted .dog-squint, #dog.patted .dog-tongue { opacity: 1; }
+#dog.patted .dog-tag { opacity: 0; }
+.dog-heart { animation: dogHeart 1.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes dogHeart { from { opacity: 1; transform: translateY(0) scale(0.6); } to { opacity: 0; transform: translateY(-46px) scale(1.15); } }
+@media (hover: none) { #dog:hover .dog-tag { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dog-head, .dog-ear, #dog:hover .dog-tag, #dog.patted .dog-head { animation: none !important; }
+  .dog-heart { animation-duration: 0.01s; }
+}
